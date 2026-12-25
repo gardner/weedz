@@ -43,6 +43,7 @@ TOOLS = {
     "labelled-batches": ("weedz.labelled.cli", False),
     "sam3-image": ("weedz.segmentation.sam3_cli", False),
     "validate": ("weedz.validation.cli", False),
+    "screen-weeds": ("weedz.classification.screener_cli", False),
 }
 
 
