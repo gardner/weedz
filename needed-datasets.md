@@ -84,16 +84,21 @@ To validate Weedz for operational biosecurity deployment, create or request the 
 
 - **Purpose:** Calibrate false-alarm rates and multi-frame temporal consensus on New Zealand forest-floor and scrub trail cameras.
 - **Target size:** 600 independent camera sites, with 6 daytime frames per site across seasons (3,600 frames total).
-- **Required annotations:** Site-level and frame-level bounding boxes for watchlist weeds, explicit negative verification for weed-free sites, and optical-condition tags (`motion_blur`, `infrared_day`, `dew_or_rain`, `harsh_dappled_sun`).
+- **Required annotations:**
+  - Site-level and frame-level bounding boxes for watchlist weeds.
+  - Explicit negative verification for weed-free sites.
+  - Hardware-negative boxes for predator-monitoring equipment (`wire_mesh_bait_cage`, `wooden_trap_box`, `plastic_lure_tag`, and `camera_watermark_logo`), which caused top false alarms on `LC2`, `LC3`, `EBR`, and `LCF` cameras before Stage-2 hardware rejection.
+  - Optical-condition tags (`motion_blur`, `infrared_day`, `dew_or_rain`, `harsh_dappled_sun`).
 - **Partition rule:** Hold out entire camera sites (`location_id`) and projects so no site appears in more than one split.
 
 ### Dataset N3: NZ Native Flora Hard-Negative Corpus (Priority 1 — Actionable Immediately from iNaturalist)
 
 - **Purpose:** Stop false alarms on native New Zealand plants that share leaf texture or growth habit with watchlist weeds.
 - **Key confusion pairs identified in trail-camera sweeps:**
-  - *Asparagus scandens* vs native ground and epiphytic ferns (*Blechnum novae-zelandiae*, *Blechnum discolor*, *Asplenium bulbiferum*, *Asplenium flaccidum*, *Polystichum vestitum*, *Microsorum pustulatum*, *Histiopteris incisa*).
+  - *Asparagus scandens* vs native ground and epiphytic ferns (*Blechnum novae-zelandiae*, *Blechnum discolor*, *Asplenium bulbiferum*, *Asplenium flaccidum*, *Polystichum vestitum*, *Microsorum pustulatum*, *Dicksonia squarrosa*). Adding these seven taxa in `v5` reduced unseen native-fern false alarms at `p >= 0.50` from `34.9%` to `0.4%` (`87x` reduction) and cut balanced trail-camera *Asparagus* flags from `28` to `1`.
+  - *Berberis darwinii* vs native southern beech saplings and small-leaved shrubs (*Fuscospora cliffortioides*, *Fuscospora fusca*, *Lophozonia menziesii*, *Myrsine divaricata*, *Coprosma*).
   - *Ulex europaeus* / *Pinus contorta* vs native podocarps and divaricating shrubs (*Podocarpus totara*, *Podocarpus nivalis*, *Dacrydium cupressinum*, *Coprosma propinqua*, *Discaria toumatou*, *Dracophyllum*).
-  - *Cortaderia* vs native tussocks, sedges, and epiphytes (*Austroderia*, *Chionochloa*, *Carex secta*, *Gahnia*, *Astelia*).
+  - *Cortaderia* vs native tussocks, sedges, rushes, and epiphytes (*Austroderia*, *Chionochloa*, *Carex secta*, *Juncus*, *Gahnia*, *Astelia*).
   - *Clematis vitalba* / *Lonicera japonica* / *Araujia sericifera* vs native vines (*Clematis paniculata*, *Parsonsia heterophylla*, *Ripogonum scandens*, *Muehlenbeckia australis*).
   - *Hedychium gardnerianum* / *Tradescantia fluminensis* vs broadleaf understory (*Macropiper excelsum*, *Melicytus ramiflorus*, *Elatostema rugosum*).
 - **Target size:** 200 to 500 observer-disjoint Research-Grade NZ iNaturalist photographs per confusion group.
