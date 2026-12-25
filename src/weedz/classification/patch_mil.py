@@ -26,7 +26,9 @@ from weedz.classification.patch_geometry import (
     PLANTDINO_MEAN,
     PLANTDINO_STD,
     apply_temperature,
+    extract_heatmap_boxes,
     extract_peak_crop,
+    fit_affine_calibration,
     fit_temperatures,
     make_transform,
     map_patch_peak_to_image,
@@ -48,7 +50,9 @@ __all__ = [
     "PatchMilDetector",
     "PrototypeResidualHead",
     "apply_temperature",
+    "extract_heatmap_boxes",
     "extract_peak_crop",
+    "fit_affine_calibration",
     "fit_temperatures",
     "make_transform",
     "map_patch_peak_to_image",
@@ -139,12 +143,14 @@ class CalibrationProfile:
     high_precision_thresholds: dict[str, float]
     balanced_thresholds: dict[str, float]
     notes: str = "Post-hoc per-class temperature scaling fit on observer-disjoint validation split."
+    shifts: list[float] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> CalibrationProfile:
+        raw_shifts = data.get("shifts")
         return cls(
             temperatures=[float(t) for t in data["temperatures"]],
             high_precision_thresholds={
@@ -152,6 +158,7 @@ class CalibrationProfile:
             },
             balanced_thresholds={str(k): float(v) for k, v in data["balanced_thresholds"].items()},
             notes=str(data.get("notes", "")),
+            shifts=[float(s) for s in raw_shifts] if raw_shifts is not None else None,
         )
 
 
@@ -327,7 +334,8 @@ class PatchMilDetector(nn.Module):
         temps = (
             self.calibration.temperatures if self.calibration else [1.0] * len(self.config.classes)
         )
-        probs = apply_temperature(fused[None, :], temps)[0]
+        shifts = self.calibration.shifts if self.calibration else None
+        probs = apply_temperature(fused[None, :], temps, shifts=shifts)[0]
         pl_np = pl.cpu().numpy()
 
         watchlist_out = self._watchlist_findings(upright, boxes, probs, fused, pl_np)

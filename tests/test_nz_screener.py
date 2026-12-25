@@ -135,3 +135,29 @@ def test_nz_45_classes_and_cli_backbone_builder() -> None:
     vit_l = build_backbone_for_config(cfg_l)
     assert int(vit_l.embed_dim) == 1024  # type: ignore[arg-type]
     assert int(vit_l.grid) == 32  # type: ignore[arg-type]
+
+
+def test_nz_65_classes_and_corner_watermark_masking() -> None:
+    from weedz.classification.nz_screener import NZ_65_CLASSES
+
+    assert len(NZ_65_CLASSES) == 65
+    assert NZ_65_CLASSES[:15] == NZ_15_WATCHLIST
+    for lookalike_v6 in (
+        "Fuscospora cliffortioides",
+        "Pseudopanax arboreus",
+        "Schefflera digitata",
+        "Aristotelia serrata",
+        "Discaria toumatou",
+        "Juncus",
+        "Chionochloa",
+    ):
+        assert lookalike_v6 in NZ_65_CLASSES
+
+    # 4:3 trailcam frame with a bright green RECONYX-style logo at (x=0.85, y=0.91)
+    arr = np.full((300, 400, 3), 200, dtype=np.uint8)
+    arr[270:282, 320:380] = (0, 255, 0)
+    masked = mask_trailcam_bars(Image.fromarray(arr, mode="RGB"), mask_corner_logo=True)
+    out = np.asarray(masked)
+    assert tuple(out[275, 350]) == (124, 116, 104)
+    # Center-left forest floor at the same y=275 height stays untouched!
+    assert tuple(out[275, 100]) == (200, 200, 200)

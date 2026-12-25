@@ -287,3 +287,62 @@ def test_detector_supports_rope_dinov3_vit_and_custom_norm_stats() -> None:
     res = detector.predict_image(Image.new("RGB", (320, 240), (30, 90, 40)), multiscale=True)
     assert res["best_species"] in DEFAULT_WATCHLIST
     assert res["whole_heatmap"].shape == (6, 6, 4)
+
+
+def test_affine_calibration_fixes_multitile_positive_shifted_negatives() -> None:
+    from weedz.classification.patch_geometry import fit_affine_calibration
+
+    rng = np.random.default_rng(7)
+    y = (rng.random((400, 2)) < 0.20).astype(np.float32)
+    # Simulate 17-tile max-pooling bias: pure negatives sit around logit +2.4, positives around +5.6
+    raw_logits = np.where(y > 0.5, 5.6, 2.4) + rng.normal(0.0, 1.1, size=(400, 2))
+    raw_logits = raw_logits.astype(np.float32)
+
+    # Temperature-only scaling cannot shift logit=0, so negatives (>0) stay >= 0.50!
+    t_only = fit_temperatures(raw_logits, y)
+    p_tonly = apply_temperature(raw_logits, t_only)
+    neg_fpr_tonly = float((p_tonly[y[:, 0] == 0, 0] >= 0.50).mean())
+    assert neg_fpr_tonly > 0.90
+
+    shifts, temps = fit_affine_calibration(raw_logits, y)
+    p_affine = apply_temperature(raw_logits, temps, shifts=shifts)
+    neg_fpr_affine = float((p_affine[y[:, 0] == 0, 0] >= 0.50).mean())
+    pos_rec_affine = float((p_affine[y[:, 0] == 1, 0] >= 0.50).mean())
+    assert neg_fpr_affine < 0.08
+    assert pos_rec_affine > 0.80
+    # Strict monotonic rank preservation per class
+    for c in range(2):
+        assert np.all(np.argsort(raw_logits[:, c]) == np.argsort(p_affine[:, c]))
+
+    # CalibrationProfile backwards-compatible serialization with shifts
+    cal = CalibrationProfile(
+        temperatures=temps.tolist(),
+        high_precision_thresholds={"a": 0.8},
+        balanced_thresholds={"a": 0.4},
+        shifts=shifts.tolist(),
+    )
+    assert CalibrationProfile.from_dict(cal.to_dict()) == cal
+
+
+def test_extract_heatmap_boxes_recovers_adaptive_aspect_ratio_boxes() -> None:
+    from weedz.classification.patch_geometry import extract_heatmap_boxes
+
+    # 800x400 wide image letterboxed to 800x800 (active image rows in 40x40 grid are rows 10..30)
+    grid = np.full((40, 40), -3.0, dtype=np.float32)
+    # Wide horizontal weed patch across x=[200..600] (cols 10..30), y=[100..200] (grid rows 15..20)
+    grid[15:20, 10:30] = 4.5
+    boxes = extract_heatmap_boxes(
+        grid,
+        crop_box=(0, 0, 800, 400),
+        image_size=(800, 400),
+        min_logit=1.5,
+        delta_from_peak=2.5,
+    )
+    assert len(boxes) == 1
+    x1, y1, x2, y2, score = boxes[0]
+    assert score > 3.0
+    # Verify tight adaptive aspect ratio (wide rectangle ~400x100, not a fixed square!)
+    bw, bh = x2 - x1, y2 - y1
+    assert bw > 2.2 * bh
+    assert abs(x1 - 200) <= 45 and abs(x2 - 600) <= 45
+    assert abs(y1 - 100) <= 35 and abs(y2 - 200) <= 35

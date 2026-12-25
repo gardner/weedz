@@ -85,6 +85,32 @@ NZ_15_UNDERSTORY_V5: tuple[str, ...] = (
 
 NZ_45_CLASSES: tuple[str, ...] = NZ_30_CLASSES + NZ_15_UNDERSTORY_V5
 
+# 20 additional NZ native lookalikes (southern beech, palmate & serrated shrubs, rushes/tussocks)
+NZ_20_LOOKALIKES_V6: tuple[str, ...] = (
+    "Fuscospora cliffortioides",
+    "Fuscospora fusca",
+    "Lophozonia menziesii",
+    "Myrsine divaricata",
+    "Discaria toumatou",
+    "Pseudopanax arboreus",
+    "Schefflera digitata",
+    "Aristotelia serrata",
+    "Fuchsia excorticata",
+    "Rubus cissoides",
+    "Griselinia littoralis",
+    "Hedycarya arborea",
+    "Pseudowintera colorata",
+    "Pittosporum tenuifolium",
+    "Elatostema rugosum",
+    "Juncus",
+    "Carex secta",
+    "Chionochloa",
+    "Gahnia",
+    "Microlaena avenacea",
+)
+
+NZ_65_CLASSES: tuple[str, ...] = NZ_45_CLASSES + NZ_20_LOOKALIKES_V6
+
 COMMON_NAMES: dict[str, str] = {
     "Clematis vitalba": "Old man's beard",
     "Cortaderia selloana": "Pampas grass",
@@ -116,12 +142,17 @@ class CascadeConfig:
     mask_trailcam_bars: bool = False
     top_bar_fraction: float = 0.045
     bottom_bar_fraction: float = 0.055
+    mask_corner_logo: bool = True
 
 
 def mask_trailcam_bars(
-    image: Image.Image, *, top_fraction: float = 0.045, bottom_fraction: float = 0.055
+    image: Image.Image,
+    *,
+    top_fraction: float = 0.045,
+    bottom_fraction: float = 0.055,
+    mask_corner_logo: bool = True,
 ) -> Image.Image:
-    """Neutralize top/bottom trail-camera timestamp and manufacturer logo strips."""
+    """Neutralize top/bottom trail-camera timestamp strips and high-mounted corner logos."""
     rgb = image.convert("RGB").copy()
     w, h = rgb.size
     draw = ImageDraw.Draw(rgb)
@@ -131,6 +162,8 @@ def mask_trailcam_bars(
         draw.rectangle([0, 0, w, top_h], fill=LETTERBOX_FILL)
     if bot_h > 0:
         draw.rectangle([0, h - bot_h, w, h], fill=LETTERBOX_FILL)
+    if mask_corner_logo:
+        draw.rectangle([round(w * 0.70), round(h * 0.885), w, h], fill=LETTERBOX_FILL)
     return rgb
 
 
@@ -160,6 +193,7 @@ class CascadeScreener:
                 upright,
                 top_fraction=self.config.top_bar_fraction,
                 bottom_fraction=self.config.bottom_bar_fraction,
+                mask_corner_logo=self.config.mask_corner_logo,
             )
             if self.config.mask_trailcam_bars
             else upright
@@ -180,8 +214,11 @@ class CascadeScreener:
         cal = self.detector.calibration
         ci = self.detector.config.classes.index(species)
         temp = cal.temperatures[ci] if cal is not None else 1.0
+        shift = [cal.shifts[ci]] if (cal is not None and cal.shifts is not None) else None
         if nonplant_prob < self.config.nonplant_veto_threshold:
-            return float(apply_temperature(np.array([[raw_logit]], np.float32), [temp])[0, 0])
+            return float(
+                apply_temperature(np.array([[raw_logit]], np.float32), [temp], shifts=shift)[0, 0]
+            )
         vetoed = fuse_stage1_and_stage2(
             np.array([[raw_logit]], np.float32),
             np.array([[raw_logit]], np.float32),
@@ -189,7 +226,7 @@ class CascadeScreener:
             s2_weight=0.0,
             nonplant_penalty=self.config.nonplant_penalty,
         )
-        return float(apply_temperature(vetoed, [temp])[0, 0])
+        return float(apply_temperature(vetoed, [temp], shifts=shift)[0, 0])
 
     def screen_file(
         self,
