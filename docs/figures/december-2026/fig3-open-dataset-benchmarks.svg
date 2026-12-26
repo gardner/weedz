@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560" role="img">
+  <title>External Open-Dataset Benchmarks (Danish 12-MP, ImageWeeds Boxes, Leafy Spurge, DeepWeeds)</title>
+  <desc>Four-panel horizontal bar chart comparing zero-shot/CPU baselines against Pl@ntDINO and Dual-Foundation pipelines across four open weed benchmarks.</desc>
+  <rect x="0" y="0" width="1040" height="560" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="32" y="36" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700" fill="#1f2328">Open-Dataset Benchmarks: Real 12-MP Clutter, Human Boxes, Drone Tiles &amp; Rangelands</text>
+  <text x="32" y="56" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#57606a">All metrics measured on held-out test splits across 24,958 external open-dataset photographs</text>
+  <rect x="26" y="76" width="488" height="218" rx="8" fill="#f8fafc" stroke="#dfe5ec" stroke-width="1"/>
+  <text x="40" y="98" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1f2328">A. 12-MP Pl@ntNet Danish Roadside (Zero-Shot)</text>
+  <text x="40" y="115" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">Scotch broom Rec@1%FPR (dark) &amp; PR-AUC (light)</text>
+  <text x="202" y="142.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">PlantCLEF raw 3x3</text>
+  <rect x="210" y="129.0" width="68.1" height="10" rx="2" fill="#0969da"/>
+  <text x="283.1" y="138.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">28.1%</text>
+  <rect x="210" y="141.0" width="196.0" height="9" rx="2" fill="#80ccff"/>
+  <text x="411.0" y="149.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">81.0%</text>
+  <text x="202" y="174.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">BioCLIP 2 0-shot 3x3</text>
+  <rect x="210" y="161.0" width="90.8" height="10" rx="2" fill="#0969da"/>
+  <text x="305.8" y="170.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">37.5%</text>
+  <rect x="210" y="173.0" width="181.7" height="9" rx="2" fill="#80ccff"/>
+  <text x="396.7" y="181.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">75.1%</text>
+  <text x="202" y="206.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">NZ v4 ViT-B/14 4x4</text>
+  <rect x="210" y="193.0" width="143.7" height="10" rx="2" fill="#0969da"/>
+  <text x="358.7" y="202.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">59.4%</text>
+  <rect x="210" y="205.0" width="222.2" height="9" rx="2" fill="#80ccff"/>
+  <text x="437.2" y="213.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">91.8%</text>
+  <text x="202" y="238.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">NZ v6-Ensemble 4x4</text>
+  <rect x="210" y="225.0" width="192.8" height="10" rx="2" fill="#0969da"/>
+  <text x="407.8" y="234.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">79.7%</text>
+  <rect x="210" y="237.0" width="226.5" height="9" rx="2" fill="#80ccff"/>
+  <text x="441.5" y="245.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">93.6%</text>
+  <text x="202" y="270.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">NZ v6b Pl@ntDINO 768px</text>
+  <rect x="210" y="257.0" width="200.4" height="10" rx="2" fill="#0969da"/>
+  <text x="415.4" y="266.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">82.8%</text>
+  <rect x="210" y="269.0" width="226.3" height="9" rx="2" fill="#80ccff"/>
+  <text x="441.3" y="277.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">93.5%</text>
+  <rect x="526" y="76" width="488" height="218" rx="8" fill="#f8fafc" stroke="#dfe5ec" stroke-width="1"/>
+  <text x="540" y="98" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1f2328">B. ImageWeeds Human Boxes (1,026 Boxes, 0 Train Boxes)</text>
+  <text x="540" y="115" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">Point-in-Human-Box % (dark) &amp; Macro F1 % (light)</text>
+  <text x="702" y="142.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">WeakMIL ViT-B/14 (soil)</text>
+  <rect x="710" y="129.0" width="75.7" height="10" rx="2" fill="#1a7f37"/>
+  <text x="790.7" y="138.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">31.3%</text>
+  <rect x="710" y="141.0" width="187.2" height="9" rx="2" fill="#7ee787"/>
+  <text x="902.2" y="149.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">77.3%</text>
+  <text x="702" y="182.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">PlantCLEF raw 4x4</text>
+  <rect x="710" y="169.0" width="134.1" height="10" rx="2" fill="#1a7f37"/>
+  <text x="849.1" y="178.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">55.4%</text>
+  <rect x="710" y="181.0" width="162.8" height="9" rx="2" fill="#7ee787"/>
+  <text x="877.8" y="189.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">67.3%</text>
+  <text x="702" y="222.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">BioCLIP 2 0-shot 3x3</text>
+  <rect x="710" y="209.0" width="167.3" height="10" rx="2" fill="#1a7f37"/>
+  <text x="882.3" y="218.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">69.1%</text>
+  <rect x="710" y="221.0" width="142.6" height="9" rx="2" fill="#7ee787"/>
+  <text x="857.6" y="229.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">58.9%</text>
+  <text x="702" y="262.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">WeakMIL Pl@ntDINO 768px</text>
+  <rect x="710" y="249.0" width="238.0" height="10" rx="2" fill="#1a7f37"/>
+  <text x="953.0" y="258.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">98.4%</text>
+  <rect x="710" y="261.0" width="230.9" height="9" rx="2" fill="#7ee787"/>
+  <text x="945.9" y="269.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">95.4%</text>
+  <rect x="26" y="310" width="488" height="218" rx="8" fill="#f8fafc" stroke="#dfe5ec" stroke-width="1"/>
+  <text x="40" y="332" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1f2328">C. Leafy Spurge Drone Survey (Official 700/100/100 Split)</text>
+  <text x="40" y="349" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">Test Accuracy % (dark) &amp; Precision@90%ValRec (light)</text>
+  <text x="202" y="376.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">Repo CPU 84-feat (39px)</text>
+  <rect x="210" y="363.0" width="162.1" height="10" rx="2" fill="#8250df"/>
+  <text x="377.1" y="372.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">67.0%</text>
+  <rect x="210" y="375.0" width="154.0" height="9" rx="2" fill="#d2a8ff"/>
+  <text x="369.0" y="383.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">63.6%</text>
+  <text x="202" y="416.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">PlantCLEF ViT-B (39px)</text>
+  <rect x="210" y="403.0" width="198.4" height="10" rx="2" fill="#8250df"/>
+  <text x="413.4" y="412.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">82.0%</text>
+  <rect x="210" y="415.0" width="186.5" height="9" rx="2" fill="#d2a8ff"/>
+  <text x="401.5" y="423.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">77.0%</text>
+  <text x="202" y="456.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">Pl@ntDINO (39px only)</text>
+  <rect x="210" y="443.0" width="198.4" height="10" rx="2" fill="#8250df"/>
+  <text x="413.4" y="452.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">82.0%</text>
+  <rect x="210" y="455.0" width="186.5" height="9" rx="2" fill="#d2a8ff"/>
+  <text x="401.5" y="463.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">77.0%</text>
+  <text x="202" y="496.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">Pl@ntDINO Multi-Scale</text>
+  <rect x="210" y="483.0" width="205.7" height="10" rx="2" fill="#8250df"/>
+  <text x="420.7" y="492.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">85.0%</text>
+  <rect x="210" y="495.0" width="196.1" height="9" rx="2" fill="#d2a8ff"/>
+  <text x="411.1" y="503.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">81.0%</text>
+  <rect x="526" y="310" width="488" height="218" rx="8" fill="#f8fafc" stroke="#dfe5ec" stroke-width="1"/>
+  <text x="540" y="332" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1f2328">D. DeepWeeds Rangeland Clutter (17,509 Photos)</text>
+  <text x="540" y="349" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">9-Class Accuracy % (dark) &amp; 8-Weed PR-AUC % (light)</text>
+  <text x="702" y="376.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">BioCLIP 2 0-shot</text>
+  <rect x="710" y="363.0" width="46.2" height="10" rx="2" fill="#bf4b00"/>
+  <text x="761.2" y="372.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">19.1%</text>
+  <rect x="710" y="375.0" width="78.4" height="9" rx="2" fill="#ffa657"/>
+  <text x="793.4" y="383.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">32.4%</text>
+  <text x="702" y="416.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">PlantCLEF ViT-B/14</text>
+  <rect x="710" y="403.0" width="236.5" height="10" rx="2" fill="#bf4b00"/>
+  <text x="951.5" y="412.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">97.7%</text>
+  <rect x="710" y="415.0" width="240.0" height="9" rx="2" fill="#ffa657"/>
+  <text x="955.0" y="423.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">99.2%</text>
+  <text x="702" y="456.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">Pl@ntDINO ViT-L/16</text>
+  <rect x="710" y="443.0" width="236.4" height="10" rx="2" fill="#bf4b00"/>
+  <text x="951.4" y="452.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">97.7%</text>
+  <rect x="710" y="455.0" width="240.0" height="9" rx="2" fill="#ffa657"/>
+  <text x="955.0" y="463.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">99.2%</text>
+  <text x="702" y="496.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#24292f">Dual-Foundation Probe</text>
+  <rect x="710" y="483.0" width="237.5" height="10" rx="2" fill="#bf4b00"/>
+  <text x="952.5" y="492.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#1f2328">98.2%</text>
+  <rect x="710" y="495.0" width="240.6" height="9" rx="2" fill="#ffa657"/>
+  <text x="955.6" y="503.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">99.4%</text>
+</svg>
