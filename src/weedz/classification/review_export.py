@@ -12,6 +12,20 @@ from PIL import Image, ImageDraw, ImageOps
 
 from weedz.classification.patch_mil import LETTERBOX_FILL, extract_peak_crop
 
+_TIER_ORDER: dict[str, int] = {
+    "below_threshold": 0,
+    "balanced": 1,
+    "high_precision": 2,
+}
+
+
+def finding_export_rank_key(item: dict[str, Any]) -> tuple[int, float, float]:
+    """Rank findings across images by `(alert_tier_rank, hp_exceedance_ratio, best_probability)`."""
+    prob = float(item["best_probability"])
+    tier = _TIER_ORDER.get(str(item.get("alert_tier", "")), 0)
+    exceedance = float(item.get("hp_exceedance_ratio", prob))
+    return (tier, exceedance, prob)
+
 
 def _unique_sample_id(raw_id: str, used_ids: set[str]) -> str:
     candidate = raw_id
@@ -92,7 +106,7 @@ def export_review_package(
     crops_dir, thumbs_dir = out_dir / "crops", out_dir / "thumbs"
     crops_dir.mkdir(exist_ok=True)
     thumbs_dir.mkdir(exist_ok=True)
-    ranked = sorted(findings, key=lambda r: -float(r["best_probability"]))[:max_items]
+    ranked = sorted(findings, key=finding_export_rank_key, reverse=True)[:max_items]
     cards: list[str] = []
     exported: list[dict[str, Any]] = []
     used_ids: set[str] = set()

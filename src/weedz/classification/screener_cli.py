@@ -16,6 +16,7 @@ from PIL import ImageFile
 
 from weedz.classification.nz_screener import CascadeConfig, CascadeScreener, export_review_package
 from weedz.classification.patch_mil import PatchMilConfig, PatchMilDetector
+from weedz.classification.review_export import finding_export_rank_key
 from weedz.classification.stage2_verifier import ContextVerifierHead, Siglip2VisionEncoder
 
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
@@ -166,11 +167,20 @@ def main(argv: list[str] | None = None) -> None:
     finally:
         ImageFile.LOAD_TRUNCATED_IMAGES = prev_truncated
 
+    all_findings = sorted(findings, key=finding_export_rank_key, reverse=True)
+    all_findings_path = args.output / "all_findings.json"
+    all_findings_path.write_text(json.dumps(all_findings, indent=2) + "\n")
     if skipped:
         (args.output / "unreadable.json").write_text(json.dumps(skipped, indent=2) + "\n")
     print(
         json.dumps(
-            {"screened": len(findings), "skipped_unreadable": len(skipped), **receipt}, indent=2
+            {
+                "screened": len(findings),
+                "skipped_unreadable": len(skipped),
+                "all_findings_json": str(all_findings_path.resolve()),
+                **receipt,
+            },
+            indent=2,
         )
     )
 

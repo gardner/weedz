@@ -8,6 +8,31 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 
+def _resize_heatmap_to_view(
+    heatmap_2d: np.ndarray,
+    orig_size: tuple[int, int],
+    out_size: tuple[int, int],
+    *,
+    padded_square: bool,
+) -> np.ndarray:
+    hm = np.asarray(heatmap_2d, dtype=np.float32)
+    orig_w, orig_h = max(1, orig_size[0]), max(1, orig_size[1])
+    w, h = out_size
+    hm_f = Image.fromarray(hm)
+    if padded_square and orig_w != orig_h:
+        side_px = max(w, h) * 2
+        sq = hm_f.resize((side_px, side_px), Image.Resampling.BILINEAR)
+        side_orig = max(orig_w, orig_h)
+        cw = max(1, round(side_px * orig_w / side_orig))
+        ch = max(1, round(side_px * orig_h / side_orig))
+        ox, oy = (side_px - cw) // 2, (side_px - ch) // 2
+        hm_f = sq.crop((ox, oy, ox + cw, oy + ch))
+    view = np.asarray(hm_f.resize((w, h), Image.Resampling.BILINEAR), dtype=np.float32)
+    v_min, v_max = float(view.min()), float(view.max())
+    norm = (view - v_min) / max(1e-6, v_max - v_min)
+    return np.clip((norm - 0.35) / 0.65, 0.0, 1.0)
+
+
 def overlay_heatmap(
     image: Image.Image,
     heatmap_2d: np.ndarray,
@@ -17,19 +42,12 @@ def overlay_heatmap(
     pred_box: list[float] | None = None,
     title: str = "",
     size: tuple[int, int] = (384, 300),
+    padded_square: bool = True,
 ) -> Image.Image:
-    """Resize image, blend a red-yellow spatial logit heatmap, draw boxes and title banner."""
+    """Resize image, blend an unpadded red-yellow spatial logit heatmap, and draw boxes/title."""
     base = image.convert("RGB").resize(size, Image.Resampling.BICUBIC)
     w, h = size
-    # Normalize positive activation into [0, 1]
-    hm = np.asarray(heatmap_2d, dtype=np.float32)
-    hm_min, hm_max = float(hm.min()), float(hm.max())
-    hm_norm = (hm - hm_min) / max(1e-6, hm_max - hm_min)
-    hm_norm = np.clip((hm_norm - 0.35) / 0.65, 0.0, 1.0)  # highlight top activations cleanly
-    hm_img = Image.fromarray((hm_norm * 255).astype(np.uint8), mode="L").resize(
-        (w, h), Image.Resampling.BILINEAR
-    )
-    hm_arr = np.asarray(hm_img, dtype=np.float32) / 255.0
+    hm_arr = _resize_heatmap_to_view(heatmap_2d, image.size, size, padded_square=padded_square)
 
     # Simple warm fire colormap (red -> orange -> yellow)
     r = np.clip(hm_arr * 2.0, 0.0, 1.0) * 255.0

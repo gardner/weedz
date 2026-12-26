@@ -390,16 +390,43 @@ def test_per_species_thresholds_strict_inequality_and_alert_ranking(tmp_path: Pa
     img_path = tmp_path / "per_species.png"
     Image.fromarray(arr, mode="RGB").save(img_path)
 
-    f_triage = s1_screener.screen_file(img_path, sample_id="triage-rank")
-    assert f_triage["stage_reached"] == "stage1a_triage_pass"
-    assert f_triage["best_species"] == classes[1]
-    assert f_triage["alert_tier"] == "high_precision"
-    assert f_triage["top_watchlist"][0]["species"] == classes[1]
+    # Alert-eligible species[1] (p=0.10 > hp=0.05) MUST escalate past Stage-1a triage
+    # even when raw probability (0.20) is below triage_threshold (0.50)!
+    f_escalated = s1_screener.screen_file(img_path, sample_id="escalate-alert")
+    assert f_escalated["stage_reached"] == "stage1b_multiscale"
+    assert f_escalated["best_species"] == classes[1]
+    assert f_escalated["alert_tier"] == "high_precision"
+    assert f_escalated["hp_exceedance_ratio"] == pytest.approx(2.0, abs=1e-3)
+    assert f_escalated["top_watchlist"][0]["species"] == classes[1]
 
-    f_s1b = s1_screener.screen_file(img_path, sample_id="s1b-rank", force_deep=True)
-    assert f_s1b["stage_reached"] == "stage1b_multiscale"
-    assert f_s1b["best_species"] == classes[1]
-    assert f_s1b["alert_tier"] == "high_precision"
+    # Near-balanced candidate (p=0.01 > 0.20 * bal=0.008) also escalates for verification
+    near_rows = [
+        {**rows[0], "probability": 0.02, "raw_logit": -3.89182},
+        {**rows[1], "probability": 0.01, "raw_logit": -4.59512},
+        {**rows[2], "probability": 0.005, "raw_logit": -5.29330},
+    ]
+    near_det = _ControlledDetector(classes, near_rows)
+    near_det.calibration = cal
+    near_screener = CascadeScreener(
+        detector=near_det, config=CascadeConfig(triage_threshold=0.50), device="cpu"
+    )
+    f_near = near_screener.screen_file(img_path, sample_id="near-bal")
+    assert f_near["stage_reached"] == "stage1b_multiscale"
+
+    # Far-below-threshold candidate stays in stage1a_triage_pass and is strictly below_threshold
+    quiet_rows = [
+        {**rows[0], "probability": 0.02, "raw_logit": -3.89182},
+        {**rows[1], "probability": 0.005, "raw_logit": -5.29330},
+        {**rows[2], "probability": 0.005, "raw_logit": -5.29330},
+    ]
+    quiet_det = _ControlledDetector(classes, quiet_rows)
+    quiet_det.calibration = cal
+    quiet_screener = CascadeScreener(
+        detector=quiet_det, config=CascadeConfig(triage_threshold=0.50), device="cpu"
+    )
+    f_quiet = quiet_screener.screen_file(img_path, sample_id="quiet-pass")
+    assert f_quiet["stage_reached"] == "stage1a_triage_pass"
+    assert f_quiet["alert_tier"] == "below_threshold"
 
     # With Stage 2: species[1] (tier 2) is vetoed on red hardware, species[2] (tier 1) wins cleanly,
     # and below-threshold species[0] (tier 0) is skipped without extra SigLIP2 calls.
@@ -408,10 +435,11 @@ def test_per_species_thresholds_strict_inequality_and_alert_ranking(tmp_path: Pa
         detector=det,
         siglip_encoder=siglip,
         siglip_head=_PeakVerifierHead(embed_dim=16, num_classes=3, hidden_dim=16),
-        config=CascadeConfig(triage_threshold=0.05, nonplant_veto_threshold=0.80),
+        config=CascadeConfig(triage_threshold=0.50, nonplant_veto_threshold=0.80),
         device="cpu",
     )
     f_s2 = s2_screener.screen_file(img_path, sample_id="s2-rank")
+    assert f_s2["stage_reached"] == "stage2_verified"
     assert siglip.encode_calls == 4
     assert f_s2["best_species"] == classes[2]
     assert f_s2["alert_tier"] == "balanced"

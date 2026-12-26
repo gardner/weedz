@@ -259,17 +259,38 @@ class CascadeScreener:
             return "balanced"
         return "below_threshold"
 
-    def _candidate_rank_key(self, species: str, prob: float) -> tuple[int, float, float]:
-        tier_rank = _TIER_RANK[self._alert_tier(species, prob)]
+    def _exceedance_ratio(self, species: str, prob: float) -> float:
         cal = self.detector.calibration
-        exceedance = prob
-        if cal is not None:
-            hp = cal.high_precision_thresholds.get(species)
-            bal = cal.balanced_thresholds.get(species)
-            ref = hp if hp is not None else bal
-            if ref is not None:
-                exceedance = prob / max(1e-5, ref)
-        return (tier_rank, exceedance, prob)
+        if cal is None:
+            return prob
+        hp = cal.high_precision_thresholds.get(species)
+        bal = cal.balanced_thresholds.get(species)
+        ref = hp if hp is not None else bal
+        return prob / max(1e-5, ref) if ref is not None else prob
+
+    def _candidate_rank_key(self, species: str, prob: float) -> tuple[int, float, float]:
+        return (
+            _TIER_RANK[self._alert_tier(species, prob)],
+            self._exceedance_ratio(species, prob),
+            prob,
+        )
+
+    def _near_calibrated_threshold(self, species: str, prob: float) -> bool:
+        cal = self.detector.calibration
+        if cal is None:
+            return False
+        bal = cal.balanced_thresholds.get(species)
+        ref = bal if bal is not None else cal.high_precision_thresholds.get(species)
+        return ref is not None and prob > 0.20 * max(1e-5, ref)
+
+    def _needs_deep_pass(self, fast: dict[str, Any]) -> bool:
+        if self._triage_score(fast) >= self.config.triage_threshold:
+            return True
+        return any(
+            self._alert_tier(str(r["species"]), float(r["probability"])) != "below_threshold"
+            or self._near_calibrated_threshold(str(r["species"]), float(r["probability"]))
+            for r in fast["watchlist"]
+        )
 
     def _cached_nonplant(
         self,
@@ -333,20 +354,26 @@ class CascadeScreener:
         sid = sample_id or path.stem
         upright, model_img = self._prepare(path)
         fast = self.detector.predict_image(model_img, device=self.device, multiscale=False)
-        if not force_deep and self._triage_score(fast) < self.config.triage_threshold:
+        if not force_deep and not self._needs_deep_pass(fast):
             ranked_fast = self._rank_entries([dict(item) for item in fast["watchlist"]])
             win_fast = ranked_fast[0]
             _assign_winner(fast, ranked_fast, win_fast)
-            tier = self._alert_tier(str(win_fast["species"]), float(win_fast["probability"]))
-            return _format_result(sid, path, fast, 0.0, "stage1a_triage_pass", metadata, tier)
+            exc_fast = self._exceedance_ratio(
+                str(win_fast["species"]), float(win_fast["probability"])
+            )
+            return _format_result(
+                sid, path, fast, 0.0, "stage1a_triage_pass", metadata, "below_threshold", exc_fast
+            )
 
         deep = self.detector.predict_image(model_img, device=self.device, multiscale=True)
         ranked_wl, winner, nonplant_p = self._verify_watchlist(upright, list(deep["watchlist"]))
         _assign_winner(deep, ranked_wl, winner)
         has_stage2 = self.siglip_encoder is not None and self.siglip_head is not None
         stage = "stage2_verified" if has_stage2 else "stage1b_multiscale"
-        tier = self._alert_tier(str(winner["species"]), float(winner["probability"]))
-        return _format_result(sid, path, deep, nonplant_p, stage, metadata, tier)
+        win_sp, win_prob = str(winner["species"]), float(winner["probability"])
+        tier = self._alert_tier(win_sp, win_prob)
+        exc = self._exceedance_ratio(win_sp, win_prob)
+        return _format_result(sid, path, deep, nonplant_p, stage, metadata, tier, exc)
 
 
 def _assign_winner(
@@ -367,7 +394,10 @@ def _format_result(
     stage: str,
     metadata: dict[str, Any] | None,
     alert_tier: str = "below_threshold",
+    exceedance: float | None = None,
 ) -> dict[str, Any]:
+    best_p = float(pred["best_probability"])
+    exc = float(exceedance) if exceedance is not None else best_p
     return {
         "sample_id": sample_id,
         "image_path": str(path.resolve()),
@@ -375,8 +405,9 @@ def _format_result(
         "height": int(pred["height"]),
         "best_species": str(pred["best_species"]),
         "common_name": COMMON_NAMES.get(str(pred["best_species"]), ""),
-        "best_probability": round(float(pred["best_probability"]), 5),
+        "best_probability": round(best_p, 5),
         "alert_tier": alert_tier,
+        "hp_exceedance_ratio": round(exc, 4),
         "nonplant_probability": round(float(nonplant_prob), 4),
         "best_peak_xy": [round(float(v), 4) for v in pred["best_peak_xy"]],
         "best_box_px": [int(v) for v in pred["best_box_px"]],

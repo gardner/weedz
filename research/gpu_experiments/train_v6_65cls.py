@@ -238,7 +238,11 @@ def _calibrate_and_save(
     cal_logits = infer_multiscale_65(
         detector, splits.cal_paths, device, grid_rc=(3, 3), batch_size=ms_bs
     )
-    shifts, temps = fit_affine_calibration(cal_logits, splits.cal_y)
+    raw_shifts, raw_temps = fit_affine_calibration(cal_logits, splits.cal_y)
+    shifts_list = [round(float(s), 4) for s in raw_shifts]
+    temps_list = [round(float(t), 4) for t in raw_temps]
+    shifts = np.array(shifts_list, dtype=np.float32)
+    temps = np.array(temps_list, dtype=np.float32)
     cal_probs = apply_temperature(cal_logits, temps, shifts=shifts)
     cal_probs_5 = np.round(cal_probs, 5)
 
@@ -254,8 +258,8 @@ def _calibrate_and_save(
         bal_th[sp] = _ceil_threshold(max(float(t3_raw), float(t3_r5)), 6)
 
     detector.calibration = CalibrationProfile(
-        temperatures=[round(float(t), 4) for t in temps],
-        shifts=[round(float(s), 4) for s in shifts],
+        temperatures=temps_list,
+        shifts=shifts_list,
         high_precision_thresholds=hp_th,
         balanced_thresholds=bal_th,
         notes=(

@@ -147,12 +147,13 @@ def test_train_v6_cli_defaults_to_clean_recipe_and_preserves_strict_fpr_threshol
     cfg = PatchMilConfig(classes=NZ_65_CLASSES, watchlist=NZ_15_WATCHLIST, image_size=64, pool_k=4)
     det = PatchMilDetector(vit=_MiniViT(), config=cfg, embed_dim=16, grid_size=4)
 
-    # 100 negatives tied at raw logit 0.0 and 2 positives at raw logit +3.0 across 15 weeds
-    n_neg, n_pos = 100, 2
+    # 100 negatives tied at raw logit +2.137 and 20 positives at +5.412 so fine-grid affine
+    # fit picks non-4-decimal-exact (shift, temp) values that test parameter-rounding parity.
+    n_neg, n_pos = 100, 20
     cal_y = np.zeros((n_neg + n_pos, len(NZ_65_CLASSES)), dtype=np.float32)
     cal_y[n_neg:, :15] = 1.0
-    fake_logits = np.zeros((n_neg + n_pos, len(NZ_65_CLASSES)), dtype=np.float32)
-    fake_logits[n_neg:, :15] = 4.0
+    fake_logits = np.full((n_neg + n_pos, len(NZ_65_CLASSES)), 2.137, dtype=np.float32)
+    fake_logits[n_neg:, :15] = 5.412
 
     mp = pytest.MonkeyPatch()
     mp.setattr(train_v6_65cls, "infer_multiscale_65", lambda *_a, **_kw: fake_logits)
@@ -187,14 +188,22 @@ def test_train_v6_cli_defaults_to_clean_recipe_and_preserves_strict_fpr_threshol
     assert receipt["metadata"]["foreign_clutter_neg"] is False
 
     from weedz.classification.patch_geometry import apply_temperature
+    from weedz.classification.patch_mil import CalibrationProfile
 
-    cal_probs_5 = np.round(apply_temperature(fake_logits, temps, shifts=shifts), 5)
-    assert det.calibration is not None
+    persisted_cal = CalibrationProfile.from_dict(manifest["calibration"])
+    assert np.array_equal(temps, np.asarray(persisted_cal.temperatures, dtype=np.float32))
+    assert persisted_cal.shifts is not None
+    assert np.array_equal(shifts, np.asarray(persisted_cal.shifts, dtype=np.float32))
+
+    deployed_probs_5 = np.round(
+        apply_temperature(fake_logits, persisted_cal.temperatures, shifts=persisted_cal.shifts),
+        5,
+    )
     sp0 = NZ_15_WATCHLIST[0]
-    hp0 = det.calibration.high_precision_thresholds[sp0]
-    # Strict '>' on 5-decimal deployed probabilities must keep tied-negative FPR <= 1%
-    assert float((cal_probs_5[:n_neg, 0] > hp0).mean()) <= 0.01
-    assert float((cal_probs_5[n_neg:, 0] > hp0).mean()) == 1.0
+    hp0 = persisted_cal.high_precision_thresholds[sp0]
+    # Strict '>' on 5-decimal deployed probabilities from persisted calibration keeps FPR <= 1%
+    assert float((deployed_probs_5[:n_neg, 0] > hp0).mean()) <= 0.01
+    assert float((deployed_probs_5[n_neg:, 0] > hp0).mean()) == 1.0
 
 
 def test_eval_v6_sweep_deep_verify_reconsiders_runner_up_after_veto(tmp_path: Path) -> None:
@@ -308,3 +317,23 @@ def test_eval_v6_sweep_deep_verify_reconsiders_runner_up_after_veto(tmp_path: Pa
         "s2", rep_path, rep_im, row, [0], False, 3, 0.03, 0.01, px, py, "s2", hm, hp_th, bal_th
     )
     assert tied_bal["alert_tier"] == "below_threshold"
+
+
+def test_overlay_heatmap_unpads_letterbox_on_nonsquare_image() -> None:
+    from research.gpu_experiments.visualize import overlay_heatmap
+    from weedz.classification.patch_geometry import map_patch_peak_to_image
+
+    # Wide 400x200 image: letterboxed into 400x400, content occupies rows 5..14 of a 20x20 grid.
+    img = Image.new("RGB", (400, 200), (0, 0, 0))
+    grid = np.zeros((20, 20), dtype=np.float32)
+    grid[6, 15] = 10.0
+
+    px, py = map_patch_peak_to_image(
+        grid, (0, 0, 400, 200), (400, 200), smooth_kernel=1, padded_square=True
+    )
+    canvas = overlay_heatmap(img, grid, size=(400, 200))
+    # Strip the 30px top banner; find brightest red pixel in blended 400x200 view
+    view_red = np.asarray(canvas)[30:, :, 0]
+    hot_y, hot_x = divmod(int(np.argmax(view_red)), 400)
+    assert abs(hot_x - px * 400) <= 6.0
+    assert abs(hot_y - py * 200) <= 6.0

@@ -179,3 +179,72 @@ def test_cli_skips_corrupt_images_supports_truncated_and_export_placeholder(
     fallback_dir = tmp_path / "out_fallback"
     receipt = export_review_package([missing_finding], fallback_dir)
     assert receipt["exported_candidates"] == 1
+
+
+def test_review_export_ranks_by_alert_tier_and_cli_writes_all_findings(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    img_path = tmp_path / "leaf.jpg"
+    Image.new("RGB", (200, 200), (50, 120, 40)).save(img_path)
+    base: dict[str, Any] = {
+        "image_path": str(img_path),
+        "width": 200,
+        "height": 200,
+        "common_name": "",
+        "nonplant_probability": 0.0,
+        "best_peak_xy": [0.5, 0.5],
+        "best_box_px": [20, 20, 180, 180],
+        "stage_reached": "stage2_verified",
+        "top_watchlist": [],
+        "metadata": {},
+    }
+    below_high_p = {
+        **base,
+        "sample_id": "cortaderia_below",
+        "best_species": "Cortaderia selloana",
+        "best_probability": 0.20,
+        "alert_tier": "below_threshold",
+        "hp_exceedance_ratio": 0.65,
+    }
+    hp_low_p = {
+        **base,
+        "sample_id": "lonicera_alert",
+        "best_species": "Lonicera japonica",
+        "best_probability": 0.01,
+        "alert_tier": "high_precision",
+        "hp_exceedance_ratio": 9.5,
+    }
+    pkg_dir = tmp_path / "ranked_pkg"
+    export_review_package([below_high_p, hp_low_p], pkg_dir, max_items=1)
+    saved = json.loads((pkg_dir / "candidates.json").read_text(encoding="utf-8"))
+    assert [c["sample_id"] for c in saved["candidates"]] == ["lonicera_alert"]
+
+    # CLI with --max-export 1 still persists every screened image in all_findings.json
+    classes = NZ_15_WATCHLIST[:3]
+    cfg = PatchMilConfig(classes=classes, watchlist=classes, image_size=70, pool_k=4)
+    model_dir = tmp_path / "cli_model"
+    PatchMilDetector(vit=_StubViT(), config=cfg, embed_dim=32, grid_size=5).save(model_dir)
+    monkeypatch.setattr(screener_cli, "build_backbone_for_config", lambda _c: _StubViT())
+
+    photos_dir = tmp_path / "three_photos"
+    photos_dir.mkdir()
+    for idx in range(3):
+        Image.new("RGB", (200, 200), (40 + idx * 10, 130, 50)).save(photos_dir / f"p{idx}.jpg")
+
+    cli_out = tmp_path / "cli_out"
+    screener_cli.main(
+        [
+            "--model-dir",
+            str(model_dir),
+            "--input",
+            str(photos_dir),
+            "--output",
+            str(cli_out),
+            "--max-export",
+            "1",
+        ]
+    )
+    exported_cands = json.loads((cli_out / "candidates.json").read_text(encoding="utf-8"))
+    all_findings = json.loads((cli_out / "all_findings.json").read_text(encoding="utf-8"))
+    assert exported_cands["count"] == 1
+    assert len(all_findings) == 3
