@@ -233,6 +233,19 @@ def _forward_block(blk: Any, tokens: torch.Tensor, rope: torch.Tensor | None) ->
     return blk(tokens) if rope is None else blk(tokens, rope=rope)
 
 
+def _infer_grid_size(manifest: dict[str, Any], vit: nn.Module, cfg: PatchMilConfig) -> int:
+    if manifest.get("grid_size") is not None:
+        return int(manifest["grid_size"])
+    vit_grid = getattr(vit, "grid", None)
+    if vit_grid is not None:
+        return int(vit_grid)
+    ps = getattr(getattr(vit, "patch_embed", None), "patch_size", None)
+    if ps is not None:
+        step = int(ps[0] if isinstance(ps, (tuple, list)) else ps)
+        return cfg.image_size // max(1, step)
+    return cfg.image_size // (16 if cfg.backbone == "plantdino_vitl16" else 14)
+
+
 class PatchMilDetector(nn.Module):
     """ViT backbone + PrototypeResidualHead with multiscale inference and checksummed I/O."""
 
@@ -401,6 +414,7 @@ class PatchMilDetector(nn.Module):
             "model_kind": "prototype-residual-patch-mil-v2",
             "weights_file": "weights.pt",
             "weights_sha256": sha,
+            "grid_size": self.grid_size,
             "config": self.config.to_dict(),
             "calibration": self.calibration.to_dict() if self.calibration else None,
             "metadata": extra_metadata or {},
@@ -426,7 +440,7 @@ class PatchMilDetector(nn.Module):
             if manifest.get("calibration")
             else None
         )
-        grid = int(getattr(vit, "grid", cfg.image_size // 16))
+        grid = _infer_grid_size(manifest, vit, cfg)
         embed_dim = int(getattr(vit, "embed_dim", 768))
         detector = cls(vit=vit, config=cfg, calibration=cal, embed_dim=embed_dim, grid_size=grid)
         state = torch.load(weights_path, map_location=device, weights_only=True)

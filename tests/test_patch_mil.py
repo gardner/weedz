@@ -382,3 +382,49 @@ def test_extract_heatmap_boxes_recovers_adaptive_aspect_ratio_boxes() -> None:
     assert bw > 2.2 * bh
     assert abs(x1 - 200) <= 45 and abs(x2 - 600) <= 45
     assert abs(y1 - 100) <= 35 and abs(y2 - 200) <= 35
+
+
+class _Patch14ViTWithoutGridAttr(nn.Module):
+    """Mimics timm PlantCLEF ViT-B/14 (`patch_embed.patch_size = (14, 14)`, no `.grid` attr)."""
+
+    def __init__(self, embed_dim: int = 16) -> None:
+        super().__init__()
+        self.embed_dim = embed_dim
+        self.num_prefix_tokens = 5
+        self.patch_embed = nn.Conv2d(3, embed_dim, kernel_size=14, stride=14)
+        self.patch_embed.patch_size = (14, 14)  # type: ignore[attr-defined]
+        self.blocks = nn.ModuleList([nn.Identity()])
+        self.norm = nn.LayerNorm(embed_dim)
+        self.head = nn.Identity()
+
+    def forward_features(self, x: torch.Tensor) -> torch.Tensor:
+        feat = self.patch_embed(x).flatten(2).transpose(1, 2)
+        prefix = torch.zeros(x.shape[0], self.num_prefix_tokens, self.embed_dim)
+        return self.norm(torch.cat([prefix, feat], dim=1))
+
+
+def test_from_saved_infers_patch14_grid_without_custom_vit_grid_attr(tmp_path: Path) -> None:
+    cfg = PatchMilConfig(
+        classes=DEFAULT_CLASSES[:4],
+        watchlist=DEFAULT_WATCHLIST,
+        image_size=518,
+        pool_k=4,
+        grid_rc=(1, 1),
+        unfreeze_blocks=0,
+        backbone="plantclef_dinov2_vitb14",
+    )
+    det = PatchMilDetector(vit=_Patch14ViTWithoutGridAttr(), config=cfg, embed_dim=16, grid_size=37)
+    ckpt_dir = tmp_path / "plantclef_518"
+    saved_manifest = det.save(ckpt_dir)
+    assert saved_manifest["grid_size"] == 37
+
+    # Simulate pre-existing checkpoint manifest without top-level "grid_size"
+    manifest_path = ckpt_dir / "manifest.json"
+    legacy_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    del legacy_manifest["grid_size"]
+    manifest_path.write_text(json.dumps(legacy_manifest, indent=2) + "\n", encoding="utf-8")
+
+    restored = PatchMilDetector.from_saved(ckpt_dir, vit=_Patch14ViTWithoutGridAttr())
+    assert restored.grid_size == 37
+    pred = restored.predict_image(Image.new("RGB", (300, 200), (40, 110, 50)), multiscale=False)
+    assert pred["whole_heatmap"].shape == (37, 37, 4)
