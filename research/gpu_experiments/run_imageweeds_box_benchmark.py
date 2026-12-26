@@ -236,7 +236,11 @@ def _render_iw_tile(
     pred_boxes: list[tuple[int, int, int, int, float]],
 ) -> Image.Image:
     w, h = im.size
-    top_iou = max((box_iou(pred_boxes[0][:4], g["xyxy_px"]) for g in gt_sp), default=0.0)
+    top_iou = (
+        max((box_iou(pred_boxes[0][:4], g["xyxy_px"]) for g in gt_sp), default=0.0)
+        if pred_boxes
+        else 0.0
+    )
     vis = overlay_heatmap(
         im,
         smooth_patch_grid(grid_c, 3),
@@ -245,7 +249,7 @@ def _render_iw_tile(
         size=(380, 290),
     )
     dr = ImageDraw.Draw(vis)
-    sx, sy = 380.0 / w, 260.0 / h
+    sx, sy = 380.0 / w, 290.0 / h
     for gb in gt_sp:
         gx1, gy1, gx2, gy2 = gb["xyxy_px"]
         dr.rectangle(

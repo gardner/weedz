@@ -337,3 +337,19 @@ def test_overlay_heatmap_unpads_letterbox_on_nonsquare_image() -> None:
     hot_y, hot_x = divmod(int(np.argmax(view_red)), 400)
     assert abs(hot_x - px * 400) <= 6.0
     assert abs(hot_y - py * 200) <= 6.0
+
+
+def test_render_iw_tile_scales_boxes_to_290px_view_height() -> None:
+    from research.gpu_experiments.run_imageweeds_box_benchmark import _render_iw_tile
+
+    im = Image.new("RGB", (400, 200), (0, 0, 0))
+    grid = np.zeros((16, 16), dtype=np.float32)
+    gt_sp = [{"xyxy_px": [100, 180, 200, 200]}]
+    pred = [(110, 180, 210, 200, 3.5)]
+    tile = _render_iw_tile(im, grid, 0.5, 0.5, "Cirsium arvense", gt_sp, pred)
+    assert tile.size == (380, 320)
+    # Cyan GT outline (0, 230, 255) has blue=255; bottom edge gy2=200 maps to y = 30 + 290 - 1 = 319
+    cyan_ys = np.where(np.asarray(tile)[:, 98, 2] > 200)[0]
+    assert len(cyan_ys) > 0
+    assert int(cyan_ys.max()) >= 318
+    assert _render_iw_tile(im, grid, 0.5, 0.5, "Cirsium arvense", gt_sp, []).size == (380, 320)
