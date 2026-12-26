@@ -154,10 +154,60 @@ def test_nz_65_classes_and_corner_watermark_masking() -> None:
         assert lookalike_v6 in NZ_65_CLASSES
 
     # 4:3 trailcam frame with a bright green RECONYX-style logo at (x=0.85, y=0.91)
+    # and a white Browning/Bushnell-style corner logo at (x=0.05, y=0.92)
     arr = np.full((300, 400, 3), 200, dtype=np.uint8)
     arr[270:282, 320:380] = (0, 255, 0)
+    arr[270:282, 10:36] = (255, 255, 255)
     masked = mask_trailcam_bars(Image.fromarray(arr, mode="RGB"), mask_corner_logo=True)
     out = np.asarray(masked)
     assert tuple(out[275, 350]) == (124, 116, 104)
-    # Center-left forest floor at the same y=275 height stays untouched!
+    assert tuple(out[275, 20]) == (124, 116, 104)
+    # Center forest floor at the same y=275 height stays untouched!
     assert tuple(out[275, 100]) == (200, 200, 200)
+
+
+def test_cascade_screener_escalates_affine_shifted_candidate_and_tags_alert_tier(
+    tmp_path: Path,
+) -> None:
+    from weedz.classification.patch_mil import CalibrationProfile
+
+    classes = NZ_15_WATCHLIST[:2]
+    cal = CalibrationProfile(
+        temperatures=[0.5, 0.5],
+        high_precision_thresholds={classes[0]: 0.03, classes[1]: 0.03},
+        balanced_thresholds={classes[0]: 0.001, classes[1]: 0.001},
+        shifts=[3.5, 3.5],
+    )
+    cfg = PatchMilConfig(
+        classes=classes, watchlist=classes, image_size=80, pool_k=4, grid_rc=(2, 2)
+    )
+    det = PatchMilDetector(vit=_StubViT(), config=cfg, calibration=cal, embed_dim=32, grid_size=5)
+    with torch.no_grad():
+        for param in det.head.parameters():
+            param.zero_()
+        # Give class 0 a raw logit around +0.25:
+        # shifted 1x1 prob = sigmoid((0.25 - 3.5)/0.5) = 0.0015 < triage_threshold=0.15,
+        # but unshifted 1x1 triage score = sigmoid(0.25/0.5) = 0.622 >= 0.15 -> MUST escalate!
+        det.head.prior_bias[0] = 0.25
+        det.head.prior_bias[1] = -2.0
+
+    screener = CascadeScreener(
+        detector=det,
+        siglip_encoder=_StubSiglip(),
+        siglip_head=ContextVerifierHead(embed_dim=32, num_classes=2, hidden_dim=16),
+        config=CascadeConfig(triage_threshold=0.15, nonplant_veto_threshold=0.99),
+        device="cpu",
+    )
+    img_path = tmp_path / "affine_candidate.jpg"
+    Image.new("RGB", (320, 240), (60, 110, 50)).save(img_path)
+
+    finding = screener.screen_file(img_path, sample_id="aff-1")
+    assert finding["stage_reached"] == "stage2_verified"
+    assert finding["best_species"] == classes[0]
+    assert finding["alert_tier"] == "balanced"
+
+    with torch.no_grad():
+        det.head.prior_bias[0] = -1.5
+    low_finding = screener.screen_file(img_path, sample_id="aff-low")
+    assert low_finding["stage_reached"] == "stage1a_triage_pass"
+    assert low_finding["alert_tier"] == "below_threshold"

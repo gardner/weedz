@@ -163,7 +163,9 @@ def mask_trailcam_bars(
     if bot_h > 0:
         draw.rectangle([0, h - bot_h, w, h], fill=LETTERBOX_FILL)
     if mask_corner_logo:
-        draw.rectangle([round(w * 0.70), round(h * 0.885), w, h], fill=LETTERBOX_FILL)
+        corner_y = round(h * 0.885)
+        draw.rectangle([0, corner_y, round(w * 0.12), h], fill=LETTERBOX_FILL)
+        draw.rectangle([round(w * 0.70), corner_y, w, h], fill=LETTERBOX_FILL)
     return rgb
 
 
@@ -228,6 +230,31 @@ class CascadeScreener:
         )
         return float(apply_temperature(vetoed, [temp], shifts=shift)[0, 0])
 
+    def _triage_score(self, fast: dict[str, Any]) -> float:
+        cal = self.detector.calibration
+        base = float(fast["best_probability"])
+        if cal is None or cal.shifts is None:
+            return base
+        classes = self.detector.config.classes
+        logits = np.array([float(r["raw_logit"]) for r in fast["watchlist"]], dtype=np.float32)
+        temps = [cal.temperatures[classes.index(str(r["species"]))] for r in fast["watchlist"]]
+        unshifted = apply_temperature(logits[None, :], temps, shifts=None)[0]
+        return float(max(base, float(unshifted.max())))
+
+    def _alert_tier(self, species: str, prob: float) -> str:
+        cal = self.detector.calibration
+        if cal is None:
+            if prob >= 0.75:
+                return "high_precision"
+            return "balanced" if prob >= 0.50 else "below_threshold"
+        hp = cal.high_precision_thresholds.get(species)
+        bal = cal.balanced_thresholds.get(species)
+        if hp is not None and prob >= max(1e-5, hp):
+            return "high_precision"
+        if bal is not None and prob >= max(1e-5, bal):
+            return "balanced"
+        return "below_threshold"
+
     def screen_file(
         self,
         path: Path,
@@ -239,8 +266,9 @@ class CascadeScreener:
         sid = sample_id or path.stem
         upright, model_img = self._prepare(path)
         fast = self.detector.predict_image(model_img, device=self.device, multiscale=False)
-        if not force_deep and fast["best_probability"] < self.config.triage_threshold:
-            return _format_result(sid, path, fast, 0.0, "stage1a_triage_pass", metadata)
+        if not force_deep and self._triage_score(fast) < self.config.triage_threshold:
+            tier = self._alert_tier(str(fast["best_species"]), float(fast["best_probability"]))
+            return _format_result(sid, path, fast, 0.0, "stage1a_triage_pass", metadata, tier)
 
         deep = self.detector.predict_image(model_img, device=self.device, multiscale=True)
         px, py = float(deep["best_peak_xy"][0]), float(deep["best_peak_xy"][1])
@@ -251,7 +279,8 @@ class CascadeScreener:
         )
         deep["best_probability"] = round(adj_prob, 5)
         stage = "stage2_verified" if self.siglip_head is not None else "stage1b_multiscale"
-        return _format_result(sid, path, deep, nonplant_p, stage, metadata)
+        tier = self._alert_tier(str(deep["best_species"]), adj_prob)
+        return _format_result(sid, path, deep, nonplant_p, stage, metadata, tier)
 
 
 def _format_result(
@@ -261,6 +290,7 @@ def _format_result(
     nonplant_prob: float,
     stage: str,
     metadata: dict[str, Any] | None,
+    alert_tier: str = "below_threshold",
 ) -> dict[str, Any]:
     return {
         "sample_id": sample_id,
@@ -270,6 +300,7 @@ def _format_result(
         "best_species": str(pred["best_species"]),
         "common_name": COMMON_NAMES.get(str(pred["best_species"]), ""),
         "best_probability": round(float(pred["best_probability"]), 5),
+        "alert_tier": alert_tier,
         "nonplant_probability": round(float(nonplant_prob), 4),
         "best_peak_xy": [round(float(v), 4) for v in pred["best_peak_xy"]],
         "best_box_px": [int(v) for v in pred["best_box_px"]],
