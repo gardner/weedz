@@ -1,4 +1,4 @@
-"""Dual-GPU v6-Ensemble + SigLIP2-v6 416-site DOC trail-camera and 341 NZ wildlife sweep."""
+"""Dual-GPU v6-Ensemble + SigLIP2-v6 416-site DOC trail-camera and held-out NZ wildlife sweep."""
 
 from __future__ import annotations
 
@@ -35,6 +35,7 @@ from weedz.classification.patch_geometry import (
     pad_to_square,
 )
 from weedz.classification.patch_mil import PatchMilDetector
+from weedz.classification.review_export import finding_export_rank_key
 from weedz.classification.stage2_verifier import (
     ContextVerifierHead,
     Siglip2VisionEncoder,
@@ -270,6 +271,10 @@ def _format_finding(
     }
 
 
+def _select_wildlife_test_rows(manifest_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [r for r in manifest_rows if r.get("role") == "incidental" and r.get("split") == "test"]
+
+
 @torch.inference_mode()
 def sweep_ensemble_lila_and_wildlife(
     det_a: PatchMilDetector,
@@ -285,7 +290,7 @@ def sweep_ensemble_lila_and_wildlife(
     hp_th: dict[str, float],
     bal_th: dict[str, float],
 ) -> dict[str, Any]:
-    """Run dual-GPU ensemble + SigLIP2-v6 sweep on 416 DOC sites and 341 NZ wildlife photos."""
+    """Run dual-GPU ensemble + SigLIP2-v6 sweep on 416 DOC sites and held-out test wildlife."""
     out_dir.mkdir(parents=True, exist_ok=True)
     cal = _extract_cal(det_a, det_b)
 
@@ -395,16 +400,12 @@ def sweep_ensemble_lila_and_wildlife(
     lila_rows = [
         r for r in json.loads((lila_dir / "manifest.json").read_text()) if r.get("is_color", True)
     ]
-    inat_rows = [
-        r
-        for r in json.loads((inat_dir / "manifest.json").read_text())
-        if r["role"] == "incidental" and r["split"] != "train"
-    ]
+    inat_rows = _select_wildlife_test_rows(json.loads((inat_dir / "manifest.json").read_text()))
     lila_f, lila_st = _run_corpus(lila_rows, lila_dir, is_trailcam=True)
     inat_f, inat_st = _run_corpus(inat_rows, inat_dir, is_trailcam=False)
 
-    lila_ranked = sorted(lila_f, key=lambda x: (-x["hp_exceedance_ratio"], -x["best_probability"]))
-    inat_ranked = sorted(inat_f, key=lambda x: (-x["hp_exceedance_ratio"], -x["best_probability"]))
+    lila_ranked = sorted(lila_f, key=finding_export_rank_key, reverse=True)
+    inat_ranked = sorted(inat_f, key=finding_export_rank_key, reverse=True)
     render_top_sheet(
         lila_ranked, out_dir / "contact_sheets" / "sweep_v6_ensemble_lila_416sites_top12.jpg", 12
     )
@@ -433,11 +434,8 @@ def _summarize_sweep(
         if f["best_probability"] > max(1e-5, bal_th[f["best_species"]])
     )
     all_clean = [{k: v for k, v in item.items() if k != "_heatmap"} for item in (lila_f + inat_f)]
-    top_export = sorted(
-        all_clean, key=lambda r: (-r["hp_exceedance_ratio"], -r["best_probability"])
-    )[:150]
     receipt = export_review_package(
-        top_export,
+        all_clean,
         out_dir / "review_batch",
         title="Weedz v6 Dual-Foundation (Pl@ntDINO 768px + SigLIP2-v6) Review Batch",
         max_items=150,
@@ -458,7 +456,7 @@ def _summarize_sweep(
             "sites_posterior_p050": sum(f["best_probability"] >= 0.50 for f in lila_f),
             "top12": [{k: v for k, v in r.items() if k != "_heatmap"} for r in lila_ranked[:12]],
         },
-        "inat_wildlife_341": {
+        "inat_wildlife_test": {
             **inat_st,
             "photos_high_precision": sum(
                 f["best_probability"] > max(1e-5, hp_th[f["best_species"]]) for f in inat_f

@@ -353,3 +353,66 @@ def test_render_iw_tile_scales_boxes_to_290px_view_height() -> None:
     assert len(cyan_ys) > 0
     assert int(cyan_ys.max()) >= 318
     assert _render_iw_tile(im, grid, 0.5, 0.5, "Cirsium arvense", gt_sp, []).size == (380, 320)
+
+
+def test_sweep_filters_wildlife_to_test_split_and_preserves_balanced_alerts_in_export(
+    tmp_path: Path,
+) -> None:
+    import json
+
+    from research.gpu_experiments import eval_v6_sweep
+    from weedz.classification.nz_screener import NZ_15_WATCHLIST
+
+    manifest_rows = [
+        {"sample_id": "tr_1", "role": "incidental", "split": "train", "image_path": "a.jpg"},
+        {"sample_id": "va_1", "role": "incidental", "split": "val", "image_path": "b.jpg"},
+        {"sample_id": "te_1", "role": "incidental", "split": "test", "image_path": "c.jpg"},
+        {"sample_id": "te_pos", "role": "target", "split": "test", "image_path": "d.jpg"},
+    ]
+    selected = eval_v6_sweep._select_wildlife_test_rows(manifest_rows)
+    assert [r["sample_id"] for r in selected] == ["te_1"]
+
+    img_path = tmp_path / "stub.jpg"
+    Image.new("RGB", (200, 200), (40, 120, 40)).save(img_path)
+    hp_th = dict.fromkeys(NZ_15_WATCHLIST, 0.05)
+    hp_th["Asparagus scandens"] = 0.005571
+    hp_th["Ulex europaeus"] = 0.053208
+    bal_th = dict.fromkeys(NZ_15_WATCHLIST, 0.01)
+    bal_th["Asparagus scandens"] = 0.001683
+    bal_th["Ulex europaeus"] = 0.003646
+
+    def _make_item(sid: str, sp: str, prob: float, tier: str, exc: float) -> dict[str, object]:
+        return {
+            "sample_id": sid,
+            "image_path": str(img_path),
+            "width": 200,
+            "height": 200,
+            "best_species": sp,
+            "common_name": "",
+            "best_probability": prob,
+            "alert_tier": tier,
+            "hp_exceedance_ratio": exc,
+            "nonplant_probability": 0.01,
+            "best_peak_xy": [0.5, 0.5],
+            "best_box_px": [20, 20, 180, 180],
+            "stage_reached": "ensemble_stage2_hardware_verified",
+            "metadata": {},
+            "_heatmap": np.zeros((4, 4), dtype=np.float32),
+        }
+
+    # 150 below-threshold Asparagus items (0.269) must not displace 1 balanced Ulex alert (0.075)
+    lila_f = [
+        _make_item(f"asp_{i}", "Asparagus scandens", 0.0015, "below_threshold", 0.269)
+        for i in range(150)
+    ]
+    inat_f = [_make_item("ulex_balanced", "Ulex europaeus", 0.0040, "balanced", 0.075)]
+    st = {"frames_screened": 1, "groups_screened": 1, "sent_to_deep_and_stage2": 1}
+    summary = eval_v6_sweep._summarize_sweep(
+        lila_f, st, lila_f[:12], inat_f, st, inat_f, hp_th, bal_th, tmp_path / "sweep_out"
+    )
+    assert "inat_wildlife_test" in summary
+    assert summary["inat_wildlife_test"]["photos_balanced"] == 1
+    exported = json.loads(
+        (tmp_path / "sweep_out" / "review_batch" / "candidates.json").read_text(encoding="utf-8")
+    )
+    assert exported["candidates"][0]["sample_id"] == "ulex_balanced"

@@ -320,6 +320,11 @@ def main() -> None:
     ap.add_argument("--device-b", default="cuda:1")
     ap.add_argument("--sweep-only", action="store_true")
     ap.add_argument(
+        "--reuse-thresholds-from",
+        type=Path,
+        help="Optional sweep_summary.json to load pre-fit ensemble validation thresholds.",
+    )
+    ap.add_argument(
         "--out", type=Path, default=Path("benchmarks/open-datasets-v6-comprehensive-20261226.json")
     )
     args = ap.parse_args()
@@ -333,9 +338,16 @@ def main() -> None:
 
     det_a = load_saved_detector(args.v6a_dir, args.device_a)
     det_b = load_saved_detector(args.v6b_dir, args.device_b)
-    hp_th, bal_th = fit_ensemble_val_thresholds(
-        det_a, det_b, val_paths, val_y15, args.device_a, args.device_b
-    )
+    if args.reuse_thresholds_from is not None and args.reuse_thresholds_from.exists():
+        saved_th = json.loads(args.reuse_thresholds_from.read_text(encoding="utf-8"))[
+            "ensemble_val_thresholds"
+        ]
+        hp_th = {str(k): float(v) for k, v in saved_th["high_precision_1pct_val_fpr"].items()}
+        bal_th = {str(k): float(v) for k, v in saved_th["balanced_3pct_val_fpr"].items()}
+    else:
+        hp_th, bal_th = fit_ensemble_val_thresholds(
+            det_a, det_b, val_paths, val_y15, args.device_a, args.device_b
+        )
     sig_enc = Siglip2VisionEncoder(SIGLIP2_WEIGHTS, device=args.device_a)
     hs = torch.load(args.siglip_v6, map_location=args.device_a, weights_only=True)
     sig_head = ContextVerifierHead(
@@ -357,15 +369,17 @@ def main() -> None:
         hp_th=hp_th,
         bal_th=bal_th,
     )
-    payload["lila_416site_and_341wildlife_v6_ensemble_sweep"] = {
+    payload.pop("lila_416site_and_341wildlife_v6_ensemble_sweep", None)
+    payload["lila_416site_and_wildlife_test_v6_ensemble_sweep"] = {
         "ensemble_val_thresholds": sweep_res["ensemble_val_thresholds"],
         "lila_hp_sites": sweep_res["lila_416_sites"]["sites_high_precision"],
         "lila_bal_sites": sweep_res["lila_416_sites"]["sites_balanced"],
         "lila_posterior_p050_sites": sweep_res["lila_416_sites"]["sites_posterior_p050"],
         "lila_sent_to_deep_and_stage2": sweep_res["lila_416_sites"]["sent_to_deep_and_stage2"],
-        "wildlife_hp": sweep_res["inat_wildlife_341"]["photos_high_precision"],
-        "wildlife_bal": sweep_res["inat_wildlife_341"]["photos_balanced"],
-        "wildlife_posterior_p050": sweep_res["inat_wildlife_341"]["photos_posterior_p050"],
+        "wildlife_test_count": sweep_res["inat_wildlife_test"]["frames_screened"],
+        "wildlife_hp": sweep_res["inat_wildlife_test"]["photos_high_precision"],
+        "wildlife_bal": sweep_res["inat_wildlife_test"]["photos_balanced"],
+        "wildlife_posterior_p050": sweep_res["inat_wildlife_test"]["photos_posterior_p050"],
         "balanced_species_breakdown": sweep_res["balanced_species_breakdown"],
         "lila_top12": sweep_res["lila_416_sites"]["top12"],
     }

@@ -79,7 +79,7 @@ We acquired, partitioned (strictly by observer, burst, or GPS buffer), and bench
 | **ImageWeeds Human Boxes** | `3,208` field photos, `6,932` human boxes (`1,026` test boxes) | Stratified split, `0` boxes in train | Weakly-supervised Point-in-Box / Macro F1 | `55.4%` (`PlantCLEF`) / `31.3%` (`ViT-B`) $\rightarrow$ **`98.36%`** / **`0.9542`** |
 | **Leafy Spurge Drone Survey** | `900` `39x39` crops + `900` `1024x1024` drone GeoTIFFs | Official `700/100/100` spatial split | Test Accuracy / Precision @ 90% Val Recall | `67.0%` / `63.6%` (CPU repo) $\rightarrow$ **`85.0%`** / **`81.0%`** |
 | **DeepWeeds Rangeland Clutter** | `17,509` field photos (`9,106` negatives, `2,699` test) | Camera-burst grouped split | 9-Class Accuracy / Negative Rejection PR-AUC | `19.08%` (`BioCLIP 2` 0-shot) $\rightarrow$ **`98.15%`** / **`0.9993`** |
-| **DOC LILA NZ Trail Cameras** | `1,818` daytime frames across `416` camera sites + `341` NZ wildlife | Unlabelled operational triage audit | High-Precision Sites (`1%` Val FPR) & Hardware Veto | `51` (`v4`) $\rightarrow$ **`35` DOC sites** (`0` wire cages in top-12) |
+| **DOC LILA NZ Trail Cameras** | `1,818` daytime frames across `416` camera sites + `174` held-out NZ wildlife | Unlabelled operational triage & held-out test audit | High-Precision Sites (`1%` Val FPR) & Hardware Veto | `51` (`v4`) $\rightarrow$ **`30` DOC sites** (`0` wire cages in top-12) |
 
 ---
 
@@ -152,10 +152,10 @@ On the held-out observer-disjoint New Zealand test set (`n = 2,611`), **13 of th
 | *Cortaderia selloana* | Pampas grass | `0.8263` | `87.0%` | `100.0%` | Needs vegetative vs. *C. jubata*/*Austroderia* data |
 | *Cortaderia jubata* | Purple pampas | `0.7389` | `95.5%` | `100.0%` | Needs close-up plume & leaf-sheath data |
 
-**Operational 416-Site DOC Trail-Camera & 341 NZ Wildlife Sweep:**
-- Across `1,818` daytime frames from `416` DOC trail-camera sites and `341` unseen New Zealand wildlife photographs, `v6-Ensemble + SigLIP2-v6` flagged **`35` high-precision DOC camera sites** (`1%` validation FPR) and **`5` wildlife photographs**, exporting a 150-item interactive review batch.
-- Visual audit confirmed **`0` wire-mesh stoat bait cages (`LC2`, `LC3`, `EBR`) and `0` wooden predator-trap boxes (`PS1`, `PS2`)** in the top-12 trail-camera crops, while real *Cytisus scoparius* (`LCC`), urban-reserve *Tradescantia fluminensis* (`WLG_S37`, `PS3_CAM6609`), and riverbed broadleaf rosettes (`WMP_WMILCAM22`) surfaced cleanly.
-- Visual audit also caught one remaining bottom-left `Browning`/`Bushnell` camera logo trigger (`Z20_3II169`), which we immediately masked in `mask_trailcam_bars` ([`src/weedz/classification/nz_screener.py`](../src/weedz/classification/nz_screener.py#L152-L170)).
+**Operational 416-Site DOC Trail-Camera & 174 Held-Out NZ Wildlife Sweep:**
+- Across `1,818` daytime frames from `416` DOC trail-camera sites and `174` strictly held-out (`split == "test"`) New Zealand wildlife photographs, `v6-Ensemble + SigLIP2-v6` flagged **`30` high-precision DOC camera sites** (`1%` validation FPR; `110` balanced) and **`3` held-out wildlife photographs** (`7` balanced), exporting a tier-ranked 150-item interactive review batch.
+- Visual audit confirmed **`0` wire-mesh stoat bait cages (`LC2`, `LC3`, `EBR`) and `0` wooden predator-trap boxes (`PS1`, `PS2`)** in the top-12 trail-camera crops, while real *Cytisus scoparius* (`LCC_R51`, `LCC_R39`), urban-reserve *Tradescantia fluminensis* (`WLG_S37`, `PS3_CAM6609`), and riverbed broadleaf rosettes (`WMP_WMILCAM22`) surfaced cleanly.
+- Masking bottom-left and bottom-right `Browning`/`Bushnell`/`RECONYX` corner watermarks in `mask_trailcam_bars` ([`src/weedz/classification/nz_screener.py`](../src/weedz/classification/nz_screener.py)) eliminated the earlier `Z20_3II169` corner-logo false trigger from the top-12 queue.
 
 ### 2.7 Remaining Limitations Today
 

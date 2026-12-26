@@ -822,440 +822,6 @@
       }
     }
   ],
-  "lila_416site_and_341wildlife_v6_ensemble_sweep": {
-    "ensemble_val_thresholds": {
-      "high_precision_1pct_val_fpr": {
-        "Clematis vitalba": 0.028513,
-        "Cortaderia selloana": 0.30769,
-        "Cortaderia jubata": 0.133374,
-        "Ulex europaeus": 0.053208,
-        "Cytisus scoparius": 0.021593,
-        "Araujia sericifera": 0.068125,
-        "Passiflora tripartita": 0.002013,
-        "Tradescantia fluminensis": 0.003827,
-        "Hedychium gardnerianum": 0.010151,
-        "Solanum mauritianum": 0.029557,
-        "Asparagus scandens": 0.005571,
-        "Berberis darwinii": 0.002113,
-        "Pinus contorta": 0.010426,
-        "Lonicera japonica": 0.001051,
-        "Lupinus polyphyllus": 0.001422
-      },
-      "balanced_3pct_val_fpr": {
-        "Clematis vitalba": 0.003744,
-        "Cortaderia selloana": 0.025322,
-        "Cortaderia jubata": 0.020345,
-        "Ulex europaeus": 0.003646,
-        "Cytisus scoparius": 0.004112,
-        "Araujia sericifera": 0.012685,
-        "Passiflora tripartita": 0.000282,
-        "Tradescantia fluminensis": 0.000837,
-        "Hedychium gardnerianum": 0.001736,
-        "Solanum mauritianum": 0.008061,
-        "Asparagus scandens": 0.001683,
-        "Berberis darwinii": 0.000375,
-        "Pinus contorta": 0.002558,
-        "Lonicera japonica": 0.000245,
-        "Lupinus polyphyllus": 0.000407
-      }
-    },
-    "lila_hp_sites": 35,
-    "lila_bal_sites": 89,
-    "lila_posterior_p050_sites": 0,
-    "lila_sent_to_deep_and_stage2": 336,
-    "wildlife_hp": 5,
-    "wildlife_bal": 10,
-    "wildlife_posterior_p050": 1,
-    "balanced_species_breakdown": {
-      "Asparagus scandens": 23,
-      "Lupinus polyphyllus": 12,
-      "Araujia sericifera": 8,
-      "Tradescantia fluminensis": 8,
-      "Solanum mauritianum": 8,
-      "Pinus contorta": 7,
-      "Cytisus scoparius": 6,
-      "Clematis vitalba": 6,
-      "Berberis darwinii": 6,
-      "Lonicera japonica": 5,
-      "Passiflora tripartita": 5,
-      "Hedychium gardnerianum": 4,
-      "Ulex europaeus": 1
-    },
-    "lila_top12": [
-      {
-        "sample_id": "site:WLG_S37",
-        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/dcd6cb51a167bcd8.jpg",
-        "width": 3264,
-        "height": 2448,
-        "best_species": "Tradescantia fluminensis",
-        "common_name": "Wandering willie",
-        "best_probability": 0.46144,
-        "alert_tier": "high_precision",
-        "hp_exceedance_ratio": 120.563,
-        "nonplant_probability": 0.006,
-        "best_peak_xy": [
-          0.7717,
-          0.2618
-        ],
-        "best_box_px": [
-          2176,
-          298,
-          2861,
-          983
-        ],
-        "stage_reached": "ensemble_stage2_hardware_verified",
-        "metadata": {
-          "source": "LILA NZ Trailcams",
-          "project": "WLG",
-          "location": "WLG_S37",
-          "frames_in_consensus": 3,
-          "category": "cat",
-          "license": "CDLA-Permissive-1.0"
-        }
-      },
-      {
-        "sample_id": "site:WLG_12CS51",
-        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/5ab56be169bc0247.jpg",
-        "width": 3264,
-        "height": 2448,
-        "best_species": "Asparagus scandens",
-        "common_name": "Climbing asparagus",
-        "best_probability": 0.42179,
-        "alert_tier": "high_precision",
-        "hp_exceedance_ratio": 75.714,
-        "nonplant_probability": 0.5607,
-        "best_peak_xy": [
-          0.2123,
-          0.4733
-        ],
-        "best_box_px": [
-          350,
-          816,
-          1035,
-          1501
-        ],
-        "stage_reached": "ensemble_stage2_hardware_verified",
-        "metadata": {
-          "source": "LILA NZ Trailcams",
-          "project": "WLG",
-          "location": "WLG_12CS51",
-          "frames_in_consensus": 3,
-          "category": "cat",
-          "license": "CDLA-Permissive-1.0"
-        }
-      },
-      {
-        "sample_id": "site:LCF_0235_970",
-        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/3a140d8eafafb644.jpg",
-        "width": 3264,
-        "height": 2448,
-        "best_species": "Lupinus polyphyllus",
-        "common_name": "Russell lupin",
-        "best_probability": 0.0626,
-        "alert_tier": "high_precision",
-        "hp_exceedance_ratio": 44.032,
-        "nonplant_probability": 0.26,
-        "best_peak_xy": [
-          0.5199,
-          0.4519
-        ],
-        "best_box_px": [
-          1354,
-          764,
-          2039,
-          1449
-        ],
-        "stage_reached": "ensemble_stage2_hardware_verified",
-        "metadata": {
-          "source": "LILA NZ Trailcams",
-          "project": "LCF",
-          "location": "LCF_0235_970",
-          "frames_in_consensus": 5,
-          "category": "dog",
-          "license": "CDLA-Permissive-1.0"
-        }
-      },
-      {
-        "sample_id": "site:PS3_CAM6609",
-        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/62069c2c36db616d.jpg",
-        "width": 4208,
-        "height": 2368,
-        "best_species": "Tradescantia fluminensis",
-        "common_name": "Wandering willie",
-        "best_probability": 0.14233,
-        "alert_tier": "high_precision",
-        "hp_exceedance_ratio": 37.188,
-        "nonplant_probability": 0.0063,
-        "best_peak_xy": [
-          0.4062,
-          0.7406
-        ],
-        "best_box_px": [
-          1378,
-          1422,
-          2041,
-          2085
-        ],
-        "stage_reached": "ensemble_stage2_hardware_verified",
-        "metadata": {
-          "source": "LILA NZ Trailcams",
-          "project": "PS3",
-          "location": "PS3_CAM6609",
-          "frames_in_consensus": 4,
-          "category": "tomtit",
-          "license": "CDLA-Permissive-1.0"
-        }
-      },
-      {
-        "sample_id": "site:LC3_CORE_CAM",
-        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/b126630cd46238d1.jpg",
-        "width": 3840,
-        "height": 2160,
-        "best_species": "Passiflora tripartita",
-        "common_name": "Banana passionfruit",
-        "best_probability": 0.02992,
-        "alert_tier": "high_precision",
-        "hp_exceedance_ratio": 14.865,
-        "nonplant_probability": 0.6999,
-        "best_peak_xy": [
-          0.6354,
-          0.0741
-        ],
-        "best_box_px": [
-          2138,
-          0,
-          2743,
-          605
-        ],
-        "stage_reached": "ensemble_stage2_hardware_verified",
-        "metadata": {
-          "source": "LILA NZ Trailcams",
-          "project": "LC3",
-          "location": "LC3_CORE_CAM",
-          "frames_in_consensus": 5,
-          "category": "pig",
-          "license": "CDLA-Permissive-1.0"
-        }
-      },
-      {
-        "sample_id": "site:Z20_3II169",
-        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/9eaf27faa68c6ae1.jpg",
-        "width": 3712,
-        "height": 2088,
-        "best_species": "Clematis vitalba",
-        "common_name": "Old man's beard",
-        "best_probability": 0.27622,
-        "alert_tier": "high_precision",
-        "hp_exceedance_ratio": 9.688,
-        "nonplant_probability": 0.0001,
-        "best_peak_xy": [
-          0.004,
-          0.9431
-        ],
-        "best_box_px": [
-          0,
-          1503,
-          585,
-          2088
-        ],
-        "stage_reached": "ensemble_stage2_hardware_verified",
-        "metadata": {
-          "source": "LILA NZ Trailcams",
-          "project": "Z20",
-          "location": "Z20_3II169",
-          "frames_in_consensus": 5,
-          "category": "silvereye",
-          "license": "CDLA-Permissive-1.0"
-        }
-      },
-      {
-        "sample_id": "site:RCN_SBCAM11",
-        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/ec0fa1d063681762.jpg",
-        "width": 4608,
-        "height": 2592,
-        "best_species": "Lupinus polyphyllus",
-        "common_name": "Russell lupin",
-        "best_probability": 0.01074,
-        "alert_tier": "high_precision",
-        "hp_exceedance_ratio": 7.554,
-        "nonplant_probability": 0.1503,
-        "best_peak_xy": [
-          0.488,
-          0.3791
-        ],
-        "best_box_px": [
-          1886,
-          620,
-          2612,
-          1346
-        ],
-        "stage_reached": "ensemble_stage2_hardware_verified",
-        "metadata": {
-          "source": "LILA NZ Trailcams",
-          "project": "RCN",
-          "location": "RCN_SBCAM11",
-          "frames_in_consensus": 2,
-          "category": "robin",
-          "license": "CDLA-Permissive-1.0"
-        }
-      },
-      {
-        "sample_id": "site:Z20_IU191",
-        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/7371ff26e4690d37.jpg",
-        "width": 3712,
-        "height": 2088,
-        "best_species": "Asparagus scandens",
-        "common_name": "Climbing asparagus",
-        "best_probability": 0.03894,
-        "alert_tier": "high_precision",
-        "hp_exceedance_ratio": 6.989,
-        "nonplant_probability": 0.0037,
-        "best_peak_xy": [
-          0.3678,
-          0.3134
-        ],
-        "best_box_px": [
-          1073,
-          362,
-          1658,
-          947
-        ],
-        "stage_reached": "ensemble_stage2_hardware_verified",
-        "metadata": {
-          "source": "LILA NZ Trailcams",
-          "project": "Z20",
-          "location": "Z20_IU191",
-          "frames_in_consensus": 3,
-          "category": "tomtit",
-          "license": "CDLA-Permissive-1.0"
-        }
-      },
-      {
-        "sample_id": "site:W2P_TRAILCAM31",
-        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/a0da43be3768a601.jpg",
-        "width": 3712,
-        "height": 2088,
-        "best_species": "Lupinus polyphyllus",
-        "common_name": "Russell lupin",
-        "best_probability": 0.00529,
-        "alert_tier": "high_precision",
-        "hp_exceedance_ratio": 3.718,
-        "nonplant_probability": 0.0158,
-        "best_peak_xy": [
-          0.0922,
-          0.1567
-        ],
-        "best_box_px": [
-          50,
-          35,
-          635,
-          620
-        ],
-        "stage_reached": "ensemble_stage2_hardware_verified",
-        "metadata": {
-          "source": "LILA NZ Trailcams",
-          "project": "W2P",
-          "location": "W2P_TRAILCAM31",
-          "frames_in_consensus": 5,
-          "category": "black_fronted_tern",
-          "license": "CDLA-Permissive-1.0"
-        }
-      },
-      {
-        "sample_id": "site:WLG_41C749",
-        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/aaceba268a05dc93.jpg",
-        "width": 3264,
-        "height": 2448,
-        "best_species": "Hedychium gardnerianum",
-        "common_name": "Kahili ginger",
-        "best_probability": 0.03574,
-        "alert_tier": "high_precision",
-        "hp_exceedance_ratio": 3.521,
-        "nonplant_probability": 0.0129,
-        "best_peak_xy": [
-          0.4958,
-          0.2191
-        ],
-        "best_box_px": [
-          1276,
-          194,
-          1961,
-          879
-        ],
-        "stage_reached": "ensemble_stage2_hardware_verified",
-        "metadata": {
-          "source": "LILA NZ Trailcams",
-          "project": "WLG",
-          "location": "WLG_41C749",
-          "frames_in_consensus": 3,
-          "category": "cat",
-          "license": "CDLA-Permissive-1.0"
-        }
-      },
-      {
-        "sample_id": "site:LCC_R39",
-        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/30726a19068be2bd.jpg",
-        "width": 2048,
-        "height": 1536,
-        "best_species": "Cytisus scoparius",
-        "common_name": "Scotch broom",
-        "best_probability": 0.07136,
-        "alert_tier": "high_precision",
-        "hp_exceedance_ratio": 3.305,
-        "nonplant_probability": 0.0004,
-        "best_peak_xy": [
-          0.3808,
-          0.0588
-        ],
-        "best_box_px": [
-          565,
-          0,
-          995,
-          430
-        ],
-        "stage_reached": "ensemble_stage2_hardware_verified",
-        "metadata": {
-          "source": "LILA NZ Trailcams",
-          "project": "LCC",
-          "location": "LCC_R39",
-          "frames_in_consensus": 5,
-          "category": "deer",
-          "license": "CDLA-Permissive-1.0"
-        }
-      },
-      {
-        "sample_id": "site:WMP_WMILCAM22",
-        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/f06b183cadbb25e2.jpg",
-        "width": 3712,
-        "height": 2088,
-        "best_species": "Solanum mauritianum",
-        "common_name": "Woolly nightshade",
-        "best_probability": 0.08756,
-        "alert_tier": "high_precision",
-        "hp_exceedance_ratio": 2.962,
-        "nonplant_probability": 0.0744,
-        "best_peak_xy": [
-          0.4062,
-          0.1852
-        ],
-        "best_box_px": [
-          1216,
-          94,
-          1801,
-          679
-        ],
-        "stage_reached": "ensemble_stage2_hardware_verified",
-        "metadata": {
-          "source": "LILA NZ Trailcams",
-          "project": "WMP",
-          "location": "WMP_WMILCAM22",
-          "frames_in_consensus": 5,
-          "category": "oystercatcher",
-          "license": "CDLA-Permissive-1.0"
-        }
-      }
-    ]
-  },
   "imageweeds_human_boxes_benchmark": {
     "dataset": "Project-AgML/ImageWeeds_weed_detection (CC BY 4.0)",
     "total_images": 3208,
@@ -1538,5 +1104,441 @@
     "test_hardware_veto_rate_at_0.80": 1.0,
     "test_real_plant_false_veto_rate_at_0.80": 0.0145,
     "test_15weed_species_mAP": 0.8072
+  },
+  "lila_416site_and_wildlife_test_v6_ensemble_sweep": {
+    "ensemble_val_thresholds": {
+      "high_precision_1pct_val_fpr": {
+        "Clematis vitalba": 0.028513,
+        "Cortaderia selloana": 0.30769,
+        "Cortaderia jubata": 0.133374,
+        "Ulex europaeus": 0.053208,
+        "Cytisus scoparius": 0.021593,
+        "Araujia sericifera": 0.068125,
+        "Passiflora tripartita": 0.002013,
+        "Tradescantia fluminensis": 0.003827,
+        "Hedychium gardnerianum": 0.010151,
+        "Solanum mauritianum": 0.029557,
+        "Asparagus scandens": 0.005571,
+        "Berberis darwinii": 0.002113,
+        "Pinus contorta": 0.010426,
+        "Lonicera japonica": 0.001051,
+        "Lupinus polyphyllus": 0.001422
+      },
+      "balanced_3pct_val_fpr": {
+        "Clematis vitalba": 0.003744,
+        "Cortaderia selloana": 0.025322,
+        "Cortaderia jubata": 0.020345,
+        "Ulex europaeus": 0.003646,
+        "Cytisus scoparius": 0.004112,
+        "Araujia sericifera": 0.012685,
+        "Passiflora tripartita": 0.000282,
+        "Tradescantia fluminensis": 0.000837,
+        "Hedychium gardnerianum": 0.001736,
+        "Solanum mauritianum": 0.008061,
+        "Asparagus scandens": 0.001683,
+        "Berberis darwinii": 0.000375,
+        "Pinus contorta": 0.002558,
+        "Lonicera japonica": 0.000245,
+        "Lupinus polyphyllus": 0.000407
+      }
+    },
+    "lila_hp_sites": 30,
+    "lila_bal_sites": 110,
+    "lila_posterior_p050_sites": 0,
+    "lila_sent_to_deep_and_stage2": 335,
+    "wildlife_test_count": 174,
+    "wildlife_hp": 3,
+    "wildlife_bal": 7,
+    "wildlife_posterior_p050": 1,
+    "balanced_species_breakdown": {
+      "Asparagus scandens": 27,
+      "Solanum mauritianum": 11,
+      "Clematis vitalba": 9,
+      "Berberis darwinii": 9,
+      "Pinus contorta": 9,
+      "Lupinus polyphyllus": 9,
+      "Ulex europaeus": 7,
+      "Lonicera japonica": 6,
+      "Cytisus scoparius": 6,
+      "Tradescantia fluminensis": 6,
+      "Hedychium gardnerianum": 6,
+      "Passiflora tripartita": 4,
+      "Cortaderia selloana": 4,
+      "Araujia sericifera": 4
+    },
+    "lila_top12": [
+      {
+        "sample_id": "site:WLG_S37",
+        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/dcd6cb51a167bcd8.jpg",
+        "width": 3264,
+        "height": 2448,
+        "best_species": "Tradescantia fluminensis",
+        "common_name": "Wandering willie",
+        "best_probability": 0.46144,
+        "alert_tier": "high_precision",
+        "hp_exceedance_ratio": 120.576,
+        "nonplant_probability": 0.006,
+        "best_peak_xy": [
+          0.7717,
+          0.2618
+        ],
+        "best_box_px": [
+          2176,
+          298,
+          2861,
+          983
+        ],
+        "stage_reached": "ensemble_stage2_hardware_verified",
+        "metadata": {
+          "source": "LILA NZ Trailcams",
+          "project": "WLG",
+          "location": "WLG_S37",
+          "frames_in_consensus": 3,
+          "category": "cat",
+          "license": "CDLA-Permissive-1.0"
+        }
+      },
+      {
+        "sample_id": "site:WLG_12CS51",
+        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/5ab56be169bc0247.jpg",
+        "width": 3264,
+        "height": 2448,
+        "best_species": "Asparagus scandens",
+        "common_name": "Climbing asparagus",
+        "best_probability": 0.42179,
+        "alert_tier": "high_precision",
+        "hp_exceedance_ratio": 75.711,
+        "nonplant_probability": 0.5607,
+        "best_peak_xy": [
+          0.2123,
+          0.4733
+        ],
+        "best_box_px": [
+          350,
+          816,
+          1035,
+          1501
+        ],
+        "stage_reached": "ensemble_stage2_hardware_verified",
+        "metadata": {
+          "source": "LILA NZ Trailcams",
+          "project": "WLG",
+          "location": "WLG_12CS51",
+          "frames_in_consensus": 3,
+          "category": "cat",
+          "license": "CDLA-Permissive-1.0"
+        }
+      },
+      {
+        "sample_id": "site:LCF_0235_970",
+        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/3a140d8eafafb644.jpg",
+        "width": 3264,
+        "height": 2448,
+        "best_species": "Lupinus polyphyllus",
+        "common_name": "Russell lupin",
+        "best_probability": 0.06002,
+        "alert_tier": "high_precision",
+        "hp_exceedance_ratio": 42.21,
+        "nonplant_probability": 0.26,
+        "best_peak_xy": [
+          0.5199,
+          0.4519
+        ],
+        "best_box_px": [
+          1354,
+          764,
+          2039,
+          1449
+        ],
+        "stage_reached": "ensemble_stage2_hardware_verified",
+        "metadata": {
+          "source": "LILA NZ Trailcams",
+          "project": "LCF",
+          "location": "LCF_0235_970",
+          "frames_in_consensus": 5,
+          "category": "dog",
+          "license": "CDLA-Permissive-1.0"
+        }
+      },
+      {
+        "sample_id": "site:PS3_CAM6609",
+        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/62069c2c36db616d.jpg",
+        "width": 4208,
+        "height": 2368,
+        "best_species": "Tradescantia fluminensis",
+        "common_name": "Wandering willie",
+        "best_probability": 0.14412,
+        "alert_tier": "high_precision",
+        "hp_exceedance_ratio": 37.658,
+        "nonplant_probability": 0.0063,
+        "best_peak_xy": [
+          0.4062,
+          0.7406
+        ],
+        "best_box_px": [
+          1378,
+          1422,
+          2041,
+          2085
+        ],
+        "stage_reached": "ensemble_stage2_hardware_verified",
+        "metadata": {
+          "source": "LILA NZ Trailcams",
+          "project": "PS3",
+          "location": "PS3_CAM6609",
+          "frames_in_consensus": 4,
+          "category": "tomtit",
+          "license": "CDLA-Permissive-1.0"
+        }
+      },
+      {
+        "sample_id": "site:LC3_CORE_CAM",
+        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/b126630cd46238d1.jpg",
+        "width": 3840,
+        "height": 2160,
+        "best_species": "Passiflora tripartita",
+        "common_name": "Banana passionfruit",
+        "best_probability": 0.04863,
+        "alert_tier": "high_precision",
+        "hp_exceedance_ratio": 24.159,
+        "nonplant_probability": 0.6999,
+        "best_peak_xy": [
+          0.6354,
+          0.0741
+        ],
+        "best_box_px": [
+          2138,
+          0,
+          2743,
+          605
+        ],
+        "stage_reached": "ensemble_stage2_hardware_verified",
+        "metadata": {
+          "source": "LILA NZ Trailcams",
+          "project": "LC3",
+          "location": "LC3_CORE_CAM",
+          "frames_in_consensus": 5,
+          "category": "pig",
+          "license": "CDLA-Permissive-1.0"
+        }
+      },
+      {
+        "sample_id": "site:RCN_SBCAM11",
+        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/ec0fa1d063681762.jpg",
+        "width": 4608,
+        "height": 2592,
+        "best_species": "Lupinus polyphyllus",
+        "common_name": "Russell lupin",
+        "best_probability": 0.00756,
+        "alert_tier": "high_precision",
+        "hp_exceedance_ratio": 5.315,
+        "nonplant_probability": 0.1503,
+        "best_peak_xy": [
+          0.488,
+          0.3791
+        ],
+        "best_box_px": [
+          1886,
+          620,
+          2612,
+          1346
+        ],
+        "stage_reached": "ensemble_stage2_hardware_verified",
+        "metadata": {
+          "source": "LILA NZ Trailcams",
+          "project": "RCN",
+          "location": "RCN_SBCAM11",
+          "frames_in_consensus": 2,
+          "category": "robin",
+          "license": "CDLA-Permissive-1.0"
+        }
+      },
+      {
+        "sample_id": "site:Z20_IU191",
+        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/5e2cf05ca4b75282.jpg",
+        "width": 3712,
+        "height": 2088,
+        "best_species": "Asparagus scandens",
+        "common_name": "Climbing asparagus",
+        "best_probability": 0.02568,
+        "alert_tier": "high_precision",
+        "hp_exceedance_ratio": 4.61,
+        "nonplant_probability": 0.0055,
+        "best_peak_xy": [
+          0.3678,
+          0.3134
+        ],
+        "best_box_px": [
+          1073,
+          362,
+          1658,
+          947
+        ],
+        "stage_reached": "ensemble_stage2_hardware_verified",
+        "metadata": {
+          "source": "LILA NZ Trailcams",
+          "project": "Z20",
+          "location": "Z20_IU191",
+          "frames_in_consensus": 3,
+          "category": "tomtit",
+          "license": "CDLA-Permissive-1.0"
+        }
+      },
+      {
+        "sample_id": "site:LC3_EC05",
+        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/b061f9a5a535ac56.jpg",
+        "width": 3840,
+        "height": 2160,
+        "best_species": "Clematis vitalba",
+        "common_name": "Old man's beard",
+        "best_probability": 0.11418,
+        "alert_tier": "high_precision",
+        "hp_exceedance_ratio": 4.004,
+        "nonplant_probability": 0.0007,
+        "best_peak_xy": [
+          0.1082,
+          0.3649
+        ],
+        "best_box_px": [
+          113,
+          486,
+          718,
+          1091
+        ],
+        "stage_reached": "ensemble_stage2_hardware_verified",
+        "metadata": {
+          "source": "LILA NZ Trailcams",
+          "project": "LC3",
+          "location": "LC3_EC05",
+          "frames_in_consensus": 3,
+          "category": "stoat",
+          "license": "CDLA-Permissive-1.0"
+        }
+      },
+      {
+        "sample_id": "site:LCC_R51",
+        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/cca123c13444ae12.jpg",
+        "width": 2048,
+        "height": 1536,
+        "best_species": "Cytisus scoparius",
+        "common_name": "Scotch broom",
+        "best_probability": 0.08495,
+        "alert_tier": "high_precision",
+        "hp_exceedance_ratio": 3.934,
+        "nonplant_probability": 0.002,
+        "best_peak_xy": [
+          0.3808,
+          0.813
+        ],
+        "best_box_px": [
+          565,
+          1034,
+          995,
+          1464
+        ],
+        "stage_reached": "ensemble_stage2_hardware_verified",
+        "metadata": {
+          "source": "LILA NZ Trailcams",
+          "project": "LCC",
+          "location": "LCC_R51",
+          "frames_in_consensus": 5,
+          "category": "deer",
+          "license": "CDLA-Permissive-1.0"
+        }
+      },
+      {
+        "sample_id": "site:W2P_TRAILCAM31",
+        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/a0da43be3768a601.jpg",
+        "width": 3712,
+        "height": 2088,
+        "best_species": "Lupinus polyphyllus",
+        "common_name": "Russell lupin",
+        "best_probability": 0.00532,
+        "alert_tier": "high_precision",
+        "hp_exceedance_ratio": 3.74,
+        "nonplant_probability": 0.0158,
+        "best_peak_xy": [
+          0.0922,
+          0.1567
+        ],
+        "best_box_px": [
+          50,
+          35,
+          635,
+          620
+        ],
+        "stage_reached": "ensemble_stage2_hardware_verified",
+        "metadata": {
+          "source": "LILA NZ Trailcams",
+          "project": "W2P",
+          "location": "W2P_TRAILCAM31",
+          "frames_in_consensus": 5,
+          "category": "black_fronted_tern",
+          "license": "CDLA-Permissive-1.0"
+        }
+      },
+      {
+        "sample_id": "site:LCC_R39",
+        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/30726a19068be2bd.jpg",
+        "width": 2048,
+        "height": 1536,
+        "best_species": "Cytisus scoparius",
+        "common_name": "Scotch broom",
+        "best_probability": 0.07136,
+        "alert_tier": "high_precision",
+        "hp_exceedance_ratio": 3.305,
+        "nonplant_probability": 0.0091,
+        "best_peak_xy": [
+          0.2605,
+          0.8878
+        ],
+        "best_box_px": [
+          319,
+          1106,
+          749,
+          1536
+        ],
+        "stage_reached": "ensemble_stage2_hardware_verified",
+        "metadata": {
+          "source": "LILA NZ Trailcams",
+          "project": "LCC",
+          "location": "LCC_R39",
+          "frames_in_consensus": 5,
+          "category": "deer",
+          "license": "CDLA-Permissive-1.0"
+        }
+      },
+      {
+        "sample_id": "site:WMP_WMILCAM22",
+        "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/f06b183cadbb25e2.jpg",
+        "width": 3712,
+        "height": 2088,
+        "best_species": "Solanum mauritianum",
+        "common_name": "Woolly nightshade",
+        "best_probability": 0.08842,
+        "alert_tier": "high_precision",
+        "hp_exceedance_ratio": 2.991,
+        "nonplant_probability": 0.0744,
+        "best_peak_xy": [
+          0.4062,
+          0.1852
+        ],
+        "best_box_px": [
+          1216,
+          94,
+          1801,
+          679
+        ],
+        "stage_reached": "ensemble_stage2_hardware_verified",
+        "metadata": {
+          "source": "LILA NZ Trailcams",
+          "project": "WMP",
+          "location": "WMP_WMILCAM22",
+          "frames_in_consensus": 5,
+          "category": "oystercatcher",
+          "license": "CDLA-Permissive-1.0"
+        }
+      }
+    ]
   }
 }
