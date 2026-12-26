@@ -28,7 +28,11 @@ from weedz.classification.patch_geometry import (
 from weedz.classification.patch_mil import PatchMilConfig, PatchMilDetector
 from weedz.classification.screener_cli import build_backbone_for_config
 
-ImageFile.LOAD_TRUNCATED_IMAGES = True
+
+def allow_truncated_images() -> None:
+    """Opt in to Pillow truncated-JPEG loading only inside standalone GPU CLI entrypoints."""
+    ImageFile.LOAD_TRUNCATED_IMAGES = True
+
 
 SIGLIP2_WEIGHTS = Path(
     "/home/gardner/.cache/huggingface/hub/models--google--siglip2-so400m-patch14-384/"

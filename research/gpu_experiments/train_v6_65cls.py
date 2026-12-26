@@ -28,6 +28,7 @@ from research.gpu_experiments.v6_common import (
     FERN_CLASSES,
     N_CLASSES_65,
     SingleImageDataset,
+    allow_truncated_images,
     load_rgb,
     make_label_vec_65,
 )
@@ -341,7 +342,7 @@ def main() -> None:
     ap.add_argument("--lr-scale", type=float, default=0.0)
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
-
+    allow_truncated_images()
     args.out.mkdir(parents=True, exist_ok=True)
     splits = load_v6_splits(
         Path("data/gpu-experiments"),

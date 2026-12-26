@@ -19,6 +19,7 @@ from research.gpu_experiments.v6_common import (
     FERN_CLASSES,
     SIGLIP2_WEIGHTS,
     BatchMultiscaleDataset,
+    allow_truncated_images,
     danish_ground_truth,
     load_saved_detector,
     make_label_vec_65,
@@ -322,7 +323,7 @@ def main() -> None:
         "--out", type=Path, default=Path("benchmarks/open-datasets-v6-comprehensive-20261226.json")
     )
     args = ap.parse_args()
-
+    allow_truncated_images()
     base = Path("data/gpu-experiments")
     val_paths, val_y15, test_paths, test_cls, test_roles, test_y15 = _load_nz_val_and_test(base)
     if args.sweep_only and args.out.exists():

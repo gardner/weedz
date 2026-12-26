@@ -27,6 +27,12 @@ from research.gpu_experiments.v6_common import (  # noqa: E402
 )
 
 
+def test_v6_import_does_not_mutate_pillow_truncated_flag() -> None:
+    from PIL import ImageFile
+
+    assert ImageFile.LOAD_TRUNCATED_IMAGES is False
+
+
 def test_convert_hf_dinov3_to_timm_maps_all_block_tensors() -> None:
     d = 8
     hf: dict[str, torch.Tensor] = {

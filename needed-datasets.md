@@ -61,7 +61,7 @@ These collections contain real New Zealand ground-level vegetation, but they hav
 | --- | --- | --- | --- | --- |
 | **DOC / LILA NZ Trail Cameras** | 2,453,840 public frames across 3,113 camera sites (442,567 midday frames across 1,784 sites) | CDLA-Permissive | https://lila.science/datasets/nz-trailcams | Labels cover animals only. Camera coordinates are omitted from the public release (DOC offers 10 km rounded points on request). |
 | **Wellington Camera Traps (TAIAO)** | 270,450 frames across 187 fixed sites (~185 GB) | CDLA-Permissive | https://datasets.cms.waikato.ac.nz/taiao/wellington_camera_traps/ | Labels cover animals and empty triggers only. Check site overlap with LILA before combined use. |
-| **Mapillary / KartaView NZ** | Geotagged street-level roadside sequences | CC BY-SA (check platform terms) | https://www.mapillary.com/app/ and https://kartaview.org/doc | Unlabelled for plants. Share-alike and platform terms require legal review before redistributing derived datasets. |
+| **KartaView NZ** | Geotagged street-level roadside sequences | CC BY-SA (check platform terms) | https://kartaview.org/doc | Unlabelled for plants. Share-alike and platform terms require legal review before redistributing derived datasets. |
 | **LINZ Aerial Imagery** | 5–30 cm RGB (and selected NIR) orthophotos covering 95% of NZ on `s3://nz-imagery` | CC BY 4.0 | https://registry.opendata.aws/nz-imagery/ | Top-down canopy view only. Cannot identify understory seedlings or climbing vines under canopy. |
 
 ---
