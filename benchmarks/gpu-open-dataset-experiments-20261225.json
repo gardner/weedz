@@ -1,0 +1,774 @@
+{
+  "date": "2026-12-25",
+  "hardware": "2x NVIDIA GeForce RTX 5090 (bf16 autocast, <4 GiB VRAM used per job)",
+  "nz_inaturalist": {
+    "splits": {
+      "train": 1486,
+      "val": 507,
+      "test": 512,
+      "incidental_heldout": 408
+    },
+    "distinct_observers": {
+      "train": 505,
+      "val": 229,
+      "test": 177
+    },
+    "summary_table": [
+      {
+        "model": "B1_intern_bioclip2_zeroshot",
+        "ms_per_image": 26.3,
+        "portrait_macro_pr_auc": 0.829,
+        "portrait_rec_1pct_fpr": 0.6501,
+        "portrait_vs_lookalike_rec_2pct": 0.8687,
+        "incidental_macro_pr_auc": 0.2019,
+        "incidental_any_pr_auc": 0.466,
+        "incidental_rec_5pct_fpr": 0.1111,
+        "incidental_med_rec5": 0.05,
+        "incidental_small_rec5": 0.0167,
+        "incidental_tiny_rec5": 0.0167,
+        "incidental_small_loc": 0.1833,
+        "incidental_tiny_loc": 0.05,
+        "lookalike_composite_fpr5": 0.0583,
+        "pure_bg_fpr5": 0.037
+      },
+      {
+        "model": "B2_intern_plantclef_whole",
+        "ms_per_image": 9.2,
+        "portrait_macro_pr_auc": 0.7807,
+        "portrait_rec_1pct_fpr": 0.6328,
+        "portrait_vs_lookalike_rec_2pct": 0.7161,
+        "incidental_macro_pr_auc": 0.3251,
+        "incidental_any_pr_auc": 0.5363,
+        "incidental_rec_5pct_fpr": 0.2056,
+        "incidental_med_rec5": 0.3833,
+        "incidental_small_rec5": 0.0667,
+        "incidental_tiny_rec5": 0.0167,
+        "incidental_small_loc": 0.0,
+        "incidental_tiny_loc": 0.0,
+        "lookalike_composite_fpr5": 0.0667,
+        "pure_bg_fpr5": 0.0185
+      },
+      {
+        "model": "B3_intern_plantclef_4x4",
+        "ms_per_image": 78.8,
+        "portrait_macro_pr_auc": 0.8068,
+        "portrait_rec_1pct_fpr": 0.5325,
+        "portrait_vs_lookalike_rec_2pct": 0.6986,
+        "incidental_macro_pr_auc": 0.4186,
+        "incidental_any_pr_auc": 0.5934,
+        "incidental_rec_5pct_fpr": 0.3278,
+        "incidental_med_rec5": 0.4,
+        "incidental_small_rec5": 0.0833,
+        "incidental_tiny_rec5": 0.0167,
+        "incidental_small_loc": 0.4333,
+        "incidental_tiny_loc": 0.2,
+        "lookalike_composite_fpr5": 0.0667,
+        "pure_bg_fpr5": 0.0278
+      },
+      {
+        "model": "B4_intern_plantclef_4x4_bioclip2",
+        "ms_per_image": 87.1,
+        "portrait_macro_pr_auc": 0.8461,
+        "portrait_rec_1pct_fpr": 0.6218,
+        "portrait_vs_lookalike_rec_2pct": 0.7704,
+        "incidental_macro_pr_auc": 0.442,
+        "incidental_any_pr_auc": 0.6182,
+        "incidental_rec_5pct_fpr": 0.3389,
+        "incidental_med_rec5": 0.4167,
+        "incidental_small_rec5": 0.1167,
+        "incidental_tiny_rec5": 0.05,
+        "incidental_small_loc": 0.4333,
+        "incidental_tiny_loc": 0.2,
+        "lookalike_composite_fpr5": 0.0667,
+        "pure_bg_fpr5": 0.0278
+      },
+      {
+        "model": "M1_frozen_bioclip2_multilabel_mlp",
+        "ms_per_image": 9.4,
+        "portrait_macro_pr_auc": 0.909,
+        "portrait_rec_1pct_fpr": 0.7555,
+        "portrait_vs_lookalike_rec_2pct": 0.8768,
+        "incidental_macro_pr_auc": 0.1829,
+        "incidental_any_pr_auc": 0.4603,
+        "incidental_rec_5pct_fpr": 0.0611,
+        "incidental_med_rec5": 0.0333,
+        "incidental_small_rec5": 0.0167,
+        "incidental_tiny_rec5": 0.0167,
+        "incidental_small_loc": 0.0,
+        "incidental_tiny_loc": 0.0,
+        "lookalike_composite_fpr5": 0.0667,
+        "pure_bg_fpr5": 0.0278
+      },
+      {
+        "model": "M2_frozen_plantclef_cls_mlp",
+        "ms_per_image": 11.9,
+        "portrait_macro_pr_auc": 0.9034,
+        "portrait_rec_1pct_fpr": 0.7456,
+        "portrait_vs_lookalike_rec_2pct": 0.9505,
+        "incidental_macro_pr_auc": 0.2526,
+        "incidental_any_pr_auc": 0.5366,
+        "incidental_rec_5pct_fpr": 0.1333,
+        "incidental_med_rec5": 0.15,
+        "incidental_small_rec5": 0.0333,
+        "incidental_tiny_rec5": 0.0333,
+        "incidental_small_loc": 0.0,
+        "incidental_tiny_loc": 0.0,
+        "lookalike_composite_fpr5": 0.0417,
+        "pure_bg_fpr5": 0.0556
+      },
+      {
+        "model": "M3a_frozen_patch_mil_single518",
+        "ms_per_image": 4.3,
+        "portrait_macro_pr_auc": 0.8763,
+        "portrait_rec_1pct_fpr": 0.7308,
+        "portrait_vs_lookalike_rec_2pct": 0.8541,
+        "incidental_macro_pr_auc": 0.5484,
+        "incidental_any_pr_auc": 0.667,
+        "incidental_rec_5pct_fpr": 0.3444,
+        "incidental_med_rec5": 0.3833,
+        "incidental_small_rec5": 0.1333,
+        "incidental_tiny_rec5": 0.1167,
+        "incidental_small_loc": 0.9,
+        "incidental_tiny_loc": 0.9333,
+        "lookalike_composite_fpr5": 0.0917,
+        "pure_bg_fpr5": 0.0
+      },
+      {
+        "model": "M3b_frozen_patch_mil_multiscale2x2",
+        "ms_per_image": 33.4,
+        "portrait_macro_pr_auc": 0.8822,
+        "portrait_rec_1pct_fpr": 0.7077,
+        "portrait_vs_lookalike_rec_2pct": 0.908,
+        "incidental_macro_pr_auc": 0.6489,
+        "incidental_any_pr_auc": 0.7402,
+        "incidental_rec_5pct_fpr": 0.5333,
+        "incidental_med_rec5": 0.5333,
+        "incidental_small_rec5": 0.2667,
+        "incidental_tiny_rec5": 0.1667,
+        "incidental_small_loc": 0.9167,
+        "incidental_tiny_loc": 0.9333,
+        "lookalike_composite_fpr5": 0.0917,
+        "pure_bg_fpr5": 0.0
+      },
+      {
+        "model": "M4a_finetuned_patch_mil_single518",
+        "ms_per_image": 4.3,
+        "portrait_macro_pr_auc": 0.9234,
+        "portrait_rec_1pct_fpr": 0.7566,
+        "portrait_vs_lookalike_rec_2pct": 0.9362,
+        "incidental_macro_pr_auc": 0.72,
+        "incidental_any_pr_auc": 0.8371,
+        "incidental_rec_5pct_fpr": 0.6278,
+        "incidental_med_rec5": 0.75,
+        "incidental_small_rec5": 0.4,
+        "incidental_tiny_rec5": 0.2167,
+        "incidental_small_loc": 0.95,
+        "incidental_tiny_loc": 0.9167,
+        "lookalike_composite_fpr5": 0.0917,
+        "pure_bg_fpr5": 0.0
+      },
+      {
+        "model": "M4b_finetuned_patch_mil_multiscale2x2",
+        "ms_per_image": 31.9,
+        "portrait_macro_pr_auc": 0.9398,
+        "portrait_rec_1pct_fpr": 0.8052,
+        "portrait_vs_lookalike_rec_2pct": 0.9632,
+        "incidental_macro_pr_auc": 0.7875,
+        "incidental_any_pr_auc": 0.8684,
+        "incidental_rec_5pct_fpr": 0.6833,
+        "incidental_med_rec5": 0.7667,
+        "incidental_small_rec5": 0.4667,
+        "incidental_tiny_rec5": 0.25,
+        "incidental_small_loc": 0.9667,
+        "incidental_tiny_loc": 0.9,
+        "lookalike_composite_fpr5": 0.075,
+        "pure_bg_fpr5": 0.0185
+      },
+      {
+        "model": "M4c_finetuned_patch_mil_multiscale3x3",
+        "ms_per_image": 54.9,
+        "portrait_macro_pr_auc": 0.9388,
+        "portrait_rec_1pct_fpr": 0.8142,
+        "portrait_vs_lookalike_rec_2pct": 0.92,
+        "incidental_macro_pr_auc": 0.8389,
+        "incidental_any_pr_auc": 0.892,
+        "incidental_rec_5pct_fpr": 0.7778,
+        "incidental_med_rec5": 0.7667,
+        "incidental_small_rec5": 0.6333,
+        "incidental_tiny_rec5": 0.3333,
+        "incidental_small_loc": 0.9,
+        "incidental_tiny_loc": 0.9,
+        "lookalike_composite_fpr5": 0.075,
+        "pure_bg_fpr5": 0.0185
+      },
+      {
+        "model": "M5_twostage_dino_plus_bioclip2",
+        "ms_per_image": 79.4,
+        "portrait_macro_pr_auc": 0.9355,
+        "portrait_rec_1pct_fpr": 0.8131,
+        "portrait_vs_lookalike_rec_2pct": 0.9287,
+        "incidental_macro_pr_auc": 0.8205,
+        "incidental_any_pr_auc": 0.8917,
+        "incidental_rec_5pct_fpr": 0.75,
+        "incidental_med_rec5": 0.8333,
+        "incidental_small_rec5": 0.6167,
+        "incidental_tiny_rec5": 0.2833,
+        "incidental_small_loc": 0.9,
+        "incidental_tiny_loc": 0.9,
+        "lookalike_composite_fpr5": 0.0667,
+        "pure_bg_fpr5": 0.0185
+      },
+      {
+        "model": "M6_proto_sharp_k4_single518",
+        "ms_per_image": 4.1,
+        "portrait_macro_pr_auc": 0.9397,
+        "portrait_rec_1pct_fpr": 0.8205,
+        "portrait_vs_lookalike_rec_2pct": 0.9599,
+        "incidental_macro_pr_auc": 0.7293,
+        "incidental_any_pr_auc": 0.826,
+        "incidental_rec_5pct_fpr": 0.6167,
+        "incidental_med_rec5": 0.6,
+        "incidental_small_rec5": 0.3167,
+        "incidental_tiny_rec5": 0.1,
+        "incidental_small_loc": 0.3667,
+        "incidental_tiny_loc": 0.2167,
+        "lookalike_composite_fpr5": 0.0833,
+        "pure_bg_fpr5": 0.0093
+      },
+      {
+        "model": "M6_proto_sharp_k4_multiscale3x3",
+        "ms_per_image": 53.8,
+        "portrait_macro_pr_auc": 0.9394,
+        "portrait_rec_1pct_fpr": 0.8108,
+        "portrait_vs_lookalike_rec_2pct": 0.9102,
+        "incidental_macro_pr_auc": 0.8406,
+        "incidental_any_pr_auc": 0.9011,
+        "incidental_rec_5pct_fpr": 0.7667,
+        "incidental_med_rec5": 0.6833,
+        "incidental_small_rec5": 0.5833,
+        "incidental_tiny_rec5": 0.3167,
+        "incidental_small_loc": 0.6167,
+        "incidental_tiny_loc": 0.4833,
+        "lookalike_composite_fpr5": 0.075,
+        "pure_bg_fpr5": 0.0185
+      },
+      {
+        "model": "M7_general_dinov2_single518",
+        "ms_per_image": 4.6,
+        "portrait_macro_pr_auc": 0.9192,
+        "portrait_rec_1pct_fpr": 0.7924,
+        "portrait_vs_lookalike_rec_2pct": 0.9341,
+        "incidental_macro_pr_auc": 0.7222,
+        "incidental_any_pr_auc": 0.8117,
+        "incidental_rec_5pct_fpr": 0.6333,
+        "incidental_med_rec5": 0.4333,
+        "incidental_small_rec5": 0.35,
+        "incidental_tiny_rec5": 0.15,
+        "incidental_small_loc": 1.0,
+        "incidental_tiny_loc": 1.0,
+        "lookalike_composite_fpr5": 0.0833,
+        "pure_bg_fpr5": 0.0093
+      },
+      {
+        "model": "M7_general_dinov2_multiscale3x3",
+        "ms_per_image": 56.8,
+        "portrait_macro_pr_auc": 0.8429,
+        "portrait_rec_1pct_fpr": 0.5681,
+        "portrait_vs_lookalike_rec_2pct": 0.8275,
+        "incidental_macro_pr_auc": 0.7819,
+        "incidental_any_pr_auc": 0.8216,
+        "incidental_rec_5pct_fpr": 0.6944,
+        "incidental_med_rec5": 0.3833,
+        "incidental_small_rec5": 0.35,
+        "incidental_tiny_rec5": 0.2167,
+        "incidental_small_loc": 0.9667,
+        "incidental_tiny_loc": 1.0,
+        "lookalike_composite_fpr5": 0.0917,
+        "pure_bg_fpr5": 0.0
+      }
+    ],
+    "cortaderia_genus_merged_m6_3x3": {
+      "macro_pr_auc": 0.9491,
+      "macro_recall_at_1pct_fpr": 0.8189,
+      "macro_recall_at_5pct_fpr": 0.945,
+      "macro_vs_lookalikes_rec_at_2pct_fpr": 0.8803,
+      "per_target": {
+        "Clematis vitalba": {
+          "pr_auc": 0.9467,
+          "roc_auc": 0.9896,
+          "recall_at_1pct_fpr": 0.8431,
+          "recall_at_5pct_fpr": 0.9412,
+          "vs_lookalikes_pr_auc": 0.9687,
+          "vs_lookalikes_rec_at_2pct_fpr": 0.902,
+          "lookalike_fpr_at_global_1pct": 0.0041
+        },
+        "Cortaderia selloana": {
+          "pr_auc": 0.9351,
+          "roc_auc": 0.9905,
+          "recall_at_1pct_fpr": 0.7288,
+          "recall_at_5pct_fpr": 0.9322,
+          "vs_lookalikes_pr_auc": 0.9544,
+          "vs_lookalikes_rec_at_2pct_fpr": 0.7966,
+          "lookalike_fpr_at_global_1pct": 0.0083
+        },
+        "Ulex europaeus": {
+          "pr_auc": 0.9654,
+          "roc_auc": 0.9943,
+          "recall_at_1pct_fpr": 0.8846,
+          "recall_at_5pct_fpr": 0.9615,
+          "vs_lookalikes_pr_auc": 0.9875,
+          "vs_lookalikes_rec_at_2pct_fpr": 0.9423,
+          "lookalike_fpr_at_global_1pct": 0.0041
+        }
+      }
+    },
+    "real_nz_incidental_top12": [
+      {
+        "sample_id": "inat-421698684-777604463",
+        "original_taxon": "Danaus plexippus",
+        "observer": "dsmith95",
+        "predicted_weed": "Clematis vitalba",
+        "prob": 0.8762,
+        "peak_xy": [
+          0.68,
+          0.656
+        ]
+      },
+      {
+        "sample_id": "inat-421134956-776439793",
+        "original_taxon": "Nestor notabilis",
+        "observer": "jasper_dvs",
+        "predicted_weed": "Ulex europaeus",
+        "prob": 0.8312,
+        "peak_xy": [
+          0.303,
+          0.656
+        ]
+      },
+      {
+        "sample_id": "inat-419053952-772189977",
+        "original_taxon": "Bovista plumbea",
+        "observer": "alinezevieski",
+        "predicted_weed": "Ulex europaeus",
+        "prob": 0.8242,
+        "peak_xy": [
+          0.057,
+          0.364
+        ]
+      },
+      {
+        "sample_id": "inat-421435643-777063941",
+        "original_taxon": "Cygnus olor",
+        "observer": "laura-nz",
+        "predicted_weed": "Cortaderia selloana",
+        "prob": 0.816,
+        "peak_xy": [
+          0.446,
+          0.032
+        ]
+      },
+      {
+        "sample_id": "inat-421691412-777588808",
+        "original_taxon": "Lampides boeticus",
+        "observer": "craigsling",
+        "predicted_weed": "Ulex europaeus",
+        "prob": 0.7337,
+        "peak_xy": [
+          0.736,
+          0.666
+        ]
+      },
+      {
+        "sample_id": "inat-417361072-768790198",
+        "original_taxon": "Tadorna variegata",
+        "observer": "liadan_dickie",
+        "predicted_weed": "Cortaderia selloana",
+        "prob": 0.4708,
+        "peak_xy": [
+          0.745,
+          0.319
+        ]
+      },
+      {
+        "sample_id": "inat-421691496-777588885",
+        "original_taxon": "Zizina otis labradus",
+        "observer": "craigsling",
+        "predicted_weed": "Ulex europaeus",
+        "prob": 0.4562,
+        "peak_xy": [
+          0.303,
+          0.646
+        ]
+      },
+      {
+        "sample_id": "inat-421443334-777080315",
+        "original_taxon": "Tursiops truncatus",
+        "observer": "phoenixwhite",
+        "predicted_weed": "Clematis vitalba",
+        "prob": 0.4129,
+        "peak_xy": [
+          0.035,
+          0.652
+        ]
+      },
+      {
+        "sample_id": "inat-416833854-767727421",
+        "original_taxon": "Ileodictyon cibarium",
+        "observer": "mopy08",
+        "predicted_weed": "Ulex europaeus",
+        "prob": 0.397,
+        "peak_xy": [
+          0.68,
+          0.912
+        ]
+      },
+      {
+        "sample_id": "inat-421697119-777600544",
+        "original_taxon": "Apis mellifera",
+        "observer": "dsmith95",
+        "predicted_weed": "Ulex europaeus",
+        "prob": 0.3667,
+        "peak_xy": [
+          0.905,
+          0.912
+        ]
+      },
+      {
+        "sample_id": "inat-421692679-777591510",
+        "original_taxon": "Miomantis caffra",
+        "observer": "max34020",
+        "predicted_weed": "Cortaderia selloana",
+        "prob": 0.2729,
+        "peak_xy": [
+          0.032,
+          0.203
+        ]
+      },
+      {
+        "sample_id": "inat-421681060-777569897",
+        "original_taxon": "Oxysarcodexia varia",
+        "observer": "gianrob",
+        "predicted_weed": "Cortaderia selloana",
+        "prob": 0.2556,
+        "peak_xy": [
+          0.5,
+          0.176
+        ]
+      }
+    ]
+  },
+  "danish_roadside": {
+    "splits": {
+      "train": 180,
+      "val": 53,
+      "test": 57,
+      "multilabel": 48
+    },
+    "intern_plantclef_whole": {
+      "ms_per_image": 134.3,
+      "test_monolabel": {
+        "macro_pr_auc": 0.5001,
+        "top1_pos_recovery": "23/56 (41.1%)",
+        "top3_pos_recovery": "41/56 (73.2%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.6898,
+          "Cytisus scoparius": 0.4248,
+          "Rosa rugosa": 0.835,
+          "Lupinus polyphyllus": 0.1288,
+          "Pastinaca sativa": 0.2061,
+          "Reynoutria": 0.7161
+        },
+        "any_weed_vs_nospecies_pr_auc": 0.9977,
+        "any_weed_rec_at_5pct_nospecies_fpr": 0.875,
+        "macro_rec_at_5pct_fpr": 0.392,
+        "macro_f1_at_val_thresh": 0.4337
+      },
+      "test_multilabel": {
+        "macro_pr_auc": 0.6292,
+        "top1_pos_recovery": "26/96 (27.1%)",
+        "top3_pos_recovery": "63/96 (65.6%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.8539,
+          "Cytisus scoparius": 0.6321,
+          "Rosa rugosa": 0.7617,
+          "Lupinus polyphyllus": 0.7297,
+          "Pastinaca sativa": 0.7221,
+          "Reynoutria": 0.0756
+        },
+        "macro_f1_at_val_thresh": 0.5043
+      }
+    },
+    "intern_plantclef_4x4": {
+      "ms_per_image": 251.1,
+      "test_monolabel": {
+        "macro_pr_auc": 0.7191,
+        "top1_pos_recovery": "33/56 (58.9%)",
+        "top3_pos_recovery": "49/56 (87.5%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.8638,
+          "Cytisus scoparius": 0.9233,
+          "Rosa rugosa": 0.9114,
+          "Lupinus polyphyllus": 0.54,
+          "Pastinaca sativa": 0.3331,
+          "Reynoutria": 0.7431
+        },
+        "any_weed_vs_nospecies_pr_auc": 0.9973,
+        "any_weed_rec_at_5pct_nospecies_fpr": 0.8571,
+        "macro_rec_at_5pct_fpr": 0.6159,
+        "macro_f1_at_val_thresh": 0.5316
+      },
+      "test_multilabel": {
+        "macro_pr_auc": 0.8286,
+        "top1_pos_recovery": "37/96 (38.5%)",
+        "top3_pos_recovery": "81/96 (84.4%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.8754,
+          "Cytisus scoparius": 0.8588,
+          "Rosa rugosa": 0.9318,
+          "Lupinus polyphyllus": 0.9219,
+          "Pastinaca sativa": 0.8123,
+          "Reynoutria": 0.5714
+        },
+        "macro_f1_at_val_thresh": 0.6252
+      }
+    },
+    "frozen_patch_mil_whole": {
+      "ms_per_image": 137.3,
+      "test_monolabel": {
+        "macro_pr_auc": 0.6784,
+        "top1_pos_recovery": "40/56 (71.4%)",
+        "top3_pos_recovery": "51/56 (91.1%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.8302,
+          "Cytisus scoparius": 0.905,
+          "Rosa rugosa": 0.9216,
+          "Lupinus polyphyllus": 0.0985,
+          "Pastinaca sativa": 0.3153,
+          "Reynoutria": 1.0
+        },
+        "any_weed_vs_nospecies_pr_auc": 0.9807,
+        "any_weed_rec_at_5pct_nospecies_fpr": 0.3214,
+        "macro_rec_at_5pct_fpr": 0.5591,
+        "macro_f1_at_val_thresh": 0.5098
+      },
+      "test_multilabel": {
+        "macro_pr_auc": 0.7019,
+        "top1_pos_recovery": "43/96 (44.8%)",
+        "top3_pos_recovery": "85/96 (88.5%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.7987,
+          "Cytisus scoparius": 0.9389,
+          "Rosa rugosa": 0.9039,
+          "Lupinus polyphyllus": 0.6337,
+          "Pastinaca sativa": 0.8883,
+          "Reynoutria": 0.0482
+        },
+        "macro_f1_at_val_thresh": 0.5405
+      }
+    },
+    "frozen_patch_mil_whole+2x2": {
+      "ms_per_image": 213.5,
+      "test_monolabel": {
+        "macro_pr_auc": 0.6553,
+        "top1_pos_recovery": "42/56 (75.0%)",
+        "top3_pos_recovery": "50/56 (89.3%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.8014,
+          "Cytisus scoparius": 0.6531,
+          "Rosa rugosa": 0.9257,
+          "Lupinus polyphyllus": 0.0756,
+          "Pastinaca sativa": 0.635,
+          "Reynoutria": 0.8409
+        },
+        "any_weed_vs_nospecies_pr_auc": 0.9928,
+        "any_weed_rec_at_5pct_nospecies_fpr": 0.6607,
+        "macro_rec_at_5pct_fpr": 0.5151,
+        "macro_f1_at_val_thresh": 0.5833
+      },
+      "test_multilabel": {
+        "macro_pr_auc": 0.6855,
+        "top1_pos_recovery": "45/96 (46.9%)",
+        "top3_pos_recovery": "86/96 (89.6%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.7827,
+          "Cytisus scoparius": 0.7981,
+          "Rosa rugosa": 0.9367,
+          "Lupinus polyphyllus": 0.5861,
+          "Pastinaca sativa": 0.9588,
+          "Reynoutria": 0.0505
+        },
+        "macro_f1_at_val_thresh": 0.617
+      }
+    },
+    "finetuned_patch_mil_whole": {
+      "ms_per_image": 138.4,
+      "test_monolabel": {
+        "macro_pr_auc": 0.7684,
+        "top1_pos_recovery": "44/56 (78.6%)",
+        "top3_pos_recovery": "54/56 (96.4%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.949,
+          "Cytisus scoparius": 1.0,
+          "Rosa rugosa": 0.9486,
+          "Lupinus polyphyllus": 0.1536,
+          "Pastinaca sativa": 0.5593,
+          "Reynoutria": 1.0
+        },
+        "any_weed_vs_nospecies_pr_auc": 0.9807,
+        "any_weed_rec_at_5pct_nospecies_fpr": 0.3214,
+        "macro_rec_at_5pct_fpr": 0.6649,
+        "macro_f1_at_val_thresh": 0.631
+      },
+      "test_multilabel": {
+        "macro_pr_auc": 0.7544,
+        "top1_pos_recovery": "45/96 (46.9%)",
+        "top3_pos_recovery": "85/96 (88.5%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.855,
+          "Cytisus scoparius": 0.9497,
+          "Rosa rugosa": 0.9292,
+          "Lupinus polyphyllus": 0.7793,
+          "Pastinaca sativa": 0.9689,
+          "Reynoutria": 0.0446
+        },
+        "macro_f1_at_val_thresh": 0.5787
+      }
+    },
+    "finetuned_patch_mil_multiscale": {
+      "ms_per_image": 223.5,
+      "test_monolabel": {
+        "macro_pr_auc": 0.7803,
+        "top1_pos_recovery": "42/56 (75.0%)",
+        "top3_pos_recovery": "52/56 (92.9%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.9346,
+          "Cytisus scoparius": 0.9556,
+          "Rosa rugosa": 0.9466,
+          "Lupinus polyphyllus": 0.0577,
+          "Pastinaca sativa": 0.787,
+          "Reynoutria": 1.0
+        },
+        "any_weed_vs_nospecies_pr_auc": 0.9868,
+        "any_weed_rec_at_5pct_nospecies_fpr": 0.4643,
+        "macro_rec_at_5pct_fpr": 0.695,
+        "macro_f1_at_val_thresh": 0.6644
+      },
+      "test_multilabel": {
+        "macro_pr_auc": 0.7717,
+        "top1_pos_recovery": "47/96 (49.0%)",
+        "top3_pos_recovery": "87/96 (90.6%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.8713,
+          "Cytisus scoparius": 0.9688,
+          "Rosa rugosa": 0.9393,
+          "Lupinus polyphyllus": 0.8584,
+          "Pastinaca sativa": 0.9421,
+          "Reynoutria": 0.0505
+        },
+        "macro_f1_at_val_thresh": 0.6433
+      }
+    },
+    "proto_residual_patch_mil_whole": {
+      "ms_per_image": 131.9,
+      "test_monolabel": {
+        "macro_pr_auc": 0.8086,
+        "top1_pos_recovery": "47/56 (83.9%)",
+        "top3_pos_recovery": "55/56 (98.2%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.9436,
+          "Cytisus scoparius": 1.0,
+          "Rosa rugosa": 0.9098,
+          "Lupinus polyphyllus": 0.537,
+          "Pastinaca sativa": 0.4613,
+          "Reynoutria": 1.0
+        },
+        "any_weed_vs_nospecies_pr_auc": 0.9928,
+        "any_weed_rec_at_5pct_nospecies_fpr": 0.6607,
+        "macro_rec_at_5pct_fpr": 0.7284,
+        "macro_f1_at_val_thresh": 0.7014
+      },
+      "test_multilabel": {
+        "macro_pr_auc": 0.7818,
+        "top1_pos_recovery": "44/96 (45.8%)",
+        "top3_pos_recovery": "86/96 (89.6%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.9022,
+          "Cytisus scoparius": 0.9621,
+          "Rosa rugosa": 0.9425,
+          "Lupinus polyphyllus": 0.9051,
+          "Pastinaca sativa": 0.9029,
+          "Reynoutria": 0.0761
+        },
+        "macro_f1_at_val_thresh": 0.5494
+      }
+    },
+    "proto_residual_patch_mil_2x2": {
+      "ms_per_image": 241.9,
+      "test_monolabel": {
+        "macro_pr_auc": 0.8722,
+        "top1_pos_recovery": "52/56 (92.9%)",
+        "top3_pos_recovery": "55/56 (98.2%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.9456,
+          "Cytisus scoparius": 1.0,
+          "Rosa rugosa": 0.9186,
+          "Lupinus polyphyllus": 0.6667,
+          "Pastinaca sativa": 0.7022,
+          "Reynoutria": 1.0
+        },
+        "any_weed_vs_nospecies_pr_auc": 0.998,
+        "any_weed_rec_at_5pct_nospecies_fpr": 0.8929,
+        "macro_rec_at_5pct_fpr": 0.7673,
+        "macro_f1_at_val_thresh": 0.6677
+      },
+      "test_multilabel": {
+        "macro_pr_auc": 0.8165,
+        "top1_pos_recovery": "46/96 (47.9%)",
+        "top3_pos_recovery": "88/96 (91.7%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.9288,
+          "Cytisus scoparius": 0.9722,
+          "Rosa rugosa": 0.9443,
+          "Lupinus polyphyllus": 0.9646,
+          "Pastinaca sativa": 0.9393,
+          "Reynoutria": 0.15
+        },
+        "macro_f1_at_val_thresh": 0.6951
+      }
+    },
+    "proto_residual_patch_mil_3x3": {
+      "ms_per_image": 245.6,
+      "test_monolabel": {
+        "macro_pr_auc": 0.8003,
+        "top1_pos_recovery": "50/56 (89.3%)",
+        "top3_pos_recovery": "55/56 (98.2%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.9471,
+          "Cytisus scoparius": 1.0,
+          "Rosa rugosa": 0.9244,
+          "Lupinus polyphyllus": 0.4167,
+          "Pastinaca sativa": 0.5633,
+          "Reynoutria": 0.95
+        },
+        "any_weed_vs_nospecies_pr_auc": 0.9946,
+        "any_weed_rec_at_5pct_nospecies_fpr": 0.7321,
+        "macro_rec_at_5pct_fpr": 0.8228,
+        "macro_f1_at_val_thresh": 0.7431
+      },
+      "test_multilabel": {
+        "macro_pr_auc": 0.8201,
+        "top1_pos_recovery": "46/96 (47.9%)",
+        "top3_pos_recovery": "91/96 (94.8%)",
+        "per_class_pr_auc": {
+          "Solidago": 0.9185,
+          "Cytisus scoparius": 0.9643,
+          "Rosa rugosa": 0.9801,
+          "Lupinus polyphyllus": 0.9694,
+          "Pastinaca sativa": 0.9602,
+          "Reynoutria": 0.1278
+        },
+        "macro_f1_at_val_thresh": 0.721
+      }
+    }
+  }
+}

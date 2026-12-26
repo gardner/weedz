@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" width="1040" height="500" role="img">
+  <title>NZ Multi-Scale Incidental Weed Detection Progression (B1 to v6b)</title>
+  <desc>Grouped bar chart comparing Macro PR-AUC, Medium/Small/Tiny Recall at 5% FPR, and Small-Weed Pointing Localization across 5 model generations on n=408 held-out NZ incidental scenes.</desc>
+  <rect x="0" y="0" width="1040" height="500" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="36" y="38" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#1f2328">NZ Incidental Background Weed Detection by Object Scale (Held-Out n = 408)</text>
+  <text x="36" y="60" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#57606a">Progression from intern zero-shot baselines (B1, B3) to 768x768 (48x48 patch) Pl@ntDINO Patch-MIL (v6b)</text>
+  <rect x="36" y="76" width="13" height="13" rx="2.5" fill="#1f77b4"/>
+  <text x="54" y="87" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#24292f">Macro PR-AUC</text>
+  <rect x="168" y="76" width="13" height="13" rx="2.5" fill="#2ca02c"/>
+  <text x="186" y="87" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#24292f">Medium (6-15%) Rec@5%FPR</text>
+  <rect x="398" y="76" width="13" height="13" rx="2.5" fill="#ff7f0e"/>
+  <text x="416" y="87" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#24292f">Small (2-6%) Rec@5%FPR</text>
+  <rect x="608" y="76" width="13" height="13" rx="2.5" fill="#d62728"/>
+  <text x="626" y="87" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#24292f">Tiny (&lt;2%) Rec@5%FPR</text>
+  <rect x="798" y="76" width="13" height="13" rx="2.5" fill="#6f42c1"/>
+  <text x="816" y="87" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#24292f">Small-Weed Pointing Loc.</text>
+  <line x1="68" y1="430.0" x2="1008" y2="430.0" stroke="#8c959f" stroke-width="1"/>
+  <text x="58" y="434.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#57606a">0%</text>
+  <line x1="68" y1="367.6" x2="1008" y2="367.6" stroke="#e6ebf1" stroke-width="1"/>
+  <text x="58" y="371.6" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#57606a">20%</text>
+  <line x1="68" y1="305.2" x2="1008" y2="305.2" stroke="#e6ebf1" stroke-width="1"/>
+  <text x="58" y="309.2" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#57606a">40%</text>
+  <line x1="68" y1="242.8" x2="1008" y2="242.8" stroke="#e6ebf1" stroke-width="1"/>
+  <text x="58" y="246.8" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#57606a">60%</text>
+  <line x1="68" y1="180.4" x2="1008" y2="180.4" stroke="#e6ebf1" stroke-width="1"/>
+  <text x="58" y="184.4" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#57606a">80%</text>
+  <line x1="68" y1="118.0" x2="1008" y2="118.0" stroke="#e6ebf1" stroke-width="1"/>
+  <text x="58" y="122.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#57606a">100%</text>
+  <rect x="94.0" y="367.0" width="24" height="63.0" rx="2" fill="#1f77b4"/>
+  <text x="106.0" y="362.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">20%</text>
+  <rect x="122.0" y="414.4" width="24" height="15.6" rx="2" fill="#2ca02c"/>
+  <text x="134.0" y="409.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">5%</text>
+  <rect x="150.0" y="424.8" width="24" height="5.2" rx="2" fill="#ff7f0e"/>
+  <text x="162.0" y="419.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">2%</text>
+  <rect x="178.0" y="424.8" width="24" height="5.2" rx="2" fill="#d62728"/>
+  <text x="190.0" y="419.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">2%</text>
+  <rect x="206.0" y="372.8" width="24" height="57.2" rx="2" fill="#6f42c1"/>
+  <text x="218.0" y="367.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">18%</text>
+  <text x="162.0" y="452" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2328">B1</text>
+  <text x="162.0" y="469" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">BioCLIP 2 (0-shot)</text>
+  <rect x="282.0" y="299.4" width="24" height="130.6" rx="2" fill="#1f77b4"/>
+  <text x="294.0" y="294.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">42%</text>
+  <rect x="310.0" y="305.2" width="24" height="124.8" rx="2" fill="#2ca02c"/>
+  <text x="322.0" y="300.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">40%</text>
+  <rect x="338.0" y="404.0" width="24" height="26.0" rx="2" fill="#ff7f0e"/>
+  <text x="350.0" y="399.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">8%</text>
+  <rect x="366.0" y="424.8" width="24" height="5.2" rx="2" fill="#d62728"/>
+  <text x="378.0" y="419.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">2%</text>
+  <rect x="394.0" y="294.8" width="24" height="135.2" rx="2" fill="#6f42c1"/>
+  <text x="406.0" y="289.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">43%</text>
+  <text x="350.0" y="452" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2328">B3</text>
+  <text x="350.0" y="469" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">PlantCLEF 4x4</text>
+  <rect x="470.0" y="169.8" width="24" height="260.2" rx="2" fill="#1f77b4"/>
+  <text x="482.0" y="164.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">83%</text>
+  <rect x="498.0" y="222.0" width="24" height="208.0" rx="2" fill="#2ca02c"/>
+  <text x="510.0" y="217.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">67%</text>
+  <rect x="526.0" y="253.2" width="24" height="176.8" rx="2" fill="#ff7f0e"/>
+  <text x="538.0" y="248.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">57%</text>
+  <rect x="554.0" y="346.8" width="24" height="83.2" rx="2" fill="#d62728"/>
+  <text x="566.0" y="341.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">27%</text>
+  <rect x="582.0" y="123.2" width="24" height="306.8" rx="2" fill="#6f42c1"/>
+  <text x="594.0" y="118.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">98%</text>
+  <text x="538.0" y="452" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2328">v4</text>
+  <text x="538.0" y="469" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">Patch-MIL ViT-B/14</text>
+  <rect x="658.0" y="169.7" width="24" height="260.3" rx="2" fill="#1f77b4"/>
+  <text x="670.0" y="164.7" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">83%</text>
+  <rect x="686.0" y="232.4" width="24" height="197.6" rx="2" fill="#2ca02c"/>
+  <text x="698.0" y="227.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">63%</text>
+  <rect x="714.0" y="284.4" width="24" height="145.6" rx="2" fill="#ff7f0e"/>
+  <text x="726.0" y="279.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">47%</text>
+  <rect x="742.0" y="378.0" width="24" height="52.0" rx="2" fill="#d62728"/>
+  <text x="754.0" y="373.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">17%</text>
+  <rect x="770.0" y="118.0" width="24" height="312.0" rx="2" fill="#6f42c1"/>
+  <text x="782.0" y="113.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">100%</text>
+  <text x="726.0" y="452" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2328">v5b</text>
+  <text x="726.0" y="469" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">Pl@ntDINO 512px</text>
+  <rect x="846.0" y="153.7" width="24" height="276.3" rx="2" fill="#1f77b4"/>
+  <text x="858.0" y="148.7" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">89%</text>
+  <rect x="874.0" y="159.6" width="24" height="270.4" rx="2" fill="#2ca02c"/>
+  <text x="886.0" y="154.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">87%</text>
+  <rect x="902.0" y="190.8" width="24" height="239.2" rx="2" fill="#ff7f0e"/>
+  <text x="914.0" y="185.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">77%</text>
+  <rect x="930.0" y="300.0" width="24" height="130.0" rx="2" fill="#d62728"/>
+  <text x="942.0" y="295.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">42%</text>
+  <rect x="958.0" y="118.0" width="24" height="312.0" rx="2" fill="#6f42c1"/>
+  <text x="970.0" y="113.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#24292f">100%</text>
+  <text x="914.0" y="452" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1f2328">v6b</text>
+  <text x="914.0" y="469" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">Pl@ntDINO 768px (48x48)</text>
+</svg>

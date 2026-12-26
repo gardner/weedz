@@ -1,0 +1,973 @@
+{
+  "date": "2026-12-25",
+  "hardware": "NVIDIA GeForce RTX 5090 (bf16 autocast)",
+  "cli_command": "uv run main.py screen-weeds",
+  "modules": [
+    "src/weedz/classification/patch_mil.py",
+    "src/weedz/classification/stage2_verifier.py",
+    "src/weedz/classification/nz_screener.py",
+    "src/weedz/classification/screener_cli.py"
+  ],
+  "heldout_15weed_test": {
+    "model_receipt": {
+      "schema": 1,
+      "model_kind": "prototype-residual-patch-mil-v2",
+      "weights_file": "weights.pt",
+      "weights_sha256": "ee6167d6b441c4a7ef1a397e72fd1c306fc9979ffeccab96675f71b7bab9d5b7",
+      "config": {
+        "classes": [
+          "Clematis vitalba",
+          "Cortaderia selloana",
+          "Cortaderia jubata",
+          "Ulex europaeus",
+          "Cytisus scoparius",
+          "Araujia sericifera",
+          "Passiflora tripartita",
+          "Tradescantia fluminensis",
+          "Hedychium gardnerianum",
+          "Solanum mauritianum",
+          "Asparagus scandens",
+          "Berberis darwinii",
+          "Pinus contorta",
+          "Lonicera japonica",
+          "Lupinus polyphyllus",
+          "Clematis paniculata",
+          "Clematis forsteri",
+          "Clematis foetida",
+          "Austroderia",
+          "Leptospermum scoparium",
+          "Kunzea",
+          "Phormium tenax",
+          "Lotus pedunculatus",
+          "Hypochaeris radicata",
+          "Sophora",
+          "Oxalis pes-caprae",
+          "Muehlenbeckia",
+          "Rubus",
+          "Cordyline australis",
+          "Pteridium esculentum"
+        ],
+        "watchlist": [
+          "Clematis vitalba",
+          "Cortaderia selloana",
+          "Cortaderia jubata",
+          "Ulex europaeus",
+          "Cytisus scoparius",
+          "Araujia sericifera",
+          "Passiflora tripartita",
+          "Tradescantia fluminensis",
+          "Hedychium gardnerianum",
+          "Solanum mauritianum",
+          "Asparagus scandens",
+          "Berberis darwinii",
+          "Pinus contorta",
+          "Lonicera japonica",
+          "Lupinus polyphyllus"
+        ],
+        "image_size": 518,
+        "pool_k": 16,
+        "smooth_kernel": 3,
+        "grid_rc": [
+          3,
+          3
+        ],
+        "overlap": 0.2,
+        "unfreeze_blocks": 4,
+        "hidden_dim": 256,
+        "dropout": 0.25
+      },
+      "calibration": {
+        "temperatures": [
+          0.4391,
+          0.7407,
+          0.3182,
+          0.3591,
+          0.3313,
+          0.4759,
+          0.25,
+          0.3057,
+          0.3313,
+          0.2821,
+          0.4391,
+          0.2936,
+          0.3892,
+          0.3892,
+          0.25,
+          0.3313,
+          0.4954,
+          0.3892,
+          0.4051,
+          0.3449,
+          0.4218,
+          0.4051,
+          0.3182,
+          0.3313,
+          0.3738,
+          0.25,
+          0.3738,
+          0.2603,
+          0.4391,
+          0.4391
+        ],
+        "high_precision_thresholds": {
+          "Clematis vitalba": 0.9279,
+          "Cortaderia selloana": 0.9453,
+          "Cortaderia jubata": 0.796,
+          "Ulex europaeus": 0.9032,
+          "Cytisus scoparius": 0.6856,
+          "Araujia sericifera": 0.9353,
+          "Passiflora tripartita": 0.3843,
+          "Tradescantia fluminensis": 0.5281,
+          "Hedychium gardnerianum": 0.7654,
+          "Solanum mauritianum": 0.6701,
+          "Asparagus scandens": 0.8005,
+          "Berberis darwinii": 0.2837,
+          "Pinus contorta": 0.6515,
+          "Lonicera japonica": 0.7995,
+          "Lupinus polyphyllus": 0.0159
+        },
+        "balanced_thresholds": {
+          "Clematis vitalba": 0.6843,
+          "Cortaderia selloana": 0.8817,
+          "Cortaderia jubata": 0.336,
+          "Ulex europaeus": 0.4042,
+          "Cytisus scoparius": 0.1996,
+          "Araujia sericifera": 0.7783,
+          "Passiflora tripartita": 0.0901,
+          "Tradescantia fluminensis": 0.1585,
+          "Hedychium gardnerianum": 0.3183,
+          "Solanum mauritianum": 0.2092,
+          "Asparagus scandens": 0.4434,
+          "Berberis darwinii": 0.048,
+          "Pinus contorta": 0.271,
+          "Lonicera japonica": 0.3286,
+          "Lupinus polyphyllus": 0.0046
+        },
+        "notes": "v4 15-weed NZ DOC watchlist (30 botanical classes + non-plant textures), dense SAM2 patch-supervised."
+      },
+      "metadata": {
+        "train_plants": 4035,
+        "train_bgs": 953,
+        "val_15weed_mAP": 0.9556
+      }
+    },
+    "splits": {
+      "train_plants": 4035,
+      "train_bgs": 953,
+      "val": 1542,
+      "test": 1492
+    },
+    "macro_15weed_pr_auc": 0.9538,
+    "macro_15weed_rec_at_1pct_fpr": 0.9481,
+    "macro_15weed_rec_at_5pct_fpr": 0.995,
+    "per_weed_test": {
+      "Clematis vitalba": {
+        "test_positives": 80,
+        "pr_auc": 0.973,
+        "recall_at_1pct_fpr": 0.9375,
+        "recall_at_5pct_fpr": 0.9875
+      },
+      "Cortaderia selloana": {
+        "test_positives": 69,
+        "pr_auc": 0.8562,
+        "recall_at_1pct_fpr": 0.7826,
+        "recall_at_5pct_fpr": 1.0
+      },
+      "Cortaderia jubata": {
+        "test_positives": 22,
+        "pr_auc": 0.7858,
+        "recall_at_1pct_fpr": 0.8636,
+        "recall_at_5pct_fpr": 1.0
+      },
+      "Ulex europaeus": {
+        "test_positives": 81,
+        "pr_auc": 0.9641,
+        "recall_at_1pct_fpr": 0.9259,
+        "recall_at_5pct_fpr": 0.9877
+      },
+      "Cytisus scoparius": {
+        "test_positives": 53,
+        "pr_auc": 0.9754,
+        "recall_at_1pct_fpr": 0.9811,
+        "recall_at_5pct_fpr": 1.0
+      },
+      "Araujia sericifera": {
+        "test_positives": 35,
+        "pr_auc": 0.8922,
+        "recall_at_1pct_fpr": 0.8286,
+        "recall_at_5pct_fpr": 0.9714
+      },
+      "Passiflora tripartita": {
+        "test_positives": 42,
+        "pr_auc": 0.9966,
+        "recall_at_1pct_fpr": 1.0,
+        "recall_at_5pct_fpr": 1.0
+      },
+      "Tradescantia fluminensis": {
+        "test_positives": 46,
+        "pr_auc": 0.979,
+        "recall_at_1pct_fpr": 0.9783,
+        "recall_at_5pct_fpr": 0.9783
+      },
+      "Hedychium gardnerianum": {
+        "test_positives": 27,
+        "pr_auc": 0.9893,
+        "recall_at_1pct_fpr": 1.0,
+        "recall_at_5pct_fpr": 1.0
+      },
+      "Solanum mauritianum": {
+        "test_positives": 43,
+        "pr_auc": 0.9763,
+        "recall_at_1pct_fpr": 0.9767,
+        "recall_at_5pct_fpr": 1.0
+      },
+      "Asparagus scandens": {
+        "test_positives": 34,
+        "pr_auc": 0.9923,
+        "recall_at_1pct_fpr": 1.0,
+        "recall_at_5pct_fpr": 1.0
+      },
+      "Berberis darwinii": {
+        "test_positives": 50,
+        "pr_auc": 1.0,
+        "recall_at_1pct_fpr": 1.0,
+        "recall_at_5pct_fpr": 1.0
+      },
+      "Pinus contorta": {
+        "test_positives": 37,
+        "pr_auc": 0.9486,
+        "recall_at_1pct_fpr": 0.973,
+        "recall_at_5pct_fpr": 1.0
+      },
+      "Lonicera japonica": {
+        "test_positives": 39,
+        "pr_auc": 0.9785,
+        "recall_at_1pct_fpr": 0.9744,
+        "recall_at_5pct_fpr": 1.0
+      },
+      "Lupinus polyphyllus": {
+        "test_positives": 32,
+        "pr_auc": 1.0,
+        "recall_at_1pct_fpr": 1.0,
+        "recall_at_5pct_fpr": 1.0
+      }
+    }
+  },
+  "real_world_nz_sweep": {
+    "lila_416_sites": {
+      "frames_screened": 1818,
+      "unique_sites": 416,
+      "sites_sent_to_stage1b_stage2": 404,
+      "total_seconds": 230.24,
+      "ms_per_frame": 126.6,
+      "sites_high_precision": 51,
+      "sites_balanced": 81,
+      "top12": [
+        {
+          "sample_id": "site:WLG_12CS51",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/d3d1a8a55c3b3f11.jpg",
+          "width": 3264,
+          "height": 2448,
+          "best_species": "Asparagus scandens",
+          "common_name": "Climbing asparagus",
+          "best_probability": 0.99988,
+          "nonplant_probability": 0.4084,
+          "best_peak_xy": [
+            0.5622,
+            0.6968
+          ],
+          "best_box_px": [
+            1493,
+            1363,
+            2178,
+            2048
+          ],
+          "stage_reached": "site_consensus_stage2_verified",
+          "metadata": {
+            "source": "LILA NZ Trailcams",
+            "project": "WLG",
+            "location": "WLG_12CS51",
+            "frames_in_consensus": 3,
+            "category": "cat",
+            "license": "CDLA-Permissive-1.0"
+          }
+        },
+        {
+          "sample_id": "site:W2P_TRAILCAM50",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/9b8d2125624eb42e.jpg",
+          "width": 3712,
+          "height": 2088,
+          "best_species": "Ulex europaeus",
+          "common_name": "Gorse",
+          "best_probability": 0.99769,
+          "nonplant_probability": 0.0705,
+          "best_peak_xy": [
+            0.3171,
+            0.2662
+          ],
+          "best_box_px": [
+            885,
+            263,
+            1470,
+            848
+          ],
+          "stage_reached": "site_consensus_stage2_verified",
+          "metadata": {
+            "source": "LILA NZ Trailcams",
+            "project": "W2P",
+            "location": "W2P_TRAILCAM50",
+            "frames_in_consensus": 5,
+            "category": "cat",
+            "license": "CDLA-Permissive-1.0"
+          }
+        },
+        {
+          "sample_id": "site:ZIO_PP237",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/57d38fc1a4aac5ae.jpg",
+          "width": 3712,
+          "height": 2088,
+          "best_species": "Asparagus scandens",
+          "common_name": "Climbing asparagus",
+          "best_probability": 0.99614,
+          "nonplant_probability": 0.75,
+          "best_peak_xy": [
+            0.4168,
+            0.4998
+          ],
+          "best_box_px": [
+            1255,
+            751,
+            1840,
+            1336
+          ],
+          "stage_reached": "site_consensus_stage2_verified",
+          "metadata": {
+            "source": "LILA NZ Trailcams",
+            "project": "ZIO",
+            "location": "ZIO_PP237",
+            "frames_in_consensus": 5,
+            "category": "stoat",
+            "license": "CDLA-Permissive-1.0"
+          }
+        },
+        {
+          "sample_id": "site:LCA_EC40",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/346128a74167c0a8.jpg",
+          "width": 3840,
+          "height": 2160,
+          "best_species": "Asparagus scandens",
+          "common_name": "Climbing asparagus",
+          "best_probability": 0.99564,
+          "nonplant_probability": 0.0036,
+          "best_peak_xy": [
+            0.5541,
+            0.1156
+          ],
+          "best_box_px": [
+            1825,
+            0,
+            2430,
+            605
+          ],
+          "stage_reached": "site_consensus_stage2_verified",
+          "metadata": {
+            "source": "LILA NZ Trailcams",
+            "project": "LCA",
+            "location": "LCA_EC40",
+            "frames_in_consensus": 5,
+            "category": "mouse",
+            "license": "CDLA-Permissive-1.0"
+          }
+        },
+        {
+          "sample_id": "site:LCC_R39",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/4d2f8a7a42ddefeb.jpg",
+          "width": 2048,
+          "height": 1536,
+          "best_species": "Cytisus scoparius",
+          "common_name": "Scotch broom",
+          "best_probability": 0.99341,
+          "nonplant_probability": 0.0001,
+          "best_peak_xy": [
+            0.3484,
+            0.1092
+          ],
+          "best_box_px": [
+            498,
+            0,
+            928,
+            430
+          ],
+          "stage_reached": "site_consensus_stage2_verified",
+          "metadata": {
+            "source": "LILA NZ Trailcams",
+            "project": "LCC",
+            "location": "LCC_R39",
+            "frames_in_consensus": 5,
+            "category": "deer",
+            "license": "CDLA-Permissive-1.0"
+          }
+        },
+        {
+          "sample_id": "site:Z20_KP292",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/0c6e0db98fbd2459.jpg",
+          "width": 3712,
+          "height": 2088,
+          "best_species": "Asparagus scandens",
+          "common_name": "Climbing asparagus",
+          "best_probability": 0.99307,
+          "nonplant_probability": 0.0,
+          "best_peak_xy": [
+            0.4168,
+            0.7892
+          ],
+          "best_box_px": [
+            1255,
+            1355,
+            1840,
+            1940
+          ],
+          "stage_reached": "site_consensus_stage2_verified",
+          "metadata": {
+            "source": "LILA NZ Trailcams",
+            "project": "Z20",
+            "location": "Z20_KP292",
+            "frames_in_consensus": 5,
+            "category": "tomtit",
+            "license": "CDLA-Permissive-1.0"
+          }
+        },
+        {
+          "sample_id": "site:R20_RCAMX0011_2023_20",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/e22094de04ec2dc1.jpg",
+          "width": 3840,
+          "height": 2160,
+          "best_species": "Asparagus scandens",
+          "common_name": "Climbing asparagus",
+          "best_probability": 0.99218,
+          "nonplant_probability": 0.0021,
+          "best_peak_xy": [
+            0.5541,
+            0.1637
+          ],
+          "best_box_px": [
+            1825,
+            51,
+            2430,
+            656
+          ],
+          "stage_reached": "site_consensus_stage2_verified",
+          "metadata": {
+            "source": "LILA NZ Trailcams",
+            "project": "R20",
+            "location": "R20_RCAMX0011_2023_20",
+            "frames_in_consensus": 5,
+            "category": "tomtit",
+            "license": "CDLA-Permissive-1.0"
+          }
+        },
+        {
+          "sample_id": "site:R29_RCAMA08_2023_29",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/c910961d0e4be16d.jpg",
+          "width": 3840,
+          "height": 2160,
+          "best_species": "Hedychium gardnerianum",
+          "common_name": "Kahili ginger",
+          "best_probability": 0.98946,
+          "nonplant_probability": 0.5304,
+          "best_peak_xy": [
+            0.6725,
+            0.7892
+          ],
+          "best_box_px": [
+            2280,
+            1402,
+            2885,
+            2007
+          ],
+          "stage_reached": "site_consensus_stage2_verified",
+          "metadata": {
+            "source": "LILA NZ Trailcams",
+            "project": "R29",
+            "location": "R29_RCAMA08_2023_29",
+            "frames_in_consensus": 5,
+            "category": "fantail",
+            "license": "CDLA-Permissive-1.0"
+          }
+        },
+        {
+          "sample_id": "site:PS2_CAM7915",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/cca095794b38e462.jpg",
+          "width": 4208,
+          "height": 2368,
+          "best_species": "Hedychium gardnerianum",
+          "common_name": "Kahili ginger",
+          "best_probability": 0.98603,
+          "nonplant_probability": 0.0367,
+          "best_peak_xy": [
+            0.3481,
+            0.2847
+          ],
+          "best_box_px": [
+            1133,
+            343,
+            1796,
+            1006
+          ],
+          "stage_reached": "site_consensus_stage2_verified",
+          "metadata": {
+            "source": "LILA NZ Trailcams",
+            "project": "PS2",
+            "location": "PS2_CAM7915",
+            "frames_in_consensus": 5,
+            "category": "kea",
+            "license": "CDLA-Permissive-1.0"
+          }
+        },
+        {
+          "sample_id": "site:EFH_HCAMA08",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/076160c0037029b3.jpg",
+          "width": 2688,
+          "height": 1504,
+          "best_species": "Asparagus scandens",
+          "common_name": "Climbing asparagus",
+          "best_probability": 0.98507,
+          "nonplant_probability": 0.0287,
+          "best_peak_xy": [
+            0.9054,
+            0.6449
+          ],
+          "best_box_px": [
+            2223,
+            759,
+            2644,
+            1180
+          ],
+          "stage_reached": "site_consensus_stage2_verified",
+          "metadata": {
+            "source": "LILA NZ Trailcams",
+            "project": "EFH",
+            "location": "EFH_HCAMA08",
+            "frames_in_consensus": 2,
+            "category": "robin",
+            "license": "CDLA-Permissive-1.0"
+          }
+        },
+        {
+          "sample_id": "site:PS3_CAM8505",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/b9eb71b8acdde7aa.jpg",
+          "width": 4224,
+          "height": 2376,
+          "best_species": "Asparagus scandens",
+          "common_name": "Climbing asparagus",
+          "best_probability": 0.98482,
+          "nonplant_probability": 0.3699,
+          "best_peak_xy": [
+            0.2547,
+            0.5555
+          ],
+          "best_box_px": [
+            744,
+            987,
+            1409,
+            1652
+          ],
+          "stage_reached": "site_consensus_stage2_verified",
+          "metadata": {
+            "source": "LILA NZ Trailcams",
+            "project": "PS3",
+            "location": "PS3_CAM8505",
+            "frames_in_consensus": 5,
+            "category": "deer",
+            "license": "CDLA-Permissive-1.0"
+          }
+        },
+        {
+          "sample_id": "site:R29_RCAMA41_2023_29",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/lila_large_sweep/images/ec24a63c77239703.jpg",
+          "width": 4208,
+          "height": 2368,
+          "best_species": "Asparagus scandens",
+          "common_name": "Climbing asparagus",
+          "best_probability": 0.98417,
+          "nonplant_probability": 0.0171,
+          "best_peak_xy": [
+            0.5,
+            0.4263
+          ],
+          "best_box_px": [
+            1772,
+            678,
+            2435,
+            1341
+          ],
+          "stage_reached": "site_consensus_stage2_verified",
+          "metadata": {
+            "source": "LILA NZ Trailcams",
+            "project": "R29",
+            "location": "R29_RCAMA41_2023_29",
+            "frames_in_consensus": 5,
+            "category": "deer",
+            "license": "CDLA-Permissive-1.0"
+          }
+        }
+      ]
+    },
+    "inat_wildlife_341": {
+      "frames_screened": 341,
+      "frames_sent_to_stage1b_stage2": 121,
+      "total_seconds": 14.51,
+      "ms_per_frame": 42.6,
+      "photos_high_precision": 1,
+      "photos_balanced": 3,
+      "top12": [
+        {
+          "sample_id": "inat-421697119-777600544",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/nz_inat/images/777600544.jpg",
+          "width": 768,
+          "height": 1024,
+          "best_species": "Asparagus scandens",
+          "common_name": "Climbing asparagus",
+          "best_probability": 0.98728,
+          "nonplant_probability": 0.0253,
+          "best_peak_xy": [
+            0.8634,
+            0.714
+          ],
+          "best_box_px": [
+            553,
+            624,
+            768,
+            839
+          ],
+          "stage_reached": "stage2_verified",
+          "metadata": {
+            "source": "iNaturalist NZ wildlife",
+            "original_taxon": "Apis mellifera",
+            "observer": "dsmith95",
+            "license": "cc-by-nc"
+          }
+        },
+        {
+          "sample_id": "inat-420851997-775865001",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/nz_inat_v2/images/775865001.jpg",
+          "width": 1024,
+          "height": 1024,
+          "best_species": "Araujia sericifera",
+          "common_name": "Moth plant",
+          "best_probability": 0.70751,
+          "nonplant_probability": 0.0708,
+          "best_peak_xy": [
+            0.6622,
+            0.1486
+          ],
+          "best_box_px": [
+            535,
+            9,
+            822,
+            296
+          ],
+          "stage_reached": "stage2_verified",
+          "metadata": {
+            "source": "iNaturalist NZ wildlife",
+            "original_taxon": "Eudyptes pachyrhynchus",
+            "observer": "miawhittaker00",
+            "license": "cc-by-nc"
+          }
+        },
+        {
+          "sample_id": "inat-416833854-767727421",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/nz_inat/images/767727421.jpg",
+          "width": 768,
+          "height": 1024,
+          "best_species": "Asparagus scandens",
+          "common_name": "Climbing asparagus",
+          "best_probability": 0.65251,
+          "nonplant_probability": 1.0,
+          "best_peak_xy": [
+            0.1089,
+            0.2756
+          ],
+          "best_box_px": [
+            0,
+            175,
+            215,
+            390
+          ],
+          "stage_reached": "stage2_verified",
+          "metadata": {
+            "source": "iNaturalist NZ wildlife",
+            "original_taxon": "Ileodictyon cibarium",
+            "observer": "mopy08",
+            "license": "cc-by-nc"
+          }
+        },
+        {
+          "sample_id": "inat-421435582-777063913",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/nz_inat/images/777063913.jpg",
+          "width": 1024,
+          "height": 768,
+          "best_species": "Araujia sericifera",
+          "common_name": "Moth plant",
+          "best_probability": 0.49979,
+          "nonplant_probability": 0.0803,
+          "best_peak_xy": [
+            0.5811,
+            0.464
+          ],
+          "best_box_px": [
+            488,
+            249,
+            703,
+            464
+          ],
+          "stage_reached": "stage2_verified",
+          "metadata": {
+            "source": "iNaturalist NZ wildlife",
+            "original_taxon": "Hemiphaga novaeseelandiae",
+            "observer": "laura-nz",
+            "license": "cc-by-nc"
+          }
+        },
+        {
+          "sample_id": "inat-421680649-777568655",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/nz_inat/images/777568655.jpg",
+          "width": 768,
+          "height": 1024,
+          "best_species": "Araujia sericifera",
+          "common_name": "Moth plant",
+          "best_probability": 0.30149,
+          "nonplant_probability": 0.7828,
+          "best_peak_xy": [
+            0.6277,
+            0.6204
+          ],
+          "best_box_px": [
+            375,
+            528,
+            590,
+            743
+          ],
+          "stage_reached": "stage2_verified",
+          "metadata": {
+            "source": "iNaturalist NZ wildlife",
+            "original_taxon": "Xanthocnemis zealandica",
+            "observer": "barrie",
+            "license": "cc-by"
+          }
+        },
+        {
+          "sample_id": "inat-420897279-775956244",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/nz_inat/images/775956244.jpg",
+          "width": 768,
+          "height": 1024,
+          "best_species": "Araujia sericifera",
+          "common_name": "Moth plant",
+          "best_probability": 0.17952,
+          "nonplant_probability": 0.0,
+          "best_peak_xy": [
+            0.464,
+            0.473
+          ],
+          "best_box_px": [
+            249,
+            377,
+            464,
+            592
+          ],
+          "stage_reached": "stage1a_triage",
+          "metadata": {
+            "source": "iNaturalist NZ wildlife",
+            "original_taxon": "Harmonia axyridis",
+            "observer": "liam_grange",
+            "license": "cc-by-nc"
+          }
+        },
+        {
+          "sample_id": "inat-421663169-777532547",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/nz_inat/images/777532547.jpg",
+          "width": 1024,
+          "height": 768,
+          "best_species": "Araujia sericifera",
+          "common_name": "Moth plant",
+          "best_probability": 0.17872,
+          "nonplant_probability": 0.0,
+          "best_peak_xy": [
+            0.5811,
+            0.9685
+          ],
+          "best_box_px": [
+            488,
+            553,
+            703,
+            768
+          ],
+          "stage_reached": "stage1a_triage",
+          "metadata": {
+            "source": "iNaturalist NZ wildlife",
+            "original_taxon": "Gallirallus australis",
+            "observer": "paulswitzer",
+            "license": "cc-by-nc"
+          }
+        },
+        {
+          "sample_id": "inat-420844852-775849534",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/nz_inat/images/775849534.jpg",
+          "width": 976,
+          "height": 592,
+          "best_species": "Cortaderia selloana",
+          "common_name": "Pampas grass",
+          "best_probability": 0.1786,
+          "nonplant_probability": 0.0,
+          "best_peak_xy": [
+            0.527,
+            0.5446
+          ],
+          "best_box_px": [
+            431,
+            239,
+            597,
+            405
+          ],
+          "stage_reached": "stage1a_triage",
+          "metadata": {
+            "source": "iNaturalist NZ wildlife",
+            "original_taxon": "Mustela erminea",
+            "observer": "shabrobtilus",
+            "license": "cc-by-nc"
+          }
+        },
+        {
+          "sample_id": "inat-418704258-771473373",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/nz_inat/images/771473373.jpg",
+          "width": 1024,
+          "height": 768,
+          "best_species": "Cortaderia selloana",
+          "common_name": "Pampas grass",
+          "best_probability": 0.1772,
+          "nonplant_probability": 0.0,
+          "best_peak_xy": [
+            0.0135,
+            0.8964
+          ],
+          "best_box_px": [
+            0,
+            553,
+            215,
+            768
+          ],
+          "stage_reached": "stage1a_triage",
+          "metadata": {
+            "source": "iNaturalist NZ wildlife",
+            "original_taxon": "Gymnorhina tibicen",
+            "observer": "hopukiore",
+            "license": "cc-by-nc"
+          }
+        },
+        {
+          "sample_id": "inat-420719878-775587347",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/nz_inat_v2/images/775587347.jpg",
+          "width": 1024,
+          "height": 683,
+          "best_species": "Cortaderia selloana",
+          "common_name": "Pampas grass",
+          "best_probability": 0.17394,
+          "nonplant_probability": 0.0,
+          "best_peak_xy": [
+            0.5,
+            0.7431
+          ],
+          "best_box_px": [
+            416,
+            412,
+            607,
+            603
+          ],
+          "stage_reached": "stage1a_triage",
+          "metadata": {
+            "source": "iNaturalist NZ wildlife",
+            "original_taxon": "Turdus merula merula",
+            "observer": "sebastiandoak",
+            "license": "cc-by"
+          }
+        },
+        {
+          "sample_id": "inat-421699092-777604873",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/nz_inat/images/777604873.jpg",
+          "width": 473,
+          "height": 1024,
+          "best_species": "Clematis vitalba",
+          "common_name": "Old man's beard",
+          "best_probability": 0.17382,
+          "nonplant_probability": 0.0,
+          "best_peak_xy": [
+            0.5585,
+            0.527
+          ],
+          "best_box_px": [
+            184,
+            460,
+            344,
+            620
+          ],
+          "stage_reached": "stage1a_triage",
+          "metadata": {
+            "source": "iNaturalist NZ wildlife",
+            "original_taxon": "Illeis galbula",
+            "observer": "onjolirt27",
+            "license": "cc-by-nc"
+          }
+        },
+        {
+          "sample_id": "inat-406980266-747817195",
+          "image_path": "/home/gardner/src/weedz/data/gpu-experiments/nz_inat_v2/images/747817195.jpg",
+          "width": 768,
+          "height": 1024,
+          "best_species": "Asparagus scandens",
+          "common_name": "Climbing asparagus",
+          "best_probability": 0.17096,
+          "nonplant_probability": 0.0,
+          "best_peak_xy": [
+            0.8604,
+            0.2568
+          ],
+          "best_box_px": [
+            553,
+            155,
+            768,
+            370
+          ],
+          "stage_reached": "stage1a_triage",
+          "metadata": {
+            "source": "iNaturalist NZ wildlife",
+            "original_taxon": "Acanthoxyla inermis",
+            "observer": "cherylm303",
+            "license": "cc-by-nc"
+          }
+        }
+      ]
+    },
+    "balanced_species_breakdown": {
+      "Asparagus scandens": 28,
+      "Araujia sericifera": 16,
+      "Solanum mauritianum": 7,
+      "Hedychium gardnerianum": 7,
+      "Pinus contorta": 6,
+      "Ulex europaeus": 4,
+      "Cytisus scoparius": 3,
+      "Tradescantia fluminensis": 3,
+      "Berberis darwinii": 3,
+      "Clematis vitalba": 2,
+      "Cortaderia selloana": 2,
+      "Lonicera japonica": 1,
+      "Passiflora tripartita": 1,
+      "Lupinus polyphyllus": 1
+    },
+    "review_package": {
+      "out_dir": "/home/gardner/src/weedz/runs/nz-15weed-v4/sweep/review_batch",
+      "exported_candidates": 132,
+      "review_html": "/home/gardner/src/weedz/runs/nz-15weed-v4/sweep/review_batch/review_batch.html",
+      "candidates_json": "/home/gardner/src/weedz/runs/nz-15weed-v4/sweep/review_batch/candidates.json"
+    }
+  }
+}

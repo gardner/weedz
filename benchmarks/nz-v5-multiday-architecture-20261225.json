@@ -1,0 +1,848 @@
+{
+  "benchmark": "weedz-v5-multiday-architecture-ablation",
+  "date": "2026-12-25",
+  "nz_45class_dataset_counts": {
+    "train_plants": 5770,
+    "train_backgrounds_and_textures": 953,
+    "val_images": 2098,
+    "test_images": 1961,
+    "total_nz_images": 10782,
+    "test_native_ferns": 252,
+    "test_new_understory15": 469
+  },
+  "nz_45class_heldout_test": [
+    {
+      "model": "v4_PlantCLEF_ViTB14_30cls",
+      "macro_15weed_pr_auc": 0.933,
+      "macro_15weed_rec_at_1pct_fpr": 0.9344,
+      "macro_15weed_rec_at_5pct_fpr": 0.9875,
+      "asparagus_fpr_on_unseen_ferns_at_p0.50": 0.3492,
+      "asparagus_fpr_on_unseen_ferns_val_balanced": 0.1111,
+      "asparagus_fpr_on_unseen_ferns_val_hp": 0.0516,
+      "any15weed_fpr_on_unseen_understory15_at_p0.50": 0.6823,
+      "per_weed": {
+        "Clematis vitalba": {
+          "pr_auc": 0.9584,
+          "rec_at_1pct_fpr": 0.925,
+          "rec_at_5pct_fpr": 0.9625
+        },
+        "Cortaderia selloana": {
+          "pr_auc": 0.7941,
+          "rec_at_1pct_fpr": 0.7391,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Cortaderia jubata": {
+          "pr_auc": 0.7328,
+          "rec_at_1pct_fpr": 0.7727,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Ulex europaeus": {
+          "pr_auc": 0.944,
+          "rec_at_1pct_fpr": 0.9136,
+          "rec_at_5pct_fpr": 0.9877
+        },
+        "Cytisus scoparius": {
+          "pr_auc": 0.9631,
+          "rec_at_1pct_fpr": 0.9434,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Araujia sericifera": {
+          "pr_auc": 0.8604,
+          "rec_at_1pct_fpr": 0.8286,
+          "rec_at_5pct_fpr": 0.8857
+        },
+        "Passiflora tripartita": {
+          "pr_auc": 0.9797,
+          "rec_at_1pct_fpr": 0.9762,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Tradescantia fluminensis": {
+          "pr_auc": 0.9682,
+          "rec_at_1pct_fpr": 0.9783,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Hedychium gardnerianum": {
+          "pr_auc": 0.9434,
+          "rec_at_1pct_fpr": 0.963,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Solanum mauritianum": {
+          "pr_auc": 0.9458,
+          "rec_at_1pct_fpr": 0.9767,
+          "rec_at_5pct_fpr": 0.9767
+        },
+        "Asparagus scandens": {
+          "pr_auc": 0.9779,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Berberis darwinii": {
+          "pr_auc": 0.9992,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Pinus contorta": {
+          "pr_auc": 0.9701,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Lonicera japonica": {
+          "pr_auc": 0.9589,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Lupinus polyphyllus": {
+          "pr_auc": 0.9991,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        }
+      }
+    },
+    {
+      "model": "v5a_PlantCLEF_ViTB14_45cls",
+      "macro_15weed_pr_auc": 0.9341,
+      "macro_15weed_rec_at_1pct_fpr": 0.9445,
+      "macro_15weed_rec_at_5pct_fpr": 0.9884,
+      "asparagus_fpr_on_unseen_ferns_at_p0.50": 0.004,
+      "asparagus_fpr_on_unseen_ferns_val_balanced": 0.0317,
+      "asparagus_fpr_on_unseen_ferns_val_hp": 0.0119,
+      "any15weed_fpr_on_unseen_understory15_at_p0.50": 0.1642,
+      "per_weed": {
+        "Clematis vitalba": {
+          "pr_auc": 0.9574,
+          "rec_at_1pct_fpr": 0.9375,
+          "rec_at_5pct_fpr": 0.95
+        },
+        "Cortaderia selloana": {
+          "pr_auc": 0.8533,
+          "rec_at_1pct_fpr": 0.8116,
+          "rec_at_5pct_fpr": 0.9855
+        },
+        "Cortaderia jubata": {
+          "pr_auc": 0.6864,
+          "rec_at_1pct_fpr": 0.7273,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Ulex europaeus": {
+          "pr_auc": 0.9381,
+          "rec_at_1pct_fpr": 0.9753,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Cytisus scoparius": {
+          "pr_auc": 0.9654,
+          "rec_at_1pct_fpr": 0.9623,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Araujia sericifera": {
+          "pr_auc": 0.8483,
+          "rec_at_1pct_fpr": 0.8,
+          "rec_at_5pct_fpr": 0.9143
+        },
+        "Passiflora tripartita": {
+          "pr_auc": 0.969,
+          "rec_at_1pct_fpr": 0.9762,
+          "rec_at_5pct_fpr": 0.9762
+        },
+        "Tradescantia fluminensis": {
+          "pr_auc": 0.9498,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Hedychium gardnerianum": {
+          "pr_auc": 0.9938,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Solanum mauritianum": {
+          "pr_auc": 0.9036,
+          "rec_at_1pct_fpr": 0.9767,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Asparagus scandens": {
+          "pr_auc": 0.994,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Berberis darwinii": {
+          "pr_auc": 1.0,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Pinus contorta": {
+          "pr_auc": 0.9711,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Lonicera japonica": {
+          "pr_auc": 0.9813,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Lupinus polyphyllus": {
+          "pr_auc": 1.0,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        }
+      }
+    },
+    {
+      "model": "v5b_PlantDINO_ViTL16_45cls",
+      "macro_15weed_pr_auc": 0.9328,
+      "macro_15weed_rec_at_1pct_fpr": 0.9559,
+      "macro_15weed_rec_at_5pct_fpr": 0.9992,
+      "asparagus_fpr_on_unseen_ferns_at_p0.50": 0.0079,
+      "asparagus_fpr_on_unseen_ferns_val_balanced": 0.0238,
+      "asparagus_fpr_on_unseen_ferns_val_hp": 0.0079,
+      "any15weed_fpr_on_unseen_understory15_at_p0.50": 0.1493,
+      "per_weed": {
+        "Clematis vitalba": {
+          "pr_auc": 0.989,
+          "rec_at_1pct_fpr": 0.975,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Cortaderia selloana": {
+          "pr_auc": 0.8012,
+          "rec_at_1pct_fpr": 0.7391,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Cortaderia jubata": {
+          "pr_auc": 0.6356,
+          "rec_at_1pct_fpr": 0.7273,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Ulex europaeus": {
+          "pr_auc": 0.9577,
+          "rec_at_1pct_fpr": 0.9259,
+          "rec_at_5pct_fpr": 0.9877
+        },
+        "Cytisus scoparius": {
+          "pr_auc": 0.9833,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Araujia sericifera": {
+          "pr_auc": 0.9761,
+          "rec_at_1pct_fpr": 0.9714,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Passiflora tripartita": {
+          "pr_auc": 0.9444,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Tradescantia fluminensis": {
+          "pr_auc": 0.9741,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Hedychium gardnerianum": {
+          "pr_auc": 0.9592,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Solanum mauritianum": {
+          "pr_auc": 0.9394,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Asparagus scandens": {
+          "pr_auc": 0.9769,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Berberis darwinii": {
+          "pr_auc": 0.9804,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Pinus contorta": {
+          "pr_auc": 0.9227,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Lonicera japonica": {
+          "pr_auc": 0.9518,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Lupinus polyphyllus": {
+          "pr_auc": 1.0,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        }
+      }
+    },
+    {
+      "model": "v5_Ensemble_ViTB14_plus_PlantDINO_ViTL16",
+      "macro_15weed_pr_auc": 0.9478,
+      "macro_15weed_rec_at_1pct_fpr": 0.9633,
+      "macro_15weed_rec_at_5pct_fpr": 0.9992,
+      "asparagus_fpr_on_unseen_ferns_at_p0.50": 0.004,
+      "asparagus_fpr_on_unseen_ferns_val_balanced": 0.0317,
+      "asparagus_fpr_on_unseen_ferns_val_hp": 0.0079,
+      "any15weed_fpr_on_unseen_understory15_at_p0.50": 0.1258,
+      "per_weed": {
+        "Clematis vitalba": {
+          "pr_auc": 0.9815,
+          "rec_at_1pct_fpr": 0.9625,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Cortaderia selloana": {
+          "pr_auc": 0.8718,
+          "rec_at_1pct_fpr": 0.8986,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Cortaderia jubata": {
+          "pr_auc": 0.6755,
+          "rec_at_1pct_fpr": 0.7273,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Ulex europaeus": {
+          "pr_auc": 0.9577,
+          "rec_at_1pct_fpr": 0.9753,
+          "rec_at_5pct_fpr": 0.9877
+        },
+        "Cytisus scoparius": {
+          "pr_auc": 0.9799,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Araujia sericifera": {
+          "pr_auc": 0.9367,
+          "rec_at_1pct_fpr": 0.8857,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Passiflora tripartita": {
+          "pr_auc": 0.9898,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Tradescantia fluminensis": {
+          "pr_auc": 0.9538,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Hedychium gardnerianum": {
+          "pr_auc": 0.9987,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Solanum mauritianum": {
+          "pr_auc": 0.9193,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Asparagus scandens": {
+          "pr_auc": 0.9935,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Berberis darwinii": {
+          "pr_auc": 1.0,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Pinus contorta": {
+          "pr_auc": 0.9762,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Lonicera japonica": {
+          "pr_auc": 0.982,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        },
+        "Lupinus polyphyllus": {
+          "pr_auc": 1.0,
+          "rec_at_1pct_fpr": 1.0,
+          "rec_at_5pct_fpr": 1.0
+        }
+      }
+    }
+  ],
+  "nz_multiscale_incidental_heldout": [
+    {
+      "model": "v4_PlantCLEF_ViTB14_30cls",
+      "macro_pr_auc": 0.8341,
+      "any_target_pr_auc": 0.8696,
+      "macro_recall_at_1pct_fpr": 0.5167,
+      "macro_recall_at_5pct_fpr": 0.75,
+      "pure_bg_fpr_at_5pct_global": 0.0,
+      "lookalike_composite_fpr_at_5pct_global": 0.0917,
+      "by_scale": {
+        "medium": {
+          "count": 60,
+          "correct_species_rec_at_1pct_fpr": 0.4833,
+          "correct_species_rec_at_5pct_fpr": 0.6667,
+          "pointing_localization_acc": 1.0
+        },
+        "small": {
+          "count": 60,
+          "correct_species_rec_at_1pct_fpr": 0.35,
+          "correct_species_rec_at_5pct_fpr": 0.5667,
+          "pointing_localization_acc": 0.9833
+        },
+        "tiny": {
+          "count": 60,
+          "correct_species_rec_at_1pct_fpr": 0.1333,
+          "correct_species_rec_at_5pct_fpr": 0.2667,
+          "pointing_localization_acc": 0.9833
+        }
+      }
+    },
+    {
+      "model": "v5a_PlantCLEF_ViTB14_45cls",
+      "macro_pr_auc": 0.8392,
+      "any_target_pr_auc": 0.8907,
+      "macro_recall_at_1pct_fpr": 0.5,
+      "macro_recall_at_5pct_fpr": 0.8111,
+      "pure_bg_fpr_at_5pct_global": 0.0185,
+      "lookalike_composite_fpr_at_5pct_global": 0.075,
+      "by_scale": {
+        "medium": {
+          "count": 60,
+          "correct_species_rec_at_1pct_fpr": 0.45,
+          "correct_species_rec_at_5pct_fpr": 0.7167,
+          "pointing_localization_acc": 0.9833
+        },
+        "small": {
+          "count": 60,
+          "correct_species_rec_at_1pct_fpr": 0.2667,
+          "correct_species_rec_at_5pct_fpr": 0.5167,
+          "pointing_localization_acc": 1.0
+        },
+        "tiny": {
+          "count": 60,
+          "correct_species_rec_at_1pct_fpr": 0.1,
+          "correct_species_rec_at_5pct_fpr": 0.35,
+          "pointing_localization_acc": 1.0
+        }
+      }
+    },
+    {
+      "model": "v5b_PlantDINO_ViTL16_45cls",
+      "macro_pr_auc": 0.8342,
+      "any_target_pr_auc": 0.8542,
+      "macro_recall_at_1pct_fpr": 0.5167,
+      "macro_recall_at_5pct_fpr": 0.7667,
+      "pure_bg_fpr_at_5pct_global": 0.0,
+      "lookalike_composite_fpr_at_5pct_global": 0.0917,
+      "by_scale": {
+        "medium": {
+          "count": 60,
+          "correct_species_rec_at_1pct_fpr": 0.4,
+          "correct_species_rec_at_5pct_fpr": 0.6333,
+          "pointing_localization_acc": 0.9667
+        },
+        "small": {
+          "count": 60,
+          "correct_species_rec_at_1pct_fpr": 0.2333,
+          "correct_species_rec_at_5pct_fpr": 0.4667,
+          "pointing_localization_acc": 1.0
+        },
+        "tiny": {
+          "count": 60,
+          "correct_species_rec_at_1pct_fpr": 0.0667,
+          "correct_species_rec_at_5pct_fpr": 0.1667,
+          "pointing_localization_acc": 1.0
+        }
+      }
+    },
+    {
+      "model": "v5_Ensemble_ViTB14_plus_PlantDINO_ViTL16",
+      "macro_pr_auc": 0.8661,
+      "any_target_pr_auc": 0.894,
+      "macro_recall_at_1pct_fpr": 0.5167,
+      "macro_recall_at_5pct_fpr": 0.8056,
+      "pure_bg_fpr_at_5pct_global": 0.0,
+      "lookalike_composite_fpr_at_5pct_global": 0.0917,
+      "by_scale": {
+        "medium": {
+          "count": 60,
+          "correct_species_rec_at_1pct_fpr": 0.45,
+          "correct_species_rec_at_5pct_fpr": 0.8,
+          "pointing_localization_acc": 0.9667
+        },
+        "small": {
+          "count": 60,
+          "correct_species_rec_at_1pct_fpr": 0.2333,
+          "correct_species_rec_at_5pct_fpr": 0.5833,
+          "pointing_localization_acc": 1.0
+        },
+        "tiny": {
+          "count": 60,
+          "correct_species_rec_at_1pct_fpr": 0.0667,
+          "correct_species_rec_at_5pct_fpr": 0.3,
+          "pointing_localization_acc": 1.0
+        }
+      }
+    }
+  ],
+  "danish_12mp_real_clutter_zeroshot": [
+    {
+      "method": "v4_PlantCLEF_ViTB14_30cls_3x3",
+      "broom_pr_auc": 0.8775,
+      "lupin_pr_auc": 0.7438,
+      "macro_2target_pr_auc": 0.8106,
+      "any_target_pr_auc": 0.8221,
+      "any_target_roc_auc": 0.8557,
+      "broom_recall_at_1pct_neg_fpr": 0.4531,
+      "broom_recall_at_5pct_neg_fpr": 0.8438,
+      "lupin_recall_at_1pct_neg_fpr": 0.3051,
+      "lupin_recall_at_5pct_neg_fpr": 0.6271,
+      "ms_per_12mp_image": 73.5,
+      "any_15weed_score_p95_on_pure_neg": 0.9974,
+      "any_15weed_fpr_at_0.50_on_pure_neg": 0.97,
+      "any_15weed_fpr_at_0.75_on_pure_neg": 0.81,
+      "any_15weed_fpr_at_0.50_on_other_weeds": 1.0,
+      "top_false_alarm_species_on_pure_neg_at_0.50": {
+        "Clematis vitalba": 43,
+        "Ulex europaeus": 37,
+        "Cortaderia selloana": 34,
+        "Solanum mauritianum": 27,
+        "Araujia sericifera": 18
+      }
+    },
+    {
+      "method": "v4_PlantCLEF_ViTB14_30cls_4x4",
+      "broom_pr_auc": 0.9183,
+      "lupin_pr_auc": 0.8177,
+      "macro_2target_pr_auc": 0.868,
+      "any_target_pr_auc": 0.8641,
+      "any_target_roc_auc": 0.8871,
+      "broom_recall_at_1pct_neg_fpr": 0.5938,
+      "broom_recall_at_5pct_neg_fpr": 0.8906,
+      "lupin_recall_at_1pct_neg_fpr": 0.4746,
+      "lupin_recall_at_5pct_neg_fpr": 0.7797,
+      "ms_per_12mp_image": 82.6,
+      "any_15weed_score_p95_on_pure_neg": 0.9987,
+      "any_15weed_fpr_at_0.50_on_pure_neg": 1.0,
+      "any_15weed_fpr_at_0.75_on_pure_neg": 0.91,
+      "any_15weed_fpr_at_0.50_on_other_weeds": 1.0,
+      "top_false_alarm_species_on_pure_neg_at_0.50": {
+        "Ulex europaeus": 47,
+        "Clematis vitalba": 36,
+        "Solanum mauritianum": 31,
+        "Cortaderia selloana": 25,
+        "Cytisus scoparius": 23
+      }
+    },
+    {
+      "method": "v5a_PlantCLEF_ViTB14_45cls_3x3",
+      "broom_pr_auc": 0.7975,
+      "lupin_pr_auc": 0.5344,
+      "macro_2target_pr_auc": 0.666,
+      "any_target_pr_auc": 0.7532,
+      "any_target_roc_auc": 0.7793,
+      "broom_recall_at_1pct_neg_fpr": 0.4219,
+      "broom_recall_at_5pct_neg_fpr": 0.6406,
+      "lupin_recall_at_1pct_neg_fpr": 0.2203,
+      "lupin_recall_at_5pct_neg_fpr": 0.3051,
+      "ms_per_12mp_image": 68.9,
+      "any_15weed_score_p95_on_pure_neg": 0.9987,
+      "any_15weed_fpr_at_0.50_on_pure_neg": 0.995,
+      "any_15weed_fpr_at_0.75_on_pure_neg": 0.89,
+      "any_15weed_fpr_at_0.50_on_other_weeds": 1.0,
+      "top_false_alarm_species_on_pure_neg_at_0.50": {
+        "Ulex europaeus": 66,
+        "Araujia sericifera": 44,
+        "Clematis vitalba": 19,
+        "Cortaderia selloana": 19,
+        "Berberis darwinii": 13
+      }
+    },
+    {
+      "method": "v5a_PlantCLEF_ViTB14_45cls_4x4",
+      "broom_pr_auc": 0.8941,
+      "lupin_pr_auc": 0.6495,
+      "macro_2target_pr_auc": 0.7718,
+      "any_target_pr_auc": 0.8186,
+      "any_target_roc_auc": 0.8513,
+      "broom_recall_at_1pct_neg_fpr": 0.5938,
+      "broom_recall_at_5pct_neg_fpr": 0.8281,
+      "lupin_recall_at_1pct_neg_fpr": 0.2881,
+      "lupin_recall_at_5pct_neg_fpr": 0.3559,
+      "ms_per_12mp_image": 77.3,
+      "any_15weed_score_p95_on_pure_neg": 0.9994,
+      "any_15weed_fpr_at_0.50_on_pure_neg": 1.0,
+      "any_15weed_fpr_at_0.75_on_pure_neg": 0.95,
+      "any_15weed_fpr_at_0.50_on_other_weeds": 1.0,
+      "top_false_alarm_species_on_pure_neg_at_0.50": {
+        "Ulex europaeus": 84,
+        "Araujia sericifera": 35,
+        "Clematis vitalba": 16,
+        "Cortaderia selloana": 14,
+        "Cytisus scoparius": 13
+      }
+    },
+    {
+      "method": "v5b_PlantDINO_ViTL16_45cls_VaMIS_1024px_1x1",
+      "broom_pr_auc": 0.7826,
+      "lupin_pr_auc": 0.5936,
+      "macro_2target_pr_auc": 0.6881,
+      "any_target_pr_auc": 0.7849,
+      "any_target_roc_auc": 0.8177,
+      "broom_recall_at_1pct_neg_fpr": 0.5469,
+      "broom_recall_at_5pct_neg_fpr": 0.6719,
+      "lupin_recall_at_1pct_neg_fpr": 0.2542,
+      "lupin_recall_at_5pct_neg_fpr": 0.3559,
+      "ms_per_12mp_image": 200.8,
+      "any_15weed_score_p95_on_pure_neg": 0.8107,
+      "any_15weed_fpr_at_0.50_on_pure_neg": 0.25,
+      "any_15weed_fpr_at_0.75_on_pure_neg": 0.075,
+      "any_15weed_fpr_at_0.50_on_other_weeds": 0.2,
+      "top_false_alarm_species_on_pure_neg_at_0.50": {
+        "Clematis vitalba": 24,
+        "Cortaderia selloana": 7,
+        "Araujia sericifera": 7,
+        "Berberis darwinii": 3,
+        "Ulex europaeus": 3
+      }
+    },
+    {
+      "method": "v5b_PlantDINO_ViTL16_45cls_3x3",
+      "broom_pr_auc": 0.9123,
+      "lupin_pr_auc": 0.7632,
+      "macro_2target_pr_auc": 0.8377,
+      "any_target_pr_auc": 0.8793,
+      "any_target_roc_auc": 0.9078,
+      "broom_recall_at_1pct_neg_fpr": 0.3438,
+      "broom_recall_at_5pct_neg_fpr": 0.9219,
+      "lupin_recall_at_1pct_neg_fpr": 0.3898,
+      "lupin_recall_at_5pct_neg_fpr": 0.6441,
+      "ms_per_12mp_image": 82.9,
+      "any_15weed_score_p95_on_pure_neg": 0.9979,
+      "any_15weed_fpr_at_0.50_on_pure_neg": 0.76,
+      "any_15weed_fpr_at_0.75_on_pure_neg": 0.525,
+      "any_15weed_fpr_at_0.50_on_other_weeds": 0.9,
+      "top_false_alarm_species_on_pure_neg_at_0.50": {
+        "Clematis vitalba": 45,
+        "Ulex europaeus": 17,
+        "Araujia sericifera": 16,
+        "Berberis darwinii": 15,
+        "Passiflora tripartita": 13
+      }
+    },
+    {
+      "method": "v5b_PlantDINO_ViTL16_45cls_4x4",
+      "broom_pr_auc": 0.9315,
+      "lupin_pr_auc": 0.804,
+      "macro_2target_pr_auc": 0.8677,
+      "any_target_pr_auc": 0.8996,
+      "any_target_roc_auc": 0.9301,
+      "broom_recall_at_1pct_neg_fpr": 0.5,
+      "broom_recall_at_5pct_neg_fpr": 0.9375,
+      "lupin_recall_at_1pct_neg_fpr": 0.3051,
+      "lupin_recall_at_5pct_neg_fpr": 0.7458,
+      "ms_per_12mp_image": 134.9,
+      "any_15weed_score_p95_on_pure_neg": 0.9996,
+      "any_15weed_fpr_at_0.50_on_pure_neg": 0.875,
+      "any_15weed_fpr_at_0.75_on_pure_neg": 0.655,
+      "any_15weed_fpr_at_0.50_on_other_weeds": 0.9,
+      "top_false_alarm_species_on_pure_neg_at_0.50": {
+        "Clematis vitalba": 44,
+        "Berberis darwinii": 21,
+        "Araujia sericifera": 17,
+        "Passiflora tripartita": 16,
+        "Cytisus scoparius": 15
+      }
+    },
+    {
+      "method": "v5_Ensemble_ViTB14_plus_PlantDINO_ViTL16_3x3",
+      "broom_pr_auc": 0.9137,
+      "lupin_pr_auc": 0.7042,
+      "macro_2target_pr_auc": 0.809,
+      "any_target_pr_auc": 0.851,
+      "any_target_roc_auc": 0.8783,
+      "broom_recall_at_1pct_neg_fpr": 0.4531,
+      "broom_recall_at_5pct_neg_fpr": 0.9219,
+      "lupin_recall_at_1pct_neg_fpr": 0.2373,
+      "lupin_recall_at_5pct_neg_fpr": 0.5763,
+      "ms_per_12mp_image": 151.8,
+      "any_15weed_score_p95_on_pure_neg": 0.9697,
+      "any_15weed_fpr_at_0.50_on_pure_neg": 0.92,
+      "any_15weed_fpr_at_0.75_on_pure_neg": 0.46,
+      "any_15weed_fpr_at_0.50_on_other_weeds": 0.9,
+      "top_false_alarm_species_on_pure_neg_at_0.50": {
+        "Ulex europaeus": 55,
+        "Clematis vitalba": 41,
+        "Araujia sericifera": 36,
+        "Cortaderia selloana": 19,
+        "Berberis darwinii": 11
+      }
+    },
+    {
+      "method": "v5_Ensemble_ViTB14_plus_PlantDINO_ViTL16_4x4",
+      "broom_pr_auc": 0.9506,
+      "lupin_pr_auc": 0.8091,
+      "macro_2target_pr_auc": 0.8798,
+      "any_target_pr_auc": 0.8903,
+      "any_target_roc_auc": 0.9194,
+      "broom_recall_at_1pct_neg_fpr": 0.7031,
+      "broom_recall_at_5pct_neg_fpr": 0.9688,
+      "lupin_recall_at_1pct_neg_fpr": 0.3729,
+      "lupin_recall_at_5pct_neg_fpr": 0.6949,
+      "ms_per_12mp_image": 212.2,
+      "any_15weed_score_p95_on_pure_neg": 0.9806,
+      "any_15weed_fpr_at_0.50_on_pure_neg": 0.98,
+      "any_15weed_fpr_at_0.75_on_pure_neg": 0.565,
+      "any_15weed_fpr_at_0.50_on_other_weeds": 0.95,
+      "top_false_alarm_species_on_pure_neg_at_0.50": {
+        "Ulex europaeus": 60,
+        "Clematis vitalba": 45,
+        "Araujia sericifera": 30,
+        "Cortaderia selloana": 18,
+        "Berberis darwinii": 12
+      }
+    }
+  ],
+  "danish_12mp_zeroshot_baselines": [
+    {
+      "method": "BioCLIP2_ViTL14_zeroshot_1x1",
+      "broom_pr_auc": 0.45,
+      "lupin_pr_auc": 0.3203,
+      "macro_2target_pr_auc": 0.3851,
+      "any_target_pr_auc": 0.5029,
+      "any_target_roc_auc": 0.5982,
+      "broom_recall_at_1pct_neg_fpr": 0.1719,
+      "broom_recall_at_5pct_neg_fpr": 0.2344,
+      "lupin_recall_at_1pct_neg_fpr": 0.0678,
+      "lupin_recall_at_5pct_neg_fpr": 0.1864,
+      "ms_per_12mp_image": 158.1
+    },
+    {
+      "method": "BioCLIP2_ViTL14_zeroshot_3x3",
+      "broom_pr_auc": 0.7507,
+      "lupin_pr_auc": 0.5491,
+      "macro_2target_pr_auc": 0.6499,
+      "any_target_pr_auc": 0.6843,
+      "any_target_roc_auc": 0.7391,
+      "broom_recall_at_1pct_neg_fpr": 0.375,
+      "broom_recall_at_5pct_neg_fpr": 0.6562,
+      "lupin_recall_at_1pct_neg_fpr": 0.1356,
+      "lupin_recall_at_5pct_neg_fpr": 0.4237,
+      "ms_per_12mp_image": 153.0
+    },
+    {
+      "method": "PlantCLEF2024_raw_softmax_1x1",
+      "broom_pr_auc": 0.5595,
+      "lupin_pr_auc": 0.4495,
+      "macro_2target_pr_auc": 0.5045,
+      "any_target_pr_auc": 0.614,
+      "any_target_roc_auc": 0.7009,
+      "broom_recall_at_1pct_neg_fpr": 0.2031,
+      "broom_recall_at_5pct_neg_fpr": 0.375,
+      "lupin_recall_at_1pct_neg_fpr": 0.1186,
+      "lupin_recall_at_5pct_neg_fpr": 0.1864,
+      "ms_per_12mp_image": 48.2
+    },
+    {
+      "method": "PlantCLEF2024_raw_softmax_3x3",
+      "broom_pr_auc": 0.8098,
+      "lupin_pr_auc": 0.7673,
+      "macro_2target_pr_auc": 0.7886,
+      "any_target_pr_auc": 0.8286,
+      "any_target_roc_auc": 0.8689,
+      "broom_recall_at_1pct_neg_fpr": 0.2812,
+      "broom_recall_at_5pct_neg_fpr": 0.625,
+      "lupin_recall_at_1pct_neg_fpr": 0.4576,
+      "lupin_recall_at_5pct_neg_fpr": 0.5763,
+      "ms_per_12mp_image": 152.1
+    },
+    {
+      "method": "NZ_v4_ViTB14_30cls_1x1",
+      "broom_pr_auc": 0.7008,
+      "lupin_pr_auc": 0.527,
+      "macro_2target_pr_auc": 0.6139,
+      "any_target_pr_auc": 0.6991,
+      "any_target_roc_auc": 0.7532,
+      "broom_recall_at_1pct_neg_fpr": 0.3281,
+      "broom_recall_at_5pct_neg_fpr": 0.5469,
+      "lupin_recall_at_1pct_neg_fpr": 0.2542,
+      "lupin_recall_at_5pct_neg_fpr": 0.3559,
+      "ms_per_12mp_image": 155.5,
+      "any_15weed_score_p95_on_pure_neg": 0.9546,
+      "any_15weed_fpr_at_0.50_on_pure_neg": 0.51,
+      "any_15weed_fpr_at_0.75_on_pure_neg": 0.24,
+      "any_15weed_fpr_at_0.50_on_other_weeds": 0.55,
+      "top_false_alarm_species_on_pure_neg_at_0.50": {
+        "Clematis vitalba": 28,
+        "Cortaderia selloana": 25,
+        "Araujia sericifera": 16,
+        "Ulex europaeus": 8,
+        "Berberis darwinii": 6
+      }
+    },
+    {
+      "method": "NZ_v4_ViTB14_30cls_3x3",
+      "broom_pr_auc": 0.8775,
+      "lupin_pr_auc": 0.7438,
+      "macro_2target_pr_auc": 0.8106,
+      "any_target_pr_auc": 0.8221,
+      "any_target_roc_auc": 0.8557,
+      "broom_recall_at_1pct_neg_fpr": 0.4531,
+      "broom_recall_at_5pct_neg_fpr": 0.8438,
+      "lupin_recall_at_1pct_neg_fpr": 0.3051,
+      "lupin_recall_at_5pct_neg_fpr": 0.6271,
+      "ms_per_12mp_image": 293.1,
+      "any_15weed_score_p95_on_pure_neg": 0.9974,
+      "any_15weed_fpr_at_0.50_on_pure_neg": 0.97,
+      "any_15weed_fpr_at_0.75_on_pure_neg": 0.81,
+      "any_15weed_fpr_at_0.50_on_other_weeds": 1.0,
+      "top_false_alarm_species_on_pure_neg_at_0.50": {
+        "Clematis vitalba": 43,
+        "Ulex europaeus": 37,
+        "Cortaderia selloana": 34,
+        "Solanum mauritianum": 27,
+        "Araujia sericifera": 18
+      }
+    },
+    {
+      "method": "NZ_v4_ViTB14_30cls_4x4",
+      "broom_pr_auc": 0.9183,
+      "lupin_pr_auc": 0.8177,
+      "macro_2target_pr_auc": 0.868,
+      "any_target_pr_auc": 0.8642,
+      "any_target_roc_auc": 0.8872,
+      "broom_recall_at_1pct_neg_fpr": 0.5938,
+      "broom_recall_at_5pct_neg_fpr": 0.8906,
+      "lupin_recall_at_1pct_neg_fpr": 0.4746,
+      "lupin_recall_at_5pct_neg_fpr": 0.7797,
+      "ms_per_12mp_image": 336.3,
+      "any_15weed_score_p95_on_pure_neg": 0.9987,
+      "any_15weed_fpr_at_0.50_on_pure_neg": 1.0,
+      "any_15weed_fpr_at_0.75_on_pure_neg": 0.91,
+      "any_15weed_fpr_at_0.50_on_other_weeds": 1.0,
+      "top_false_alarm_species_on_pure_neg_at_0.50": {
+        "Ulex europaeus": 47,
+        "Clematis vitalba": 36,
+        "Solanum mauritianum": 31,
+        "Cortaderia selloana": 25,
+        "Cytisus scoparius": 23
+      }
+    }
+  ],
+  "lila_416site_and_341wildlife_sweep_comparison": {
+    "v4_ViTB14_30cls": {
+      "lila_hp_sites": 51,
+      "lila_bal_sites": 78,
+      "wildlife_hp": 2,
+      "wildlife_bal": 3,
+      "asparagus_fern_bal_flags": 28
+    },
+    "v5a_ViTB14_45cls": {
+      "lila_hp_sites": 21,
+      "lila_bal_sites": 53,
+      "wildlife_hp": 0,
+      "wildlife_bal": 2,
+      "asparagus_fern_bal_flags": 1
+    },
+    "v5b_PlantDINO_ViTL16_45cls": {
+      "lila_hp_sites": 25,
+      "lila_bal_sites": 65,
+      "wildlife_hp": 2,
+      "wildlife_bal": 4,
+      "asparagus_fern_bal_flags": 2
+    }
+  }
+}

@@ -1,0 +1,868 @@
+{
+  "date": "2026-12-25",
+  "hardware": "2x NVIDIA GeForce RTX 5090 (bf16 autocast)",
+  "modules": [
+    "src/weedz/classification/patch_mil.py",
+    "src/weedz/classification/stage2_verifier.py"
+  ],
+  "stage1_dense_sam2": {
+    "receipt": {
+      "schema": 1,
+      "model_kind": "prototype-residual-patch-mil-v2",
+      "weights_file": "weights.pt",
+      "weights_sha256": "d4a0f43d940f03a26508f465b7d7bd15e2f09f2407b089f8f184a4abec00584e",
+      "config": {
+        "classes": [
+          "Clematis vitalba",
+          "Cortaderia selloana",
+          "Ulex europaeus",
+          "Cortaderia jubata",
+          "Cytisus scoparius",
+          "Clematis paniculata",
+          "Clematis forsteri",
+          "Clematis foetida",
+          "Austroderia",
+          "Leptospermum scoparium",
+          "Kunzea",
+          "Phormium tenax",
+          "Lotus pedunculatus",
+          "Hypochaeris radicata",
+          "Sophora",
+          "Oxalis pes-caprae",
+          "Muehlenbeckia",
+          "Rubus",
+          "Cordyline australis",
+          "Pteridium esculentum"
+        ],
+        "watchlist": [
+          "Clematis vitalba",
+          "Cortaderia selloana",
+          "Ulex europaeus"
+        ],
+        "image_size": 518,
+        "pool_k": 16,
+        "smooth_kernel": 3,
+        "grid_rc": [
+          3,
+          3
+        ],
+        "overlap": 0.2,
+        "unfreeze_blocks": 4,
+        "hidden_dim": 256,
+        "dropout": 0.25
+      },
+      "calibration": {
+        "temperatures": [
+          0.4051,
+          0.6565,
+          0.5369,
+          0.4391,
+          0.4218,
+          0.4051,
+          0.3738,
+          0.4954,
+          0.5589,
+          0.5589,
+          0.4051,
+          0.4391,
+          0.4571,
+          0.3892,
+          0.4051,
+          0.3182,
+          0.3591,
+          0.3449,
+          0.4759,
+          0.3449
+        ],
+        "high_precision_thresholds": {
+          "Clematis vitalba": 0.9147,
+          "Cortaderia selloana": 0.9722,
+          "Ulex europaeus": 0.9378
+        },
+        "balanced_thresholds": {
+          "Clematis vitalba": 0.7014,
+          "Cortaderia selloana": 0.9053,
+          "Ulex europaeus": 0.6944
+        },
+        "notes": "v3 dense SAM2 patch-supervised + non-plant texture negatives; calibrated on val."
+      },
+      "metadata": {
+        "train_nz": 3033,
+        "train_tex": 416
+      }
+    },
+    "calibration": {
+      "temperatures": [
+        0.4051,
+        0.6565,
+        0.5369,
+        0.4391,
+        0.4218,
+        0.4051,
+        0.3738,
+        0.4954,
+        0.5589,
+        0.5589,
+        0.4051,
+        0.4391,
+        0.4571,
+        0.3892,
+        0.4051,
+        0.3182,
+        0.3591,
+        0.3449,
+        0.4759,
+        0.3449
+      ],
+      "high_precision_thresholds": {
+        "Clematis vitalba": 0.9147,
+        "Cortaderia selloana": 0.9722,
+        "Ulex europaeus": 0.9378
+      },
+      "balanced_thresholds": {
+        "Clematis vitalba": 0.7014,
+        "Cortaderia selloana": 0.9053,
+        "Ulex europaeus": 0.6944
+      },
+      "notes": "v3 dense SAM2 patch-supervised + non-plant texture negatives; calibrated on val."
+    },
+    "v3_single518": {
+      "summary": {
+        "model": "v3_single518",
+        "ms_per_image": 3.9,
+        "portrait_macro_pr_auc": 0.9466,
+        "portrait_rec_1pct_fpr": 0.8559,
+        "portrait_vs_lookalike_rec_2pct": 0.9652,
+        "incidental_macro_pr_auc": 0.7526,
+        "incidental_any_pr_auc": 0.8189,
+        "incidental_rec_5pct_fpr": 0.65,
+        "incidental_med_rec5": 0.65,
+        "incidental_small_rec5": 0.3833,
+        "incidental_tiny_rec5": 0.0833,
+        "incidental_small_loc": 0.9833,
+        "incidental_tiny_loc": 0.9833,
+        "lookalike_composite_fpr5": 0.0917,
+        "pure_bg_fpr5": 0.0
+      },
+      "portrait": {
+        "macro_pr_auc": 0.9466,
+        "macro_recall_at_1pct_fpr": 0.8559,
+        "macro_recall_at_5pct_fpr": 0.9794,
+        "macro_vs_lookalikes_rec_at_2pct_fpr": 0.9652,
+        "per_target": {
+          "Clematis vitalba": {
+            "pr_auc": 0.9623,
+            "roc_auc": 0.9931,
+            "recall_at_1pct_fpr": 0.8824,
+            "recall_at_5pct_fpr": 0.9608,
+            "vs_lookalikes_pr_auc": 0.9838,
+            "vs_lookalikes_rec_at_2pct_fpr": 0.9412,
+            "lookalike_fpr_at_global_1pct": 0.0083
+          },
+          "Cortaderia selloana": {
+            "pr_auc": 0.8839,
+            "roc_auc": 0.9877,
+            "recall_at_1pct_fpr": 0.7045,
+            "recall_at_5pct_fpr": 0.9773,
+            "vs_lookalikes_pr_auc": 0.9794,
+            "vs_lookalikes_rec_at_2pct_fpr": 0.9545,
+            "lookalike_fpr_at_global_1pct": 0.0
+          },
+          "Ulex europaeus": {
+            "pr_auc": 0.9934,
+            "roc_auc": 0.9992,
+            "recall_at_1pct_fpr": 0.9808,
+            "recall_at_5pct_fpr": 1.0,
+            "vs_lookalikes_pr_auc": 0.9982,
+            "vs_lookalikes_rec_at_2pct_fpr": 1.0,
+            "lookalike_fpr_at_global_1pct": 0.0041
+          }
+        }
+      },
+      "incidental": {
+        "macro_pr_auc": 0.7526,
+        "any_target_pr_auc": 0.8189,
+        "macro_recall_at_1pct_fpr": 0.3167,
+        "macro_recall_at_5pct_fpr": 0.65,
+        "pure_bg_fpr_at_5pct_global": 0.0,
+        "lookalike_composite_fpr_at_5pct_global": 0.0917,
+        "by_scale": {
+          "medium": {
+            "count": 60,
+            "correct_species_rec_at_1pct_fpr": 0.25,
+            "correct_species_rec_at_5pct_fpr": 0.65,
+            "pointing_localization_acc": 1.0
+          },
+          "small": {
+            "count": 60,
+            "correct_species_rec_at_1pct_fpr": 0.0667,
+            "correct_species_rec_at_5pct_fpr": 0.3833,
+            "pointing_localization_acc": 0.9833
+          },
+          "tiny": {
+            "count": 60,
+            "correct_species_rec_at_1pct_fpr": 0.0,
+            "correct_species_rec_at_5pct_fpr": 0.0833,
+            "pointing_localization_acc": 0.9833
+          }
+        },
+        "per_target": {
+          "Clematis vitalba": {
+            "pr_auc": 0.6623,
+            "recall_at_1pct_fpr": 0.1833,
+            "recall_at_5pct_fpr": 0.5,
+            "lookalike_distractor_fpr_at_5pct": 0.1167
+          },
+          "Cortaderia selloana": {
+            "pr_auc": 0.8029,
+            "recall_at_1pct_fpr": 0.4,
+            "recall_at_5pct_fpr": 0.7667,
+            "lookalike_distractor_fpr_at_5pct": 0.0667
+          },
+          "Ulex europaeus": {
+            "pr_auc": 0.7925,
+            "recall_at_1pct_fpr": 0.3667,
+            "recall_at_5pct_fpr": 0.6833,
+            "lookalike_distractor_fpr_at_5pct": 0.075
+          }
+        }
+      }
+    },
+    "v3_2x2": {
+      "summary": {
+        "model": "v3_2x2",
+        "ms_per_image": 31.8,
+        "portrait_macro_pr_auc": 0.9365,
+        "portrait_rec_1pct_fpr": 0.841,
+        "portrait_vs_lookalike_rec_2pct": 0.9804,
+        "incidental_macro_pr_auc": 0.8345,
+        "incidental_any_pr_auc": 0.8755,
+        "incidental_rec_5pct_fpr": 0.7667,
+        "incidental_med_rec5": 0.7167,
+        "incidental_small_rec5": 0.55,
+        "incidental_tiny_rec5": 0.2667,
+        "incidental_small_loc": 1.0,
+        "incidental_tiny_loc": 1.0,
+        "lookalike_composite_fpr5": 0.0833,
+        "pure_bg_fpr5": 0.0093
+      },
+      "portrait": {
+        "macro_pr_auc": 0.9365,
+        "macro_recall_at_1pct_fpr": 0.841,
+        "macro_recall_at_5pct_fpr": 0.9869,
+        "macro_vs_lookalikes_rec_at_2pct_fpr": 0.9804,
+        "per_target": {
+          "Clematis vitalba": {
+            "pr_auc": 0.9607,
+            "roc_auc": 0.9919,
+            "recall_at_1pct_fpr": 0.9216,
+            "recall_at_5pct_fpr": 0.9608,
+            "vs_lookalikes_pr_auc": 0.9808,
+            "vs_lookalikes_rec_at_2pct_fpr": 0.9412,
+            "lookalike_fpr_at_global_1pct": 0.0083
+          },
+          "Cortaderia selloana": {
+            "pr_auc": 0.8571,
+            "roc_auc": 0.9883,
+            "recall_at_1pct_fpr": 0.6591,
+            "recall_at_5pct_fpr": 1.0,
+            "vs_lookalikes_pr_auc": 0.9899,
+            "vs_lookalikes_rec_at_2pct_fpr": 1.0,
+            "lookalike_fpr_at_global_1pct": 0.0
+          },
+          "Ulex europaeus": {
+            "pr_auc": 0.9916,
+            "roc_auc": 0.9989,
+            "recall_at_1pct_fpr": 0.9423,
+            "recall_at_5pct_fpr": 1.0,
+            "vs_lookalikes_pr_auc": 0.9989,
+            "vs_lookalikes_rec_at_2pct_fpr": 1.0,
+            "lookalike_fpr_at_global_1pct": 0.0041
+          }
+        }
+      },
+      "incidental": {
+        "macro_pr_auc": 0.8345,
+        "any_target_pr_auc": 0.8755,
+        "macro_recall_at_1pct_fpr": 0.4667,
+        "macro_recall_at_5pct_fpr": 0.7667,
+        "pure_bg_fpr_at_5pct_global": 0.0093,
+        "lookalike_composite_fpr_at_5pct_global": 0.0833,
+        "by_scale": {
+          "medium": {
+            "count": 60,
+            "correct_species_rec_at_1pct_fpr": 0.3667,
+            "correct_species_rec_at_5pct_fpr": 0.7167,
+            "pointing_localization_acc": 1.0
+          },
+          "small": {
+            "count": 60,
+            "correct_species_rec_at_1pct_fpr": 0.2167,
+            "correct_species_rec_at_5pct_fpr": 0.55,
+            "pointing_localization_acc": 1.0
+          },
+          "tiny": {
+            "count": 60,
+            "correct_species_rec_at_1pct_fpr": 0.1,
+            "correct_species_rec_at_5pct_fpr": 0.2667,
+            "pointing_localization_acc": 1.0
+          }
+        },
+        "per_target": {
+          "Clematis vitalba": {
+            "pr_auc": 0.8477,
+            "recall_at_1pct_fpr": 0.4333,
+            "recall_at_5pct_fpr": 0.8167,
+            "lookalike_distractor_fpr_at_5pct": 0.0917
+          },
+          "Cortaderia selloana": {
+            "pr_auc": 0.8521,
+            "recall_at_1pct_fpr": 0.55,
+            "recall_at_5pct_fpr": 0.8,
+            "lookalike_distractor_fpr_at_5pct": 0.0583
+          },
+          "Ulex europaeus": {
+            "pr_auc": 0.8037,
+            "recall_at_1pct_fpr": 0.4167,
+            "recall_at_5pct_fpr": 0.6833,
+            "lookalike_distractor_fpr_at_5pct": 0.0833
+          }
+        }
+      }
+    },
+    "v3_3x3": {
+      "summary": {
+        "model": "v3_3x3",
+        "ms_per_image": 53.2,
+        "portrait_macro_pr_auc": 0.9371,
+        "portrait_rec_1pct_fpr": 0.8431,
+        "portrait_vs_lookalike_rec_2pct": 0.9437,
+        "incidental_macro_pr_auc": 0.8733,
+        "incidental_any_pr_auc": 0.8857,
+        "incidental_rec_5pct_fpr": 0.8222,
+        "incidental_med_rec5": 0.75,
+        "incidental_small_rec5": 0.5667,
+        "incidental_tiny_rec5": 0.3,
+        "incidental_small_loc": 0.9833,
+        "incidental_tiny_loc": 1.0,
+        "lookalike_composite_fpr5": 0.0917,
+        "pure_bg_fpr5": 0.0
+      },
+      "portrait": {
+        "macro_pr_auc": 0.9371,
+        "macro_recall_at_1pct_fpr": 0.8431,
+        "macro_recall_at_5pct_fpr": 0.9728,
+        "macro_vs_lookalikes_rec_at_2pct_fpr": 0.9437,
+        "per_target": {
+          "Clematis vitalba": {
+            "pr_auc": 0.958,
+            "roc_auc": 0.9912,
+            "recall_at_1pct_fpr": 0.8824,
+            "recall_at_5pct_fpr": 0.9412,
+            "vs_lookalikes_pr_auc": 0.9773,
+            "vs_lookalikes_rec_at_2pct_fpr": 0.9412,
+            "lookalike_fpr_at_global_1pct": 0.0041
+          },
+          "Cortaderia selloana": {
+            "pr_auc": 0.8763,
+            "roc_auc": 0.989,
+            "recall_at_1pct_fpr": 0.7045,
+            "recall_at_5pct_fpr": 0.9773,
+            "vs_lookalikes_pr_auc": 0.9626,
+            "vs_lookalikes_rec_at_2pct_fpr": 0.9091,
+            "lookalike_fpr_at_global_1pct": 0.0041
+          },
+          "Ulex europaeus": {
+            "pr_auc": 0.9769,
+            "roc_auc": 0.9971,
+            "recall_at_1pct_fpr": 0.9423,
+            "recall_at_5pct_fpr": 1.0,
+            "vs_lookalikes_pr_auc": 0.9941,
+            "vs_lookalikes_rec_at_2pct_fpr": 0.9808,
+            "lookalike_fpr_at_global_1pct": 0.0041
+          }
+        }
+      },
+      "incidental": {
+        "macro_pr_auc": 0.8733,
+        "any_target_pr_auc": 0.8857,
+        "macro_recall_at_1pct_fpr": 0.6111,
+        "macro_recall_at_5pct_fpr": 0.8222,
+        "pure_bg_fpr_at_5pct_global": 0.0,
+        "lookalike_composite_fpr_at_5pct_global": 0.0917,
+        "by_scale": {
+          "medium": {
+            "count": 60,
+            "correct_species_rec_at_1pct_fpr": 0.4833,
+            "correct_species_rec_at_5pct_fpr": 0.75,
+            "pointing_localization_acc": 0.9833
+          },
+          "small": {
+            "count": 60,
+            "correct_species_rec_at_1pct_fpr": 0.3833,
+            "correct_species_rec_at_5pct_fpr": 0.5667,
+            "pointing_localization_acc": 0.9833
+          },
+          "tiny": {
+            "count": 60,
+            "correct_species_rec_at_1pct_fpr": 0.1833,
+            "correct_species_rec_at_5pct_fpr": 0.3,
+            "pointing_localization_acc": 1.0
+          }
+        },
+        "per_target": {
+          "Clematis vitalba": {
+            "pr_auc": 0.8835,
+            "recall_at_1pct_fpr": 0.6833,
+            "recall_at_5pct_fpr": 0.8667,
+            "lookalike_distractor_fpr_at_5pct": 0.1167
+          },
+          "Cortaderia selloana": {
+            "pr_auc": 0.8791,
+            "recall_at_1pct_fpr": 0.5333,
+            "recall_at_5pct_fpr": 0.85,
+            "lookalike_distractor_fpr_at_5pct": 0.0667
+          },
+          "Ulex europaeus": {
+            "pr_auc": 0.8573,
+            "recall_at_1pct_fpr": 0.6167,
+            "recall_at_5pct_fpr": 0.75,
+            "lookalike_distractor_fpr_at_5pct": 0.1
+          }
+        }
+      }
+    },
+    "unseen_textures_test_fpr": {
+      "count": 127,
+      "per_target": {
+        "Clematis vitalba": {
+          "fpr_high_precision": 0.0157,
+          "fpr_balanced": 0.0551
+        },
+        "Cortaderia selloana": {
+          "fpr_high_precision": 0.0,
+          "fpr_balanced": 0.0
+        },
+        "Ulex europaeus": {
+          "fpr_high_precision": 0.0315,
+          "fpr_balanced": 0.0551
+        }
+      }
+    }
+  },
+  "stage2_siglip2_cascade_and_multiframe_consensus": {
+    "date": "2026-12-25",
+    "cascade_calibration": {
+      "s2_weight": 0.0,
+      "nonplant_penalty": 2.5,
+      "temperatures": [
+        0.5157,
+        0.6565,
+        0.6835
+      ],
+      "high_precision_thresholds": {
+        "Clematis vitalba": 0.5054,
+        "Cortaderia selloana": 0.9305,
+        "Ulex europaeus": 0.5935
+      },
+      "balanced_thresholds": {
+        "Clematis vitalba": 0.1386,
+        "Cortaderia selloana": 0.452,
+        "Ulex europaeus": 0.1874
+      }
+    },
+    "v3_plus_siglip2_cascade_on_v1_bench": {
+      "summary": {
+        "model": "V3_dense_sam2_plus_siglip2_cascade",
+        "ms_per_image": 54.3,
+        "portrait_macro_pr_auc": 0.8433,
+        "portrait_rec_1pct_fpr": 0.626,
+        "portrait_vs_lookalike_rec_2pct": 0.7844,
+        "incidental_macro_pr_auc": 0.8469,
+        "incidental_any_pr_auc": 0.8831,
+        "incidental_rec_5pct_fpr": 0.7833,
+        "incidental_med_rec5": 0.8,
+        "incidental_small_rec5": 0.6333,
+        "incidental_tiny_rec5": 0.3167,
+        "incidental_small_loc": 0.9833,
+        "incidental_tiny_loc": 1.0,
+        "lookalike_composite_fpr5": 0.0917,
+        "pure_bg_fpr5": 0.0
+      },
+      "portrait": {
+        "macro_pr_auc": 0.8433,
+        "macro_recall_at_1pct_fpr": 0.626,
+        "macro_recall_at_5pct_fpr": 0.885,
+        "macro_vs_lookalikes_rec_at_2pct_fpr": 0.7844,
+        "per_target": {
+          "Clematis vitalba": {
+            "pr_auc": 0.9067,
+            "roc_auc": 0.9761,
+            "recall_at_1pct_fpr": 0.7451,
+            "recall_at_5pct_fpr": 0.8824,
+            "vs_lookalikes_pr_auc": 0.9322,
+            "vs_lookalikes_rec_at_2pct_fpr": 0.8235,
+            "lookalike_fpr_at_global_1pct": 0.0083
+          },
+          "Cortaderia selloana": {
+            "pr_auc": 0.7015,
+            "roc_auc": 0.9727,
+            "recall_at_1pct_fpr": 0.3636,
+            "recall_at_5pct_fpr": 0.7727,
+            "vs_lookalikes_pr_auc": 0.8764,
+            "vs_lookalikes_rec_at_2pct_fpr": 0.5682,
+            "lookalike_fpr_at_global_1pct": 0.0041
+          },
+          "Ulex europaeus": {
+            "pr_auc": 0.9216,
+            "roc_auc": 0.9923,
+            "recall_at_1pct_fpr": 0.7692,
+            "recall_at_5pct_fpr": 1.0,
+            "vs_lookalikes_pr_auc": 0.9641,
+            "vs_lookalikes_rec_at_2pct_fpr": 0.9615,
+            "lookalike_fpr_at_global_1pct": 0.0083
+          }
+        }
+      },
+      "incidental": {
+        "macro_pr_auc": 0.8469,
+        "any_target_pr_auc": 0.8831,
+        "macro_recall_at_1pct_fpr": 0.6333,
+        "macro_recall_at_5pct_fpr": 0.7833,
+        "pure_bg_fpr_at_5pct_global": 0.0,
+        "lookalike_composite_fpr_at_5pct_global": 0.0917,
+        "by_scale": {
+          "medium": {
+            "count": 60,
+            "correct_species_rec_at_1pct_fpr": 0.5167,
+            "correct_species_rec_at_5pct_fpr": 0.8,
+            "pointing_localization_acc": 0.9833
+          },
+          "small": {
+            "count": 60,
+            "correct_species_rec_at_1pct_fpr": 0.3833,
+            "correct_species_rec_at_5pct_fpr": 0.6333,
+            "pointing_localization_acc": 0.9833
+          },
+          "tiny": {
+            "count": 60,
+            "correct_species_rec_at_1pct_fpr": 0.1667,
+            "correct_species_rec_at_5pct_fpr": 0.3167,
+            "pointing_localization_acc": 1.0
+          }
+        },
+        "per_target": {
+          "Clematis vitalba": {
+            "pr_auc": 0.8918,
+            "recall_at_1pct_fpr": 0.6667,
+            "recall_at_5pct_fpr": 0.8833,
+            "lookalike_distractor_fpr_at_5pct": 0.1167
+          },
+          "Cortaderia selloana": {
+            "pr_auc": 0.8228,
+            "recall_at_1pct_fpr": 0.6333,
+            "recall_at_5pct_fpr": 0.7667,
+            "lookalike_distractor_fpr_at_5pct": 0.0917
+          },
+          "Ulex europaeus": {
+            "pr_auc": 0.8261,
+            "recall_at_1pct_fpr": 0.6,
+            "recall_at_5pct_fpr": 0.7,
+            "lookalike_distractor_fpr_at_5pct": 0.1083
+          }
+        }
+      }
+    },
+    "unseen_nonplant_texture_stress_test": {
+      "n_unseen_nonplant_textures": 127,
+      "v2_without_textures_or_siglip2": {
+        "any_weed_fpr_high_precision": 0.0079,
+        "any_weed_fpr_balanced": 0.1024,
+        "flagged_hp_count": 1,
+        "flagged_bal_count": 13
+      },
+      "v3_stage1_dense_sam2_only": {
+        "any_weed_fpr_high_precision": 0.0472,
+        "any_weed_fpr_balanced": 0.1024,
+        "flagged_hp_count": 6,
+        "flagged_bal_count": 13
+      },
+      "v3_plus_siglip2_cascade": {
+        "any_weed_fpr_high_precision": 0.0157,
+        "any_weed_fpr_balanced": 0.0551,
+        "flagged_hp_count": 2,
+        "flagged_bal_count": 7
+      },
+      "mean_siglip2_nonplant_prob_on_textures": 0.9726
+    },
+    "real_inat_wildlife_341": {
+      "total": 341,
+      "flagged_high_precision": 1,
+      "flagged_balanced": 5,
+      "top12": [
+        {
+          "sample_id": "inat-418823817-771717526",
+          "original_taxon": "Clathrus archeri",
+          "predicted_species": "Cortaderia selloana",
+          "cascade_prob": 0.7843,
+          "siglip2_nonplant_prob": 0.0358,
+          "passes_high_precision": false
+        },
+        {
+          "sample_id": "inat-417361072-768790198",
+          "original_taxon": "Tadorna variegata",
+          "predicted_species": "Clematis vitalba",
+          "cascade_prob": 0.5079,
+          "siglip2_nonplant_prob": 0.0002,
+          "passes_high_precision": true
+        },
+        {
+          "sample_id": "inat-421435582-777063913",
+          "original_taxon": "Hemiphaga novaeseelandiae",
+          "predicted_species": "Clematis vitalba",
+          "cascade_prob": 0.4548,
+          "siglip2_nonplant_prob": 0.0442,
+          "passes_high_precision": false
+        },
+        {
+          "sample_id": "inat-421600884-777400645",
+          "original_taxon": "Larus dominicanus",
+          "predicted_species": "Ulex europaeus",
+          "cascade_prob": 0.3068,
+          "siglip2_nonplant_prob": 1.0,
+          "passes_high_precision": false
+        },
+        {
+          "sample_id": "inat-421681674-777571362",
+          "original_taxon": "Lampides boeticus",
+          "predicted_species": "Cortaderia selloana",
+          "cascade_prob": 0.2634,
+          "siglip2_nonplant_prob": 0.0301,
+          "passes_high_precision": false
+        },
+        {
+          "sample_id": "inat-415401232-764902799",
+          "original_taxon": "Clitarchus hookeri",
+          "predicted_species": "Cortaderia selloana",
+          "cascade_prob": 0.1916,
+          "siglip2_nonplant_prob": 0.0,
+          "passes_high_precision": false
+        },
+        {
+          "sample_id": "inat-420844852-775849534",
+          "original_taxon": "Mustela erminea",
+          "predicted_species": "Cortaderia selloana",
+          "cascade_prob": 0.176,
+          "siglip2_nonplant_prob": 0.0333,
+          "passes_high_precision": false
+        },
+        {
+          "sample_id": "inat-421134956-776439793",
+          "original_taxon": "Nestor notabilis",
+          "predicted_species": "Ulex europaeus",
+          "cascade_prob": 0.148,
+          "siglip2_nonplant_prob": 1.0,
+          "passes_high_precision": false
+        },
+        {
+          "sample_id": "inat-421596984-777394790",
+          "original_taxon": "Aythya novaeseelandiae",
+          "predicted_species": "Cortaderia selloana",
+          "cascade_prob": 0.1136,
+          "siglip2_nonplant_prob": 1.0,
+          "passes_high_precision": false
+        },
+        {
+          "sample_id": "inat-421681060-777569897",
+          "original_taxon": "Oxysarcodexia varia",
+          "predicted_species": "Cortaderia selloana",
+          "cascade_prob": 0.1125,
+          "siglip2_nonplant_prob": 1.0,
+          "passes_high_precision": false
+        },
+        {
+          "sample_id": "inat-420257042-774663540",
+          "original_taxon": "Neofomitella hemitephra",
+          "predicted_species": "Clematis vitalba",
+          "cascade_prob": 0.1024,
+          "siglip2_nonplant_prob": 0.8014,
+          "passes_high_precision": false
+        },
+        {
+          "sample_id": "inat-421435643-777063941",
+          "original_taxon": "Cygnus olor",
+          "predicted_species": "Cortaderia selloana",
+          "cascade_prob": 0.0956,
+          "siglip2_nonplant_prob": 1.0,
+          "passes_high_precision": false
+        }
+      ]
+    },
+    "lila_multiframe_site_consensus": {
+      "evaluated_color_sites": 36,
+      "total_frames_screened": 211,
+      "sites_flagged_single_frame_any_hp": 10,
+      "sites_flagged_multiframe_consensus_hp": 0,
+      "sites_flagged_single_frame_any_balanced": 24,
+      "sites_flagged_multiframe_consensus_balanced": 1,
+      "top12_sites": [
+        {
+          "location": "R20_RCAMX0011_2023_20",
+          "project": "R20",
+          "frames": 6,
+          "species": "Clematis vitalba",
+          "single_frame_max_prob": 0.6442,
+          "consensus_prob": 0.243,
+          "nonplant": 0.0014,
+          "peak_xy": [
+            0.22972972972972974,
+            0.7402402402402402
+          ]
+        },
+        {
+          "location": "TGH_CAM07",
+          "project": "TGH",
+          "frames": 6,
+          "species": "Cortaderia selloana",
+          "single_frame_max_prob": 0.5484,
+          "consensus_prob": 0.1901,
+          "nonplant": 0.0094,
+          "peak_xy": [
+            0.9864864864864865,
+            0.9324324324324323
+          ]
+        },
+        {
+          "location": "PS3_CAM7307",
+          "project": "PS3",
+          "frames": 6,
+          "species": "Clematis vitalba",
+          "single_frame_max_prob": 0.4772,
+          "consensus_prob": 0.08,
+          "nonplant": 0.0303,
+          "peak_xy": [
+            0.5,
+            0.40394448502556607
+          ]
+        },
+        {
+          "location": "LCC_R139",
+          "project": "LCC",
+          "frames": 6,
+          "species": "Ulex europaeus",
+          "single_frame_max_prob": 0.1366,
+          "consensus_prob": 0.0742,
+          "nonplant": 0.0018,
+          "peak_xy": [
+            0.9864864864864865,
+            0.9324324324324323
+          ]
+        },
+        {
+          "location": "MLP_location01",
+          "project": "MLP",
+          "frames": 6,
+          "species": "Clematis vitalba",
+          "single_frame_max_prob": 0.1848,
+          "consensus_prob": 0.0454,
+          "nonplant": 0.0001,
+          "peak_xy": [
+            0.9864864864864865,
+            0.8243243243243242
+          ]
+        },
+        {
+          "location": "R29_RCAMA41_2023_29",
+          "project": "R29",
+          "frames": 6,
+          "species": "Clematis vitalba",
+          "single_frame_max_prob": 0.7807,
+          "consensus_prob": 0.0294,
+          "nonplant": 0.7826,
+          "peak_xy": [
+            0.47297297297297297,
+            0.40394448502556607
+          ]
+        },
+        {
+          "location": "LR3_EC109",
+          "project": "LR3",
+          "frames": 6,
+          "species": "Cortaderia selloana",
+          "single_frame_max_prob": 0.5373,
+          "consensus_prob": 0.0285,
+          "nonplant": 0.0481,
+          "peak_xy": [
+            0.9864864864864865,
+            0.06756756756756754
+          ]
+        },
+        {
+          "location": "LCA_CAM424",
+          "project": "LCA",
+          "frames": 4,
+          "species": "Clematis vitalba",
+          "single_frame_max_prob": 0.0167,
+          "consensus_prob": 0.0228,
+          "nonplant": 0.0073,
+          "peak_xy": [
+            0.013513513513513514,
+            0.25975975975975973
+          ]
+        },
+        {
+          "location": "EBR_RCAMC03",
+          "project": "EBR",
+          "frames": 6,
+          "species": "Clematis vitalba",
+          "single_frame_max_prob": 0.5046,
+          "consensus_prob": 0.0139,
+          "nonplant": 0.5399,
+          "peak_xy": [
+            0.5,
+            0.40339275445658423
+          ]
+        },
+        {
+          "location": "PS1_CAM7910",
+          "project": "PS1",
+          "frames": 6,
+          "species": "Clematis vitalba",
+          "single_frame_max_prob": 0.5052,
+          "consensus_prob": 0.0116,
+          "nonplant": 0.6421,
+          "peak_xy": [
+            0.3918918918918919,
+            0.5960555149744338
+          ]
+        },
+        {
+          "location": "LR1_EC33",
+          "project": "LR1",
+          "frames": 6,
+          "species": "Cortaderia selloana",
+          "single_frame_max_prob": 0.4869,
+          "consensus_prob": 0.0102,
+          "nonplant": 1.0,
+          "peak_xy": [
+            0.527027027027027,
+            0.5
+          ]
+        },
+        {
+          "location": "RMP_ICAMR04",
+          "project": "RMP",
+          "frames": 6,
+          "species": "Cortaderia selloana",
+          "single_frame_max_prob": 0.8261,
+          "consensus_prob": 0.0098,
+          "nonplant": 1.0,
+          "peak_xy": [
+            0.41891891891891886,
+            0.21322901849217638
+          ]
+        }
+      ]
+    }
+  }
+}
