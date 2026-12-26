@@ -28,6 +28,7 @@ from weedz.classification.patch_geometry import (
     smooth_patch_grid,
 )
 from weedz.classification.patch_mil import PatchMilConfig, PatchMilDetector
+from weedz.classification.review_export import finding_export_rank_key
 from weedz.classification.screener_cli import build_backbone_for_config
 from weedz.classification.stage2_verifier import (
     ContextVerifierHead,
@@ -322,7 +323,7 @@ def score_danish_metrics(
 
 def render_top_sheet(findings: list[dict[str, Any]], out_path: Path, top_n: int = 12) -> None:
     """Render side-by-side heatmap + native-resolution peak crop contact sheet."""
-    ranked = sorted(findings, key=lambda r: -float(r["best_probability"]))[:top_n]
+    ranked = sorted(findings, key=finding_export_rank_key, reverse=True)[:top_n]
     tiles: list[Image.Image] = []
     for item in ranked:
         im = load_rgb(Path(item["image_path"]))

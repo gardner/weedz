@@ -416,3 +416,45 @@ def test_sweep_filters_wildlife_to_test_split_and_preserves_balanced_alerts_in_e
         (tmp_path / "sweep_out" / "review_batch" / "candidates.json").read_text(encoding="utf-8")
     )
     assert exported["candidates"][0]["sample_id"] == "ulex_balanced"
+
+
+def test_render_top_sheet_orders_panels_by_alert_tier_and_exceedance(tmp_path: Path) -> None:
+    from research.gpu_experiments.v6_common import render_top_sheet
+
+    blue_path = tmp_path / "hp_blue.png"
+    green_path = tmp_path / "below_green.png"
+    Image.new("RGB", (240, 240), (15, 35, 240)).save(blue_path)
+    Image.new("RGB", (240, 240), (20, 235, 30)).save(green_path)
+
+    base = {
+        "width": 240,
+        "height": 240,
+        "common_name": "Weed",
+        "nonplant_probability": 0.01,
+        "best_peak_xy": [0.5, 0.5],
+        "best_box_px": [20, 20, 220, 220],
+        "metadata": {"project": "DOC"},
+        "_heatmap": np.zeros((6, 6), dtype=np.float32),
+    }
+    below_high_p = {
+        **base,
+        "sample_id": "below_cortaderia",
+        "image_path": str(green_path),
+        "best_species": "Cortaderia selloana",
+        "best_probability": 0.20,
+        "alert_tier": "below_threshold",
+        "hp_exceedance_ratio": 0.6,
+    }
+    hp_low_p = {
+        **base,
+        "sample_id": "hp_lonicera",
+        "image_path": str(blue_path),
+        "best_species": "Lonicera japonica",
+        "best_probability": 0.01,
+        "alert_tier": "high_precision",
+        "hp_exceedance_ratio": 9.0,
+    }
+    sheet_path = tmp_path / "sheet.jpg"
+    render_top_sheet([below_high_p, hp_low_p], sheet_path, top_n=1)
+    crop_panel = np.asarray(Image.open(sheet_path))[60:240, 380:560].mean(axis=(0, 1))
+    assert crop_panel[2] > 180 and crop_panel[1] < 90
