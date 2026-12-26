@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
+from typing import Any
 
 import numpy as np
+import pytest
 import torch
 import torch.nn as nn
 from PIL import Image
@@ -102,12 +105,15 @@ def test_cascade_screener_screens_and_exports_review_package(tmp_path: Path) -> 
     receipt = export_review_package([finding], out_dir, title="Unit Test Batch")
     assert (out_dir / "candidates.json").exists()
     assert (out_dir / "review_batch.html").exists()
-    assert (out_dir / "crops" / "test-1_crop.jpg").exists()
     html = (out_dir / "review_batch.html").read_text(encoding="utf-8")
     assert "Unit Test Batch" in html
     assert "test-1" in html
     saved = json.loads((out_dir / "candidates.json").read_text(encoding="utf-8"))
     assert len(saved["candidates"]) == 1
+    cand = saved["candidates"][0]
+    assert re.fullmatch(r"crops/test-1_[0-9a-f]{8}_crop\.jpg", cand["crop_rel"])
+    assert (out_dir / cand["crop_rel"]).exists()
+    assert (out_dir / cand["thumb_rel"]).exists()
     assert receipt["exported_candidates"] == 1
 
 
@@ -211,3 +217,207 @@ def test_cascade_screener_escalates_affine_shifted_candidate_and_tags_alert_tier
     low_finding = screener.screen_file(img_path, sample_id="aff-low")
     assert low_finding["stage_reached"] == "stage1a_triage_pass"
     assert low_finding["alert_tier"] == "below_threshold"
+
+
+def test_collect_inputs_and_review_export_prevent_subfolder_and_slug_collisions(
+    tmp_path: Path,
+) -> None:
+    from weedz.classification.screener_cli import _collect_inputs
+
+    source_dir = tmp_path / "cameras"
+    (source_dir / "cam1").mkdir(parents=True)
+    (source_dir / "cam2").mkdir(parents=True)
+    red_path = source_dir / "cam1" / "IMG_0001.jpg"
+    blue_path = source_dir / "cam2" / "IMG_0001.jpg"
+    Image.new("RGB", (240, 240), (230, 20, 20)).save(red_path, quality=95)
+    Image.new("RGB", (240, 240), (20, 40, 230)).save(blue_path, quality=95)
+
+    collected = _collect_inputs(source_dir, limit=None)
+    assert [sid for sid, _, _ in collected] == ["cam1/IMG_0001", "cam2/IMG_0001"]
+
+    long_prefix = "site_alpha_" * 9
+    base_finding: dict[str, Any] = {
+        "width": 240,
+        "height": 240,
+        "best_species": "Ulex europaeus",
+        "common_name": "Gorse",
+        "alert_tier": "high_precision",
+        "nonplant_probability": 0.01,
+        "best_peak_xy": [0.5, 0.5],
+        "best_box_px": [30, 30, 210, 210],
+        "stage_reached": "stage2_verified",
+        "top_watchlist": [],
+        "metadata": {},
+    }
+    findings = [
+        {
+            **base_finding,
+            "sample_id": "IMG_0001",
+            "image_path": str(red_path),
+            "best_probability": 0.95,
+        },
+        {
+            **base_finding,
+            "sample_id": "IMG_0001",
+            "image_path": str(blue_path),
+            "best_probability": 0.90,
+        },
+        {
+            **base_finding,
+            "sample_id": f"{long_prefix}_A",
+            "image_path": str(red_path),
+            "best_probability": 0.85,
+        },
+        {
+            **base_finding,
+            "sample_id": f"{long_prefix}_B",
+            "image_path": str(blue_path),
+            "best_probability": 0.80,
+        },
+    ]
+    out_dir = tmp_path / "pkg"
+    receipt = export_review_package(findings, out_dir)
+    assert receipt["exported_candidates"] == 4
+
+    payload = json.loads((out_dir / "candidates.json").read_text(encoding="utf-8"))
+    candidates = payload["candidates"]
+    exported_ids = [c["sample_id"] for c in candidates]
+    crop_rels = [c["crop_rel"] for c in candidates]
+    thumb_rels = [c["thumb_rel"] for c in candidates]
+    assert len(set(exported_ids)) == 4
+    assert len(set(crop_rels)) == 4
+    assert len(set(thumb_rels)) == 4
+    for cand in candidates:
+        assert (out_dir / cand["crop_rel"]).exists()
+        assert (out_dir / cand["thumb_rel"]).exists()
+
+    # Verify duplicate "IMG_0001" records did not overwrite each other's crop image
+    crop_0 = np.asarray(Image.open(out_dir / candidates[0]["crop_rel"])).mean(axis=(0, 1))
+    crop_1 = np.asarray(Image.open(out_dir / candidates[1]["crop_rel"])).mean(axis=(0, 1))
+    assert crop_0[0] > 180 and crop_0[2] < 60
+    assert crop_1[2] > 180 and crop_1[0] < 60
+
+    html_text = (out_dir / "review_batch.html").read_text(encoding="utf-8")
+    data_ids = re.findall(r'class="card" data-id="([^"]+)"', html_text)
+    assert data_ids == exported_ids
+
+
+class _ColorCountingSiglip:
+    """Stub SigLIP2 encoder distinguishing red hardware crops (+1) from green plant crops (-1)."""
+
+    def __init__(self, embed_dim: int = 16) -> None:
+        self.embed_dim = embed_dim
+        self.encode_calls = 0
+
+    def encode(self, images: list[Image.Image], batch_size: int = 32) -> np.ndarray:
+        self.encode_calls += 1
+        out = np.zeros((len(images), self.embed_dim), dtype=np.float32)
+        for idx, im in enumerate(images):
+            rgb = np.asarray(im.convert("RGB"), dtype=np.float32).mean(axis=(0, 1))
+            out[idx, 0] = 1.0 if rgb[0] > rgb[1] else -1.0
+        return out
+
+
+class _PeakVerifierHead(ContextVerifierHead):
+    def forward(
+        self, tight_emb: torch.Tensor, context_emb: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        species = torch.zeros(tight_emb.shape[0], self.species_head.out_features)
+        return species, tight_emb[:, 0] * 6.0
+
+
+class _ControlledDetector(PatchMilDetector):
+    def __init__(self, classes: tuple[str, ...], rows: list[dict[str, Any]]) -> None:
+        cfg = PatchMilConfig(classes=classes, watchlist=classes, image_size=80, pool_k=4)
+        super().__init__(vit=_StubViT(), config=cfg, embed_dim=32, grid_size=5)
+        self._rows = rows
+
+    def predict_image(
+        self, image: Image.Image, *, device: str = "cpu", multiscale: bool = True
+    ) -> dict[str, Any]:
+        watchlist = [dict(r) for r in self._rows]
+        best = max(watchlist, key=lambda item: float(item["probability"]))
+        return {
+            "width": image.width,
+            "height": image.height,
+            "best_species": best["species"],
+            "best_probability": best["probability"],
+            "best_peak_xy": list(best["peak_xy"]),
+            "best_box_px": list(best["box_px"]),
+            "watchlist": watchlist,
+            "whole_heatmap": np.zeros((5, 5, len(self.config.classes)), dtype=np.float32),
+        }
+
+
+def test_stage2_veto_promotes_clean_runner_up_and_keeps_top_watchlist_consistent(
+    tmp_path: Path,
+) -> None:
+    classes = NZ_15_WATCHLIST[:4]
+    rows: list[dict[str, Any]] = [
+        {
+            "species": classes[0],
+            "probability": 0.92,
+            "raw_logit": 2.44235,
+            "peak_xy": [0.9002, 0.9001],
+            "box_px": [288, 288, 400, 400],
+        },
+        {
+            "species": classes[1],
+            "probability": 0.88,
+            "raw_logit": 1.99243,
+            "peak_xy": [0.8999, 0.9004],
+            "box_px": [288, 288, 400, 400],
+        },
+        {
+            "species": classes[2],
+            "probability": 0.82,
+            "raw_logit": 1.51635,
+            "peak_xy": [0.20, 0.20],
+            "box_px": [24, 24, 136, 136],
+        },
+        {
+            "species": classes[3],
+            "probability": 0.45,
+            "raw_logit": -0.20067,
+            "peak_xy": [0.50, 0.50],
+            "box_px": [144, 144, 256, 256],
+        },
+    ]
+    det = _ControlledDetector(classes, rows)
+    siglip = _ColorCountingSiglip(embed_dim=16)
+    head = _PeakVerifierHead(embed_dim=16, num_classes=4, hidden_dim=16)
+    screener = CascadeScreener(
+        detector=det,
+        siglip_encoder=siglip,
+        siglip_head=head,
+        config=CascadeConfig(triage_threshold=0.15, nonplant_veto_threshold=0.80),
+        device="cpu",
+    )
+
+    # Top-left green foliage at (0.20, 0.20); bottom-right red trap hardware at (0.90, 0.90)
+    arr = np.full((400, 400, 3), 120, dtype=np.uint8)
+    arr[:200, :200] = (20, 220, 40)
+    arr[200:, 200:] = (240, 20, 20)
+    img_path = tmp_path / "trap_plus_weed.png"
+    Image.fromarray(arr, mode="RGB").save(img_path)
+
+    finding = screener.screen_file(img_path, sample_id="veto-runner-up")
+    # classes[0] and classes[1] share quantized peak (0.9, 0.9) -> 2 encode calls;
+    # classes[2] at (0.2, 0.2) is clean -> 2 encode calls, then early stop before classes[3].
+    assert siglip.encode_calls == 4
+    assert finding["best_species"] == classes[2]
+    assert finding["best_probability"] == pytest.approx(0.82, abs=1e-4)
+    assert finding["best_peak_xy"] == [0.2, 0.2]
+    assert finding["best_box_px"] == [24, 24, 136, 136]
+    assert finding["alert_tier"] == "high_precision"
+    assert finding["nonplant_probability"] < 0.01
+
+    top = finding["top_watchlist"]
+    assert top[0]["species"] == finding["best_species"]
+    assert top[0]["probability"] == finding["best_probability"]
+    assert top[0]["nonplant_probability"] == finding["nonplant_probability"]
+    assert top[1]["species"] == classes[3]
+    assert "nonplant_probability" not in top[1]
+    assert top[2]["species"] == classes[0]
+    assert top[2]["probability"] < 0.20
+    assert top[2]["nonplant_probability"] > 0.99

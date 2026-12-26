@@ -72,9 +72,9 @@ def multiscale_boxes(
 
 
 def smooth_patch_grid(grid: np.ndarray, kernel_size: int = 3) -> np.ndarray:
-    """Apply centered Gaussian smoothing to suppress isolated patch spikes without tie bias."""
+    """Apply centered smoothing with replicate padding to preserve negative boundary logits."""
     arr = np.asarray(grid, dtype=np.float32)
-    if kernel_size <= 1:
+    if kernel_size <= 1 or arr.size == 0:
         return arr
     t = torch.from_numpy(arr)[None, None]
     if kernel_size == 3:
@@ -82,9 +82,12 @@ def smooth_patch_grid(grid: np.ndarray, kernel_size: int = 3) -> np.ndarray:
             torch.tensor([[1.0, 2.0, 1.0], [2.0, 4.0, 2.0], [1.0, 2.0, 1.0]], dtype=torch.float32)
             / 16.0
         )
-        return F.conv2d(t, k[None, None], padding=1)[0, 0].numpy()
-    pad = kernel_size // 2
-    return F.avg_pool2d(t, kernel_size=kernel_size, stride=1, padding=pad)[0, 0].numpy()
+        padded = F.pad(t, (1, 1, 1, 1), mode="replicate")
+        return F.conv2d(padded, k[None, None], padding=0)[0, 0].numpy()
+    pad_lo = (kernel_size - 1) // 2
+    pad_hi = kernel_size - 1 - pad_lo
+    padded = F.pad(t, (pad_lo, pad_hi, pad_lo, pad_hi), mode="replicate")
+    return F.avg_pool2d(padded, kernel_size=kernel_size, stride=1, padding=0)[0, 0].numpy()
 
 
 def _unpad_norm_xy(

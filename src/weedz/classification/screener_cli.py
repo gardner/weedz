@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -37,13 +38,36 @@ def build_backbone_for_config(cfg: PatchMilConfig) -> nn.Module:
     return vit
 
 
+def _folder_inputs(source: Path) -> list[tuple[str, Path, dict[str, Any]]]:
+    paths = sorted(p for p in source.rglob("*") if p.suffix.lower() in IMAGE_EXTS)
+    rels = [p.relative_to(source) for p in paths]
+    stems = [r.with_suffix("").as_posix() for r in rels]
+    counts = Counter(stems)
+    return [
+        (
+            r.as_posix() if counts[s] > 1 else s,
+            p.resolve(),
+            {"relative_path": r.as_posix()},
+        )
+        for p, r, s in zip(paths, rels, stems, strict=True)
+    ]
+
+
+def _default_manifest_id(image_path: str) -> str:
+    raw = Path(image_path)
+    if raw.is_absolute():
+        return raw.stem
+    cleaned = raw.with_suffix("").as_posix().lstrip("./")
+    return cleaned or raw.stem
+
+
 def _collect_inputs(source: Path, limit: int | None) -> list[tuple[str, Path, dict[str, Any]]]:
     if source.is_file() and source.suffix.lower() == ".json":
         rows = json.loads(source.read_text(encoding="utf-8"))
         base = source.parent
         items = [
             (
-                str(r.get("sample_id") or Path(r["image_path"]).stem),
+                str(r.get("sample_id") or _default_manifest_id(str(r["image_path"]))),
                 (base / r["image_path"]).resolve(),
                 {k: v for k, v in r.items() if k not in {"image_path", "sha256"}},
             )
@@ -51,10 +75,7 @@ def _collect_inputs(source: Path, limit: int | None) -> list[tuple[str, Path, di
             if r.get("image_path")
         ]
     elif source.is_dir():
-        paths = sorted(p for p in source.rglob("*") if p.suffix.lower() in IMAGE_EXTS)
-        items = [
-            (p.stem, p.resolve(), {"relative_path": str(p.relative_to(source))}) for p in paths
-        ]
+        items = _folder_inputs(source)
     else:
         items = [(source.stem, source.resolve(), {})]
     return items[:limit] if limit is not None else items

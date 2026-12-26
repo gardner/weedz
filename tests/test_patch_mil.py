@@ -84,6 +84,42 @@ def test_smooth_patch_grid_suppresses_single_pixel_spike() -> None:
     assert (ry, rx) == (4, 5)
 
 
+def test_smooth_patch_grid_preserves_negative_logit_boundaries_and_interior_peak() -> None:
+    # Constant negative fields must remain constant (no zero-padding pull toward 0 at borders)
+    const_neg = np.full((7, 7), -4.0, dtype=np.float32)
+    for ksize in (1, 2, 3, 4, 5):
+        sm_const = smooth_patch_grid(const_neg, kernel_size=ksize)
+        assert sm_const.shape == const_neg.shape
+        assert np.allclose(sm_const, -4.0, atol=1e-6)
+
+    # 7x7 grid of -4.0 with central 3x3 foliage peak at -3.0:
+    # zero-padding would lift corners to -2.25 > -3.0 and misdirect localization to (0, 0).
+    grid = np.full((7, 7), -4.0, dtype=np.float32)
+    grid[2:5, 2:5] = -3.0
+    smoothed = smooth_patch_grid(grid, kernel_size=3)
+    assert smoothed[0, 0] == pytest.approx(-4.0, abs=1e-6)
+    assert smoothed[3, 3] == pytest.approx(-3.0, abs=1e-6)
+    ry, rx = divmod(int(np.argmax(smoothed)), 7)
+    assert (ry, rx) == (3, 3)
+
+    nx, ny = map_patch_peak_to_image(
+        grid, crop_box=(0, 0, 700, 700), image_size=(700, 700), smooth_kernel=3
+    )
+    assert nx == pytest.approx(0.5, abs=0.02)
+    assert ny == pytest.approx(0.5, abs=0.02)
+
+    grid5 = np.full((11, 11), -4.0, dtype=np.float32)
+    grid5[3:8, 3:8] = -3.0
+    sm5 = smooth_patch_grid(grid5, kernel_size=5)
+    assert sm5[0, 0] == pytest.approx(-4.0, abs=1e-6)
+    assert sm5[5, 5] == pytest.approx(-3.0, abs=1e-6)
+    nx5, ny5 = map_patch_peak_to_image(
+        grid5, crop_box=(0, 0, 1100, 1100), image_size=(1100, 1100), smooth_kernel=5
+    )
+    assert nx5 == pytest.approx(0.5, abs=0.02)
+    assert ny5 == pytest.approx(0.5, abs=0.02)
+
+
 def test_map_patch_peak_accounts_for_letterbox_padding() -> None:
     # Wide 800x400 image letterboxed into 800x800 square: vertical padding is 25% top, 25% bottom.
     # Center of square grid (row=18, col=18 in 37x37) maps to (0.5, 0.5) in original image.

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 from dataclasses import dataclass
@@ -255,6 +256,49 @@ class CascadeScreener:
             return "balanced"
         return "below_threshold"
 
+    def _cached_nonplant(
+        self,
+        upright: Image.Image,
+        peak_xy: tuple[float, float],
+        cache: dict[tuple[float, float], float],
+    ) -> float:
+        qpeak = (round(peak_xy[0], 3), round(peak_xy[1], 3))
+        if qpeak not in cache:
+            cache[qpeak] = self._verify_nonplant(upright, peak_xy)
+        return cache[qpeak]
+
+    def _verify_watchlist(
+        self, upright: Image.Image, watchlist: list[dict[str, Any]]
+    ) -> tuple[list[dict[str, Any]], dict[str, Any], float]:
+        ordered = sorted((dict(item) for item in watchlist), key=lambda r: -float(r["probability"]))
+        if self.siglip_encoder is None or self.siglip_head is None:
+            return ordered, ordered[0], 0.0
+        peak_cache: dict[tuple[float, float], float] = {}
+        best_key = (-1.0, False, -1.0)
+        for entry in ordered:
+            if best_key[:2] >= (float(entry["probability"]), True):
+                break
+            px, py = float(entry["peak_xy"][0]), float(entry["peak_xy"][1])
+            np_prob = self._cached_nonplant(upright, (px, py), peak_cache)
+            adj = round(
+                self._apply_veto(float(entry["raw_logit"]), str(entry["species"]), np_prob), 5
+            )
+            entry["probability"] = adj
+            entry["nonplant_probability"] = round(np_prob, 4)
+            cand_key = (adj, np_prob < self.config.nonplant_veto_threshold, -np_prob)
+            if cand_key > best_key:
+                best_key = cand_key
+        ranked = sorted(
+            ordered,
+            key=lambda r: (
+                -float(r["probability"]),
+                "nonplant_probability" not in r,
+                float(r.get("nonplant_probability", 1.0)),
+            ),
+        )
+        winner = ranked[0]
+        return ranked, winner, float(winner.get("nonplant_probability", 0.0))
+
     def screen_file(
         self,
         path: Path,
@@ -271,15 +315,15 @@ class CascadeScreener:
             return _format_result(sid, path, fast, 0.0, "stage1a_triage_pass", metadata, tier)
 
         deep = self.detector.predict_image(model_img, device=self.device, multiscale=True)
-        px, py = float(deep["best_peak_xy"][0]), float(deep["best_peak_xy"][1])
-        nonplant_p = self._verify_nonplant(upright, (px, py))
-        best_entry = max(deep["watchlist"], key=lambda item: item["probability"])
-        adj_prob = self._apply_veto(
-            float(best_entry["raw_logit"]), deep["best_species"], nonplant_p
-        )
-        deep["best_probability"] = round(adj_prob, 5)
-        stage = "stage2_verified" if self.siglip_head is not None else "stage1b_multiscale"
-        tier = self._alert_tier(str(deep["best_species"]), adj_prob)
+        ranked_wl, winner, nonplant_p = self._verify_watchlist(upright, list(deep["watchlist"]))
+        deep["watchlist"] = ranked_wl
+        deep["best_species"] = winner["species"]
+        deep["best_probability"] = winner["probability"]
+        deep["best_peak_xy"] = winner["peak_xy"]
+        deep["best_box_px"] = winner["box_px"]
+        has_stage2 = self.siglip_encoder is not None and self.siglip_head is not None
+        stage = "stage2_verified" if has_stage2 else "stage1b_multiscale"
+        tier = self._alert_tier(str(winner["species"]), float(winner["probability"]))
         return _format_result(sid, path, deep, nonplant_p, stage, metadata, tier)
 
 
@@ -310,12 +354,24 @@ def _format_result(
     }
 
 
-def _safe_slug(sample_id: str) -> str:
-    return "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in sample_id)[:80]
+def _unique_sample_id(raw_id: str, used_ids: set[str]) -> str:
+    candidate = raw_id
+    idx = 2
+    while candidate in used_ids:
+        candidate = f"{raw_id}__{idx}"
+        idx += 1
+    used_ids.add(candidate)
+    return candidate
+
+
+def _safe_slug(sample_id: str, image_path: str = "") -> str:
+    base = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in sample_id)[:71].strip("_")
+    digest = hashlib.sha256(f"{sample_id}:{image_path}".encode()).hexdigest()[:8]
+    return f"{base}_{digest}" if base else digest
 
 
 def _render_card_images(item: dict[str, Any], crops_dir: Path, thumbs_dir: Path) -> tuple[str, str]:
-    slug = _safe_slug(str(item["sample_id"]))
+    slug = _safe_slug(str(item["sample_id"]), str(item["image_path"]))
     crop_rel = f"crops/{slug}_crop.jpg"
     thumb_rel = f"thumbs/{slug}_thumb.jpg"
     with Image.open(item["image_path"]) as raw:
@@ -373,9 +429,12 @@ def export_review_package(
     ranked = sorted(findings, key=lambda r: -float(r["best_probability"]))[:max_items]
     cards: list[str] = []
     exported: list[dict[str, Any]] = []
+    used_ids: set[str] = set()
     for item in ranked:
-        thumb_rel, crop_rel = _render_card_images(item, crops_dir, thumbs_dir)
-        enriched = {**item, "thumb_rel": thumb_rel, "crop_rel": crop_rel}
+        uid = _unique_sample_id(str(item["sample_id"]), used_ids)
+        record = {**item, "sample_id": uid}
+        thumb_rel, crop_rel = _render_card_images(record, crops_dir, thumbs_dir)
+        enriched = {**record, "thumb_rel": thumb_rel, "crop_rel": crop_rel}
         exported.append(enriched)
         cards.append(_html_card(enriched, thumb_rel, crop_rel))
 
