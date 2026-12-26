@@ -106,3 +106,205 @@ def test_recall_at_fpr_and_danish_scoring() -> None:
     m = score_danish_metrics("unit_4x4", sb, sl, np.maximum(sb, sl), yb, yl, neg, rows, 0.2)
     assert m["broom_pr_auc"] == 1.0
     assert m["any_15weed_fpr_at_0.50_on_pure_neg"] == 0.0
+
+
+def test_train_v6_cli_defaults_to_clean_recipe_and_preserves_strict_fpr_thresholds(
+    tmp_path: Path, monkeypatch: object
+) -> None:
+    import json
+
+    import pytest
+
+    from research.gpu_experiments import train_v6_65cls
+    from research.gpu_experiments.train_v6_data import V6SplitBundle
+    from weedz.classification.nz_screener import NZ_15_WATCHLIST, NZ_65_CLASSES
+    from weedz.classification.patch_mil import PatchMilConfig, PatchMilDetector
+
+    parser = train_v6_65cls.build_arg_parser()
+    default_args = parser.parse_args(["--backbone", "plantdino_vitl16", "--out", str(tmp_path)])
+    assert default_args.foreign_clutter_neg is False
+    ablation_args = parser.parse_args(
+        ["--backbone", "plantdino_vitl16", "--foreign-clutter-neg", "--out", str(tmp_path)]
+    )
+    assert ablation_args.foreign_clutter_neg is True
+    with pytest.raises(SystemExit):
+        parser.parse_args(
+            ["--backbone", "plantdino_vitl16", "--no-foreign-clutter-neg", "--out", str(tmp_path)]
+        )
+
+    class _MiniViT(torch.nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.embed_dim = 16
+            self.grid = 4
+            self.num_prefix_tokens = 5
+            self.blocks = torch.nn.ModuleList([torch.nn.Identity()])
+            self.norm = torch.nn.LayerNorm(16)
+
+        def forward_features(self, x: torch.Tensor) -> torch.Tensor:
+            return torch.zeros(x.shape[0], 5 + 16, 16)
+
+    cfg = PatchMilConfig(classes=NZ_65_CLASSES, watchlist=NZ_15_WATCHLIST, image_size=64, pool_k=4)
+    det = PatchMilDetector(vit=_MiniViT(), config=cfg, embed_dim=16, grid_size=4)
+
+    # 100 negatives tied at raw logit 0.0 and 2 positives at raw logit +3.0 across 15 weeds
+    n_neg, n_pos = 100, 2
+    cal_y = np.zeros((n_neg + n_pos, len(NZ_65_CLASSES)), dtype=np.float32)
+    cal_y[n_neg:, :15] = 1.0
+    fake_logits = np.zeros((n_neg + n_pos, len(NZ_65_CLASSES)), dtype=np.float32)
+    fake_logits[n_neg:, :15] = 4.0
+
+    mp = pytest.MonkeyPatch()
+    mp.setattr(train_v6_65cls, "infer_multiscale_65", lambda *_a, **_kw: fake_logits)
+    splits = V6SplitBundle(
+        tr_plants=[],
+        tr_bgs=[],
+        val_nz_paths=[],
+        val_nz_cls=[],
+        val_nz_y=np.zeros((0, len(NZ_65_CLASSES)), dtype=np.float32),
+        cal_paths=[tmp_path / "dummy.jpg"] * (n_neg + n_pos),
+        cal_y=cal_y,
+        test_nz_paths=[],
+        test_nz_cls=[],
+        test_nz_y=np.zeros((0, len(NZ_65_CLASSES)), dtype=np.float32),
+    )
+    try:
+        receipt, shifts, temps = train_v6_65cls._calibrate_and_save(
+            det,
+            splits,
+            "plantdino_vitl16",
+            0.91,
+            12.0,
+            "cpu",
+            tmp_path,
+            foreign_clutter_neg=False,
+        )
+    finally:
+        mp.undo()
+
+    manifest = json.loads((tmp_path / "model" / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["metadata"]["foreign_clutter_neg"] is False
+    assert receipt["metadata"]["foreign_clutter_neg"] is False
+
+    from weedz.classification.patch_geometry import apply_temperature
+
+    cal_probs_5 = np.round(apply_temperature(fake_logits, temps, shifts=shifts), 5)
+    assert det.calibration is not None
+    sp0 = NZ_15_WATCHLIST[0]
+    hp0 = det.calibration.high_precision_thresholds[sp0]
+    # Strict '>' on 5-decimal deployed probabilities must keep tied-negative FPR <= 1%
+    assert float((cal_probs_5[:n_neg, 0] > hp0).mean()) <= 0.01
+    assert float((cal_probs_5[n_neg:, 0] > hp0).mean()) == 1.0
+
+
+def test_eval_v6_sweep_deep_verify_reconsiders_runner_up_after_veto(tmp_path: Path) -> None:
+    from research.gpu_experiments.eval_v6_sweep import (
+        _deep_verify_group,
+        _extract_cal,
+        _format_finding,
+    )
+    from weedz.classification.nz_screener import NZ_15_WATCHLIST, NZ_65_CLASSES
+    from weedz.classification.patch_mil import CalibrationProfile, PatchMilConfig, PatchMilDetector
+    from weedz.classification.stage2_verifier import ContextVerifierHead
+
+    class _PeakStubDetector(PatchMilDetector):
+        def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+            b = x.shape[0]
+            c = len(self.config.classes)
+            vl = torch.full((b, c), -6.0)
+            pl = torch.full((b, 16, c), -6.0)
+            # Species 0: strongest logit (-2.0 -> p~0.119), peak at bottom-right patch idx 15
+            vl[:, 0] = -2.0
+            pl[:, :, 0] = -4.0
+            pl[0, 15, 0] = -2.0
+            # Species 3: runner-up logit (-2.4 -> p~0.083), peak at top-left patch (0, 0) = idx 0
+            vl[:, 3] = -2.4
+            pl[:, :, 3] = -4.0
+            pl[0, 0, 3] = -2.4
+            return vl, pl
+
+    class _MiniViT(torch.nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.embed_dim = 16
+            self.grid = 4
+            self.num_prefix_tokens = 5
+            self.blocks = torch.nn.ModuleList([torch.nn.Identity()])
+            self.norm = torch.nn.LayerNorm(16)
+
+    class _ColorSiglip:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def encode(self, images: list[Image.Image], batch_size: int = 32) -> np.ndarray:
+            self.calls += 1
+            out = np.zeros((len(images), 16), dtype=np.float32)
+            for i, im in enumerate(images):
+                rgb = np.asarray(im.convert("RGB"), dtype=np.float32).mean(axis=(0, 1))
+                out[i, 0] = 1.0 if rgb[0] > rgb[1] else -1.0
+            return out
+
+    class _Head(ContextVerifierHead):
+        def forward(
+            self, tight_emb: torch.Tensor, context_emb: torch.Tensor
+        ) -> tuple[torch.Tensor, torch.Tensor]:
+            return torch.zeros(tight_emb.shape[0], 15), tight_emb[:, 0] * 6.0
+
+    hp_th = dict.fromkeys(NZ_15_WATCHLIST, 0.05)
+    bal_th = dict.fromkeys(NZ_15_WATCHLIST, 0.03)
+    cal_prof = CalibrationProfile(
+        temperatures=[1.0] * len(NZ_65_CLASSES),
+        shifts=[0.0] * len(NZ_65_CLASSES),
+        high_precision_thresholds=hp_th,
+        balanced_thresholds=bal_th,
+    )
+    cfg = PatchMilConfig(classes=NZ_65_CLASSES, watchlist=NZ_15_WATCHLIST, image_size=64, pool_k=1)
+    det_a = _PeakStubDetector(
+        vit=_MiniViT(), config=cfg, calibration=cal_prof, embed_dim=16, grid_size=4
+    )
+    det_b = _PeakStubDetector(
+        vit=_MiniViT(), config=cfg, calibration=cal_prof, embed_dim=16, grid_size=4
+    )
+    ens_cal = _extract_cal(det_a, det_b)
+
+    arr = np.full((400, 400, 3), 120, dtype=np.uint8)
+    arr[:200, :200] = (20, 220, 40)
+    arr[200:, 200:] = (240, 20, 20)
+    rep_im = Image.fromarray(arr, mode="RGB")
+    rep_path = tmp_path / "frame.png"
+    rep_im.save(rep_path)
+
+    siglip = _ColorSiglip()
+    best_ci, best_p, nonplant_p, px, py, hm = _deep_verify_group(
+        rep_im,
+        False,
+        [0],
+        0,
+        np.full(15, 0.2, dtype=np.float32),
+        np.full((1, 15), 0.2, dtype=np.float32),
+        det_a,
+        det_b,
+        ens_cal,
+        siglip,  # type: ignore[arg-type]
+        _Head(embed_dim=16, num_classes=15, hidden_dim=16),
+        hp_th,
+        "cpu",
+        "cpu",
+        bal_th=bal_th,
+    )
+    assert best_ci == 3
+    assert best_p > 0.05
+    assert nonplant_p < 0.05
+    assert px < 0.45 and py < 0.45
+    assert siglip.calls == 4
+
+    # Strict '>' threshold comparison in _format_finding
+    row = {"taxon_name": "Larus", "observer": "obs", "photo_license": "cc-by"}
+    tied_hp = _format_finding(
+        "s1", rep_path, rep_im, row, [0], False, 3, 0.05, 0.01, px, py, "s2", hm, hp_th, bal_th
+    )
+    assert tied_hp["alert_tier"] == "balanced"
+    tied_bal = _format_finding(
+        "s2", rep_path, rep_im, row, [0], False, 3, 0.03, 0.01, px, py, "s2", hm, hp_th, bal_th
+    )
+    assert tied_bal["alert_tier"] == "below_threshold"

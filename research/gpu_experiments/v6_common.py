@@ -18,15 +18,21 @@ from torch.utils.data import Dataset
 
 from research.gpu_experiments.metrics import recall_at_fpr
 from research.gpu_experiments.visualize import overlay_heatmap, save_contact_sheet
-from weedz.classification.nz_screener import NZ_65_CLASSES
+from weedz.classification.nz_screener import NZ_15_WATCHLIST, NZ_65_CLASSES
 from weedz.classification.patch_geometry import (
     extract_peak_crop,
     make_transform,
+    map_patch_peak_to_image,
     multiscale_boxes,
     pad_to_square,
+    smooth_patch_grid,
 )
 from weedz.classification.patch_mil import PatchMilConfig, PatchMilDetector
 from weedz.classification.screener_cli import build_backbone_for_config
+from weedz.classification.stage2_verifier import (
+    ContextVerifierHead,
+    extract_tight_and_context_crops,
+)
 
 
 def allow_truncated_images() -> None:
@@ -368,3 +374,83 @@ def point_in_any_box(
         if (x1 - tol) <= px_norm <= (x2 + tol) and (y1 - tol) <= py_norm <= (y2 + tol):
             return True
     return False
+
+
+def ensemble_rank_key(
+    ci: int,
+    prob: float,
+    hp_th: dict[str, float],
+    bal_th: dict[str, float] | None = None,
+) -> tuple[int, float, float]:
+    """Monotonic `(tier_rank, hp_exceedance, prob)` ranking key for 15-species ensemble alerts."""
+    sp = NZ_15_WATCHLIST[ci]
+    p5 = round(prob, 5)
+    hp = max(1e-5, hp_th[sp])
+    tier = 2 if p5 > hp else (1 if bal_th is not None and p5 > max(1e-5, bal_th[sp]) else 0)
+    return (tier, prob / hp, prob)
+
+
+def _species_peak_and_grid(
+    plb_ci: np.ndarray,
+    boxes: list[tuple[int, int, int, int]],
+    gb: int,
+    image_size: tuple[int, int],
+) -> tuple[float, float, np.ndarray]:
+    whole_grid = plb_ci[0].reshape(gb, gb)
+    best_v, best_val, best_g = 0, -1e9, whole_grid
+    for vi in range(len(boxes)):
+        g = plb_ci[vi].reshape(gb, gb)
+        val = float(smooth_patch_grid(g, 3).max())
+        if val > best_val:
+            best_v, best_val, best_g = vi, val, g
+    px, py = map_patch_peak_to_image(best_g, boxes[best_v], image_size, smooth_kernel=3)
+    return px, py, whole_grid
+
+
+@torch.inference_mode()
+def select_verified_ensemble_species(
+    rep_im: Image.Image,
+    p_blend: np.ndarray,
+    plb_all: np.ndarray,
+    boxes: list[tuple[int, int, int, int]],
+    gb: int,
+    siglip_enc: Any,
+    siglip_head: ContextVerifierHead,
+    hp_th: dict[str, float],
+    bal_th: dict[str, float] | None,
+    device_a: str,
+) -> tuple[int, float, float, float, float, np.ndarray]:
+    """Verify ensemble watchlist candidates in alert-rank order with quantized peak caching."""
+    order = sorted(
+        range(15),
+        key=lambda c: ensemble_rank_key(c, float(p_blend[c]), hp_th, bal_th),
+        reverse=True,
+    )
+    peak_cache: dict[tuple[float, float], float] = {}
+    best_key: tuple[int, float, float, bool, float] = (-1, -1.0, -1.0, False, -1.0)
+    winner: tuple[int, float, float, float, float, np.ndarray] | None = None
+
+    for ci in order:
+        pre_key = ensemble_rank_key(ci, float(p_blend[ci]), hp_th, bal_th)
+        if best_key[:4] >= (*pre_key, True):
+            break
+        px, py, whole_grid = _species_peak_and_grid(plb_all[:, :, ci], boxes, gb, rep_im.size)
+        qpeak = (round(px, 3), round(py, 3))
+        if qpeak not in peak_cache:
+            tc, cc, _, _ = extract_tight_and_context_crops(rep_im, (px, py))
+            te = torch.from_numpy(siglip_enc.encode([tc], batch_size=2)).to(device_a)
+            ce = torch.from_numpy(siglip_enc.encode([cc], batch_size=2)).to(device_a)
+            _, np_l = siglip_head(te, ce)
+            peak_cache[qpeak] = float(torch.sigmoid(np_l[0]).item())
+        nonplant_p = peak_cache[qpeak]
+        adj_p = float(p_blend[ci])
+        if nonplant_p >= 0.72:
+            lo = float(np.log(max(1e-6, adj_p) / max(1e-6, 1.0 - adj_p)))
+            adj_p = float(1.0 / (1.0 + np.exp(-(lo - 5.0 * nonplant_p))))
+        post_key = (*ensemble_rank_key(ci, adj_p, hp_th, bal_th), nonplant_p < 0.72, -nonplant_p)
+        if post_key > best_key:
+            best_key = post_key
+            winner = (ci, adj_p, nonplant_p, px, py, whole_grid)
+
+    assert winner is not None
+    return winner

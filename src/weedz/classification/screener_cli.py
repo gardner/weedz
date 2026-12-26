@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -11,6 +12,7 @@ from typing import Any
 import timm
 import torch
 import torch.nn as nn
+from PIL import ImageFile
 
 from weedz.classification.nz_screener import CascadeConfig, CascadeScreener, export_review_package
 from weedz.classification.patch_mil import PatchMilConfig, PatchMilDetector
@@ -81,6 +83,38 @@ def _collect_inputs(source: Path, limit: int | None) -> list[tuple[str, Path, di
     return items[:limit] if limit is not None else items
 
 
+def _screen_inputs(
+    screener: CascadeScreener,
+    inputs: list[tuple[str, Path, dict[str, Any]]],
+    *,
+    force_deep: bool = False,
+) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    findings: list[dict[str, Any]] = []
+    skipped: list[dict[str, str]] = []
+    for sid, path, meta in inputs:
+        try:
+            findings.append(
+                screener.screen_file(path, sample_id=sid, metadata=meta, force_deep=force_deep)
+            )
+        except (OSError, ValueError, SyntaxError) as exc:
+            print(f"warning: skipping unreadable image {path}: {exc}", file=sys.stderr)
+            skipped.append({"sample_id": sid, "image_path": str(path), "error": str(exc)})
+    return findings, skipped
+
+
+def _load_stage2(
+    weights: Path | None, head_path: Path | None, device: str
+) -> tuple[Siglip2VisionEncoder | None, ContextVerifierHead | None]:
+    if not (weights and head_path):
+        return None, None
+    enc = Siglip2VisionEncoder(weights, device=device)
+    head_state = torch.load(head_path, map_location=device, weights_only=True)
+    head_classes = int(head_state["species_head.weight"].shape[0])
+    head = ContextVerifierHead(embed_dim=1152, num_classes=head_classes, hidden_dim=512)
+    head.load_state_dict(head_state)
+    return enc, head
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         prog="weedz screen-weeds",
@@ -93,43 +127,52 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--triage-threshold", type=float, default=0.15)
     parser.add_argument("--deep", action="store_true", help="Run multiscale 3x3 on every image")
     parser.add_argument("--trailcam-bars", action="store_true", help="Mask trail-camera info bars")
+    parser.add_argument(
+        "--allow-truncated", action="store_true", help="Decode truncated JPEG/PNG image files"
+    )
     parser.add_argument("--siglip-weights", type=Path, help="Optional cached SigLIP2 safetensors")
     parser.add_argument("--siglip-head", type=Path, help="Optional trained ContextVerifierHead .pt")
     parser.add_argument("--max-export", type=int, default=200)
     parser.add_argument("--limit", type=int, help="Optional cap on input images")
     args = parser.parse_args(argv)
 
-    manifest = json.loads((args.model_dir / "manifest.json").read_text(encoding="utf-8"))
-    cfg = PatchMilConfig.from_dict(manifest["config"])
-    vit = build_backbone_for_config(cfg)
-    detector = PatchMilDetector.from_saved(args.model_dir, vit=vit, device=args.device)
+    prev_truncated = ImageFile.LOAD_TRUNCATED_IMAGES
+    if args.allow_truncated:
+        ImageFile.LOAD_TRUNCATED_IMAGES = True
+    try:
+        manifest = json.loads((args.model_dir / "manifest.json").read_text(encoding="utf-8"))
+        cfg = PatchMilConfig.from_dict(manifest["config"])
+        vit = build_backbone_for_config(cfg)
+        detector = PatchMilDetector.from_saved(args.model_dir, vit=vit, device=args.device)
+        enc, head = _load_stage2(args.siglip_weights, args.siglip_head, args.device)
 
-    enc, head = None, None
-    if args.siglip_weights and args.siglip_head:
-        enc = Siglip2VisionEncoder(args.siglip_weights, device=args.device)
-        head_state = torch.load(args.siglip_head, map_location=args.device, weights_only=True)
-        head_classes = int(head_state["species_head.weight"].shape[0])
-        head = ContextVerifierHead(embed_dim=1152, num_classes=head_classes, hidden_dim=512)
-        head.load_state_dict(head_state)
+        screener = CascadeScreener(
+            detector=detector,
+            siglip_encoder=enc,
+            siglip_head=head,
+            config=CascadeConfig(
+                triage_threshold=args.triage_threshold, mask_trailcam_bars=args.trailcam_bars
+            ),
+            device=args.device,
+        )
+        inputs = _collect_inputs(args.input, args.limit)
+        findings, skipped = _screen_inputs(screener, inputs, force_deep=args.deep)
+        receipt = export_review_package(
+            findings,
+            args.output,
+            title="Weedz NZ Screening Review Batch",
+            max_items=args.max_export,
+        )
+    finally:
+        ImageFile.LOAD_TRUNCATED_IMAGES = prev_truncated
 
-    screener = CascadeScreener(
-        detector=detector,
-        siglip_encoder=enc,
-        siglip_head=head,
-        config=CascadeConfig(
-            triage_threshold=args.triage_threshold, mask_trailcam_bars=args.trailcam_bars
-        ),
-        device=args.device,
+    if skipped:
+        (args.output / "unreadable.json").write_text(json.dumps(skipped, indent=2) + "\n")
+    print(
+        json.dumps(
+            {"screened": len(findings), "skipped_unreadable": len(skipped), **receipt}, indent=2
+        )
     )
-    inputs = _collect_inputs(args.input, args.limit)
-    findings = [
-        screener.screen_file(path, sample_id=sid, metadata=meta, force_deep=args.deep)
-        for sid, path, meta in inputs
-    ]
-    receipt = export_review_package(
-        findings, args.output, title="Weedz NZ Screening Review Batch", max_items=args.max_export
-    )
-    print(json.dumps({"screened": len(findings), **receipt}, indent=2))
 
 
 if __name__ == "__main__":

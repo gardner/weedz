@@ -199,7 +199,7 @@ class V6SplitBundle:
 def load_v6_splits(
     base: Path,
     *,
-    no_foreign_clutter_neg: bool,
+    no_foreign_clutter_neg: bool = True,
     deepweeds_train_neg: int = 1500,
     deepweeds_val_neg: int = 300,
 ) -> V6SplitBundle:

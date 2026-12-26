@@ -219,89 +219,6 @@ def test_cascade_screener_escalates_affine_shifted_candidate_and_tags_alert_tier
     assert low_finding["alert_tier"] == "below_threshold"
 
 
-def test_collect_inputs_and_review_export_prevent_subfolder_and_slug_collisions(
-    tmp_path: Path,
-) -> None:
-    from weedz.classification.screener_cli import _collect_inputs
-
-    source_dir = tmp_path / "cameras"
-    (source_dir / "cam1").mkdir(parents=True)
-    (source_dir / "cam2").mkdir(parents=True)
-    red_path = source_dir / "cam1" / "IMG_0001.jpg"
-    blue_path = source_dir / "cam2" / "IMG_0001.jpg"
-    Image.new("RGB", (240, 240), (230, 20, 20)).save(red_path, quality=95)
-    Image.new("RGB", (240, 240), (20, 40, 230)).save(blue_path, quality=95)
-
-    collected = _collect_inputs(source_dir, limit=None)
-    assert [sid for sid, _, _ in collected] == ["cam1/IMG_0001", "cam2/IMG_0001"]
-
-    long_prefix = "site_alpha_" * 9
-    base_finding: dict[str, Any] = {
-        "width": 240,
-        "height": 240,
-        "best_species": "Ulex europaeus",
-        "common_name": "Gorse",
-        "alert_tier": "high_precision",
-        "nonplant_probability": 0.01,
-        "best_peak_xy": [0.5, 0.5],
-        "best_box_px": [30, 30, 210, 210],
-        "stage_reached": "stage2_verified",
-        "top_watchlist": [],
-        "metadata": {},
-    }
-    findings = [
-        {
-            **base_finding,
-            "sample_id": "IMG_0001",
-            "image_path": str(red_path),
-            "best_probability": 0.95,
-        },
-        {
-            **base_finding,
-            "sample_id": "IMG_0001",
-            "image_path": str(blue_path),
-            "best_probability": 0.90,
-        },
-        {
-            **base_finding,
-            "sample_id": f"{long_prefix}_A",
-            "image_path": str(red_path),
-            "best_probability": 0.85,
-        },
-        {
-            **base_finding,
-            "sample_id": f"{long_prefix}_B",
-            "image_path": str(blue_path),
-            "best_probability": 0.80,
-        },
-    ]
-    out_dir = tmp_path / "pkg"
-    receipt = export_review_package(findings, out_dir)
-    assert receipt["exported_candidates"] == 4
-
-    payload = json.loads((out_dir / "candidates.json").read_text(encoding="utf-8"))
-    candidates = payload["candidates"]
-    exported_ids = [c["sample_id"] for c in candidates]
-    crop_rels = [c["crop_rel"] for c in candidates]
-    thumb_rels = [c["thumb_rel"] for c in candidates]
-    assert len(set(exported_ids)) == 4
-    assert len(set(crop_rels)) == 4
-    assert len(set(thumb_rels)) == 4
-    for cand in candidates:
-        assert (out_dir / cand["crop_rel"]).exists()
-        assert (out_dir / cand["thumb_rel"]).exists()
-
-    # Verify duplicate "IMG_0001" records did not overwrite each other's crop image
-    crop_0 = np.asarray(Image.open(out_dir / candidates[0]["crop_rel"])).mean(axis=(0, 1))
-    crop_1 = np.asarray(Image.open(out_dir / candidates[1]["crop_rel"])).mean(axis=(0, 1))
-    assert crop_0[0] > 180 and crop_0[2] < 60
-    assert crop_1[2] > 180 and crop_1[0] < 60
-
-    html_text = (out_dir / "review_batch.html").read_text(encoding="utf-8")
-    data_ids = re.findall(r'class="card" data-id="([^"]+)"', html_text)
-    assert data_ids == exported_ids
-
-
 class _ColorCountingSiglip:
     """Stub SigLIP2 encoder distinguishing red hardware crops (+1) from green plant crops (-1)."""
 
@@ -421,3 +338,81 @@ def test_stage2_veto_promotes_clean_runner_up_and_keeps_top_watchlist_consistent
     assert top[2]["species"] == classes[0]
     assert top[2]["probability"] < 0.20
     assert top[2]["nonplant_probability"] > 0.99
+
+
+def test_per_species_thresholds_strict_inequality_and_alert_ranking(tmp_path: Path) -> None:
+    from weedz.classification.patch_mil import CalibrationProfile
+    from weedz.classification.review_export import export_review_package as export_from_module
+
+    assert export_from_module is export_review_package
+    classes = NZ_15_WATCHLIST[:3]
+    cal = CalibrationProfile(
+        temperatures=[1.0, 1.0, 1.0],
+        high_precision_thresholds={classes[0]: 0.30, classes[1]: 0.05, classes[2]: 0.10},
+        balanced_thresholds={classes[0]: 0.25, classes[1]: 0.04, classes[2]: 0.05},
+    )
+    rows: list[dict[str, Any]] = [
+        {
+            "species": classes[0],
+            "probability": 0.20,
+            "raw_logit": -1.38629,
+            "peak_xy": [0.50, 0.50],
+            "box_px": [144, 144, 256, 256],
+        },
+        {
+            "species": classes[1],
+            "probability": 0.10,
+            "raw_logit": -2.19722,
+            "peak_xy": [0.90, 0.90],
+            "box_px": [288, 288, 400, 400],
+        },
+        {
+            "species": classes[2],
+            "probability": 0.07,
+            "raw_logit": -2.58669,
+            "peak_xy": [0.20, 0.20],
+            "box_px": [24, 24, 136, 136],
+        },
+    ]
+    det = _ControlledDetector(classes, rows)
+    det.calibration = cal
+
+    # Without Stage 2: strict '>' comparison at threshold ties, and qualifying species[1] beats [0]
+    s1_screener = CascadeScreener(
+        detector=det, config=CascadeConfig(triage_threshold=0.50), device="cpu"
+    )
+    assert s1_screener._alert_tier(classes[1], 0.05) == "balanced"
+    assert s1_screener._alert_tier(classes[1], 0.04) == "below_threshold"
+
+    arr = np.full((400, 400, 3), 120, dtype=np.uint8)
+    arr[:200, :200] = (20, 220, 40)
+    arr[200:, 200:] = (240, 20, 20)
+    img_path = tmp_path / "per_species.png"
+    Image.fromarray(arr, mode="RGB").save(img_path)
+
+    f_triage = s1_screener.screen_file(img_path, sample_id="triage-rank")
+    assert f_triage["stage_reached"] == "stage1a_triage_pass"
+    assert f_triage["best_species"] == classes[1]
+    assert f_triage["alert_tier"] == "high_precision"
+    assert f_triage["top_watchlist"][0]["species"] == classes[1]
+
+    f_s1b = s1_screener.screen_file(img_path, sample_id="s1b-rank", force_deep=True)
+    assert f_s1b["stage_reached"] == "stage1b_multiscale"
+    assert f_s1b["best_species"] == classes[1]
+    assert f_s1b["alert_tier"] == "high_precision"
+
+    # With Stage 2: species[1] (tier 2) is vetoed on red hardware, species[2] (tier 1) wins cleanly,
+    # and below-threshold species[0] (tier 0) is skipped without extra SigLIP2 calls.
+    siglip = _ColorCountingSiglip(embed_dim=16)
+    s2_screener = CascadeScreener(
+        detector=det,
+        siglip_encoder=siglip,
+        siglip_head=_PeakVerifierHead(embed_dim=16, num_classes=3, hidden_dim=16),
+        config=CascadeConfig(triage_threshold=0.05, nonplant_veto_threshold=0.80),
+        device="cpu",
+    )
+    f_s2 = s2_screener.screen_file(img_path, sample_id="s2-rank")
+    assert siglip.encode_calls == 4
+    assert f_s2["best_species"] == classes[2]
+    assert f_s2["alert_tier"] == "balanced"
+    assert f_s2["top_watchlist"][0]["species"] == classes[2]

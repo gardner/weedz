@@ -216,6 +216,11 @@ def _train_epoch(
     return tot_i / max(1, steps), tot_p / max(1, steps)
 
 
+def _ceil_threshold(val: float, decimals: int = 6) -> float:
+    rounded = round(val, decimals)
+    return round(rounded + 10.0 ** (-decimals), decimals) if rounded < val else rounded
+
+
 def _calibrate_and_save(
     detector: PatchMilDetector,
     splits: V6SplitBundle,
@@ -224,6 +229,8 @@ def _calibrate_and_save(
     elapsed_s: float,
     device: str,
     out_dir: Path,
+    *,
+    foreign_clutter_neg: bool = False,
 ) -> tuple[dict[str, Any], np.ndarray, np.ndarray]:
     img_sz = detector.config.image_size
     grid_sz = detector.grid_size
@@ -233,13 +240,18 @@ def _calibrate_and_save(
     )
     shifts, temps = fit_affine_calibration(cal_logits, splits.cal_y)
     cal_probs = apply_temperature(cal_logits, temps, shifts=shifts)
+    cal_probs_5 = np.round(cal_probs, 5)
 
     hp_th: dict[str, float] = {}
     bal_th: dict[str, float] = {}
     for ci, sp in enumerate(NZ_15_WATCHLIST):
-        _, t1 = recall_at_fpr(splits.cal_y[:, ci].astype(int), cal_probs[:, ci], 0.01)
-        _, t3 = recall_at_fpr(splits.cal_y[:, ci].astype(int), cal_probs[:, ci], 0.03)
-        hp_th[sp], bal_th[sp] = round(float(t1), 6), round(float(t3), 6)
+        y_ci = splits.cal_y[:, ci].astype(int)
+        _, t1_raw = recall_at_fpr(y_ci, cal_probs[:, ci], 0.01)
+        _, t1_r5 = recall_at_fpr(y_ci, cal_probs_5[:, ci], 0.01)
+        _, t3_raw = recall_at_fpr(y_ci, cal_probs[:, ci], 0.03)
+        _, t3_r5 = recall_at_fpr(y_ci, cal_probs_5[:, ci], 0.03)
+        hp_th[sp] = _ceil_threshold(max(float(t1_raw), float(t1_r5)), 6)
+        bal_th[sp] = _ceil_threshold(max(float(t3_raw), float(t3_r5)), 6)
 
     detector.calibration = CalibrationProfile(
         temperatures=[round(float(t), 4) for t in temps],
@@ -257,6 +269,7 @@ def _calibrate_and_save(
             "backbone": backbone,
             "image_size": img_sz,
             "patch_grid": f"{grid_sz}x{grid_sz}",
+            "foreign_clutter_neg": bool(foreign_clutter_neg),
             "train_plants": len(splits.tr_plants),
             "train_bgs": len(splits.tr_bgs),
             "cal_scenes": len(splits.cal_paths),
@@ -324,7 +337,7 @@ def _evaluate_test(
     (out_dir / "test_65cls_results.json").write_text(json.dumps(summary, indent=2) + "\n")
 
 
-def main() -> None:
+def build_arg_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
         "--backbone", choices=("plantclef_dinov2_vitb14", "plantdino_vitl16"), required=True
@@ -336,17 +349,25 @@ def main() -> None:
     ap.add_argument("--grad-accum", type=int, default=1)
     ap.add_argument("--deepweeds-train-neg", type=int, default=1500)
     ap.add_argument("--deepweeds-val-neg", type=int, default=300)
-    ap.add_argument("--no-foreign-clutter-neg", action="store_true")
+    ap.add_argument(
+        "--foreign-clutter-neg",
+        action="store_true",
+        help="Opt into ablation with foreign-camera negative-only clutter frames.",
+    )
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--resume-from", type=Path)
     ap.add_argument("--lr-scale", type=float, default=0.0)
     ap.add_argument("--out", type=Path, required=True)
-    args = ap.parse_args()
+    return ap
+
+
+def main() -> None:
+    args = build_arg_parser().parse_args()
     allow_truncated_images()
     args.out.mkdir(parents=True, exist_ok=True)
     splits = load_v6_splits(
         Path("data/gpu-experiments"),
-        no_foreign_clutter_neg=args.no_foreign_clutter_neg,
+        no_foreign_clutter_neg=not args.foreign_clutter_neg,
         deepweeds_train_neg=args.deepweeds_train_neg,
         deepweeds_val_neg=args.deepweeds_val_neg,
     )
@@ -420,7 +441,14 @@ def main() -> None:
     assert best_state is not None
     detector.load_state_dict(best_state)
     receipt, shifts, temps = _calibrate_and_save(
-        detector, splits, args.backbone, best_ap, time.perf_counter() - t0, args.device, args.out
+        detector,
+        splits,
+        args.backbone,
+        best_ap,
+        time.perf_counter() - t0,
+        args.device,
+        args.out,
+        foreign_clutter_neg=bool(args.foreign_clutter_neg),
     )
     _evaluate_test(detector, splits, receipt, shifts, temps, args.device, args.out)
 

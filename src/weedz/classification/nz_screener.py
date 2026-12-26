@@ -2,9 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
-import html
-import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
@@ -17,13 +14,19 @@ from weedz.classification.patch_mil import (
     LETTERBOX_FILL,
     PatchMilDetector,
     apply_temperature,
-    extract_peak_crop,
 )
+from weedz.classification.review_export import export_review_package as export_review_package
 from weedz.classification.stage2_verifier import (
     ContextVerifierHead,
     extract_tight_and_context_crops,
     fuse_stage1_and_stage2,
 )
+
+_TIER_RANK: dict[str, int] = {
+    "below_threshold": 0,
+    "balanced": 1,
+    "high_precision": 2,
+}
 
 # 15 priority NZ DOC / regional invasive plants
 NZ_15_WATCHLIST: tuple[str, ...] = (
@@ -233,7 +236,7 @@ class CascadeScreener:
 
     def _triage_score(self, fast: dict[str, Any]) -> float:
         cal = self.detector.calibration
-        base = float(fast["best_probability"])
+        base = max(float(r["probability"]) for r in fast["watchlist"])
         if cal is None or cal.shifts is None:
             return base
         classes = self.detector.config.classes
@@ -250,11 +253,23 @@ class CascadeScreener:
             return "balanced" if prob >= 0.50 else "below_threshold"
         hp = cal.high_precision_thresholds.get(species)
         bal = cal.balanced_thresholds.get(species)
-        if hp is not None and prob >= max(1e-5, hp):
+        if hp is not None and prob > max(1e-5, hp):
             return "high_precision"
-        if bal is not None and prob >= max(1e-5, bal):
+        if bal is not None and prob > max(1e-5, bal):
             return "balanced"
         return "below_threshold"
+
+    def _candidate_rank_key(self, species: str, prob: float) -> tuple[int, float, float]:
+        tier_rank = _TIER_RANK[self._alert_tier(species, prob)]
+        cal = self.detector.calibration
+        exceedance = prob
+        if cal is not None:
+            hp = cal.high_precision_thresholds.get(species)
+            bal = cal.balanced_thresholds.get(species)
+            ref = hp if hp is not None else bal
+            if ref is not None:
+                exceedance = prob / max(1e-5, ref)
+        return (tier_rank, exceedance, prob)
 
     def _cached_nonplant(
         self,
@@ -267,35 +282,43 @@ class CascadeScreener:
             cache[qpeak] = self._verify_nonplant(upright, peak_xy)
         return cache[qpeak]
 
+    def _rank_entries(self, entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        return sorted(
+            entries,
+            key=lambda r: (
+                *self._candidate_rank_key(str(r["species"]), float(r["probability"])),
+                "nonplant_probability" in r,
+                -float(r.get("nonplant_probability", 1.0)),
+            ),
+            reverse=True,
+        )
+
     def _verify_watchlist(
         self, upright: Image.Image, watchlist: list[dict[str, Any]]
     ) -> tuple[list[dict[str, Any]], dict[str, Any], float]:
-        ordered = sorted((dict(item) for item in watchlist), key=lambda r: -float(r["probability"]))
+        ordered = self._rank_entries([dict(item) for item in watchlist])
         if self.siglip_encoder is None or self.siglip_head is None:
             return ordered, ordered[0], 0.0
         peak_cache: dict[tuple[float, float], float] = {}
-        best_key = (-1.0, False, -1.0)
+        best_key: tuple[int, float, float, bool, float] = (-1, -1.0, -1.0, False, -1.0)
         for entry in ordered:
-            if best_key[:2] >= (float(entry["probability"]), True):
+            sp = str(entry["species"])
+            pre_key = self._candidate_rank_key(sp, float(entry["probability"]))
+            if best_key[:4] >= (*pre_key, True):
                 break
             px, py = float(entry["peak_xy"][0]), float(entry["peak_xy"][1])
             np_prob = self._cached_nonplant(upright, (px, py), peak_cache)
-            adj = round(
-                self._apply_veto(float(entry["raw_logit"]), str(entry["species"]), np_prob), 5
-            )
+            adj = round(self._apply_veto(float(entry["raw_logit"]), sp, np_prob), 5)
             entry["probability"] = adj
             entry["nonplant_probability"] = round(np_prob, 4)
-            cand_key = (adj, np_prob < self.config.nonplant_veto_threshold, -np_prob)
+            cand_key = (
+                *self._candidate_rank_key(sp, adj),
+                np_prob < self.config.nonplant_veto_threshold,
+                -np_prob,
+            )
             if cand_key > best_key:
                 best_key = cand_key
-        ranked = sorted(
-            ordered,
-            key=lambda r: (
-                -float(r["probability"]),
-                "nonplant_probability" not in r,
-                float(r.get("nonplant_probability", 1.0)),
-            ),
-        )
+        ranked = self._rank_entries(ordered)
         winner = ranked[0]
         return ranked, winner, float(winner.get("nonplant_probability", 0.0))
 
@@ -311,20 +334,29 @@ class CascadeScreener:
         upright, model_img = self._prepare(path)
         fast = self.detector.predict_image(model_img, device=self.device, multiscale=False)
         if not force_deep and self._triage_score(fast) < self.config.triage_threshold:
-            tier = self._alert_tier(str(fast["best_species"]), float(fast["best_probability"]))
+            ranked_fast = self._rank_entries([dict(item) for item in fast["watchlist"]])
+            win_fast = ranked_fast[0]
+            _assign_winner(fast, ranked_fast, win_fast)
+            tier = self._alert_tier(str(win_fast["species"]), float(win_fast["probability"]))
             return _format_result(sid, path, fast, 0.0, "stage1a_triage_pass", metadata, tier)
 
         deep = self.detector.predict_image(model_img, device=self.device, multiscale=True)
         ranked_wl, winner, nonplant_p = self._verify_watchlist(upright, list(deep["watchlist"]))
-        deep["watchlist"] = ranked_wl
-        deep["best_species"] = winner["species"]
-        deep["best_probability"] = winner["probability"]
-        deep["best_peak_xy"] = winner["peak_xy"]
-        deep["best_box_px"] = winner["box_px"]
+        _assign_winner(deep, ranked_wl, winner)
         has_stage2 = self.siglip_encoder is not None and self.siglip_head is not None
         stage = "stage2_verified" if has_stage2 else "stage1b_multiscale"
         tier = self._alert_tier(str(winner["species"]), float(winner["probability"]))
         return _format_result(sid, path, deep, nonplant_p, stage, metadata, tier)
+
+
+def _assign_winner(
+    pred: dict[str, Any], ranked: list[dict[str, Any]], winner: dict[str, Any]
+) -> None:
+    pred["watchlist"] = ranked
+    pred["best_species"] = winner["species"]
+    pred["best_probability"] = winner["probability"]
+    pred["best_peak_xy"] = winner["peak_xy"]
+    pred["best_box_px"] = winner["box_px"]
 
 
 def _format_result(
@@ -349,146 +381,6 @@ def _format_result(
         "best_peak_xy": [round(float(v), 4) for v in pred["best_peak_xy"]],
         "best_box_px": [int(v) for v in pred["best_box_px"]],
         "stage_reached": stage,
-        "top_watchlist": sorted(pred["watchlist"], key=lambda row: -float(row["probability"]))[:3],
+        "top_watchlist": list(pred["watchlist"])[:3],
         "metadata": metadata or {},
     }
-
-
-def _unique_sample_id(raw_id: str, used_ids: set[str]) -> str:
-    candidate = raw_id
-    idx = 2
-    while candidate in used_ids:
-        candidate = f"{raw_id}__{idx}"
-        idx += 1
-    used_ids.add(candidate)
-    return candidate
-
-
-def _safe_slug(sample_id: str, image_path: str = "") -> str:
-    base = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in sample_id)[:71].strip("_")
-    digest = hashlib.sha256(f"{sample_id}:{image_path}".encode()).hexdigest()[:8]
-    return f"{base}_{digest}" if base else digest
-
-
-def _render_card_images(item: dict[str, Any], crops_dir: Path, thumbs_dir: Path) -> tuple[str, str]:
-    slug = _safe_slug(str(item["sample_id"]), str(item["image_path"]))
-    crop_rel = f"crops/{slug}_crop.jpg"
-    thumb_rel = f"thumbs/{slug}_thumb.jpg"
-    with Image.open(item["image_path"]) as raw:
-        upright = ImageOps.exif_transpose(raw).convert("RGB")
-    px, py = float(item["best_peak_xy"][0]), float(item["best_peak_xy"][1])
-    crop, box = extract_peak_crop(upright, (px, py), crop_fraction=0.28, min_side=180)
-    crop.save(crops_dir / f"{slug}_crop.jpg", quality=92)
-    thumb = upright.copy()
-    thumb.thumbnail((560, 420), Image.Resampling.BICUBIC)
-    sx, sy = thumb.width / max(1, upright.width), thumb.height / max(1, upright.height)
-    draw = ImageDraw.Draw(thumb)
-    draw.rectangle(
-        [box[0] * sx, box[1] * sy, box[2] * sx, box[3] * sy], outline=(255, 220, 40), width=3
-    )
-    thumb.save(thumbs_dir / f"{slug}_thumb.jpg", quality=88)
-    return thumb_rel, crop_rel
-
-
-def _html_card(item: dict[str, Any], thumb_rel: str, crop_rel: str) -> str:
-    sid = html.escape(str(item["sample_id"]))
-    sp = html.escape(str(item["best_species"]))
-    cn = html.escape(str(item.get("common_name") or ""))
-    meta = html.escape(json.dumps(item.get("metadata", {}))[:120])
-    prob = float(item["best_probability"])
-    np_p = float(item.get("nonplant_probability", 0.0))
-    return (
-        f'<div class="card" data-id="{sid}" data-species="{sp}">'
-        f'<div class="hdr"><strong>{sp}</strong> ({cn}) '
-        f'<span class="badge">p={prob:.3f}</span> '
-        f'<span class="muted">nonplant={np_p:.2f}</span></div>'
-        f'<div class="sub">{sid} · {meta}</div>'
-        f'<div class="imgs"><img src="{thumb_rel}" loading="lazy"/>'
-        f'<img src="{crop_rel}" class="crop" loading="lazy"/></div>'
-        f'<div class="btns">'
-        f"<button onclick=\"mark(this,'confirm')\">Confirm weed</button>"
-        f"<button onclick=\"mark(this,'lookalike')\">Lookalike / other plant</button>"
-        f"<button onclick=\"mark(this,'nonplant')\">Non-plant</button>"
-        f"<button onclick=\"mark(this,'unsure')\">Unsure</button>"
-        f"</div></div>"
-    )
-
-
-def export_review_package(
-    findings: list[dict[str, Any]],
-    out_dir: Path,
-    *,
-    title: str = "Weedz Active-Learning Review Batch",
-    max_items: int = 200,
-) -> dict[str, Any]:
-    """Export top-ranked findings as native crops, JSON manifest, and interactive triage HTML."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    crops_dir, thumbs_dir = out_dir / "crops", out_dir / "thumbs"
-    crops_dir.mkdir(exist_ok=True)
-    thumbs_dir.mkdir(exist_ok=True)
-    ranked = sorted(findings, key=lambda r: -float(r["best_probability"]))[:max_items]
-    cards: list[str] = []
-    exported: list[dict[str, Any]] = []
-    used_ids: set[str] = set()
-    for item in ranked:
-        uid = _unique_sample_id(str(item["sample_id"]), used_ids)
-        record = {**item, "sample_id": uid}
-        thumb_rel, crop_rel = _render_card_images(record, crops_dir, thumbs_dir)
-        enriched = {**record, "thumb_rel": thumb_rel, "crop_rel": crop_rel}
-        exported.append(enriched)
-        cards.append(_html_card(enriched, thumb_rel, crop_rel))
-
-    payload = {"schema": 1, "title": title, "count": len(exported), "candidates": exported}
-    (out_dir / "candidates.json").write_text(json.dumps(payload, indent=2) + "\n")
-    page = _build_review_html(title, len(exported), "\n".join(cards))
-    (out_dir / "review_batch.html").write_text(page, encoding="utf-8")
-    return {
-        "out_dir": str(out_dir.resolve()),
-        "exported_candidates": len(exported),
-        "review_html": str((out_dir / "review_batch.html").resolve()),
-        "candidates_json": str((out_dir / "candidates.json").resolve()),
-    }
-
-
-def _build_review_html(title: str, count: int, cards_html: str) -> str:
-    safe_title = html.escape(title)
-    return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>{safe_title}</title>
-<style>
-body{{font-family:system-ui,sans-serif;background:#101318;color:#e8edf2;margin:18px}}
-.bar{{display:flex;gap:12px;align-items:center;margin-bottom:16px;position:sticky;top:0;
-background:#101318;padding:10px 0;border-bottom:1px solid #2b323d;z-index:10}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:14px}}
-.card{{background:#181d25;border:1px solid #2b323d;border-radius:8px;padding:10px}}
-.card.done{{border-color:#38a169}}.hdr{{font-size:15px;margin-bottom:4px}}
-.sub{{font-size:12px;color:#9aa7b8;margin-bottom:8px;word-break:break-all}}
-.badge{{background:#2b6cb0;padding:2px 6px;border-radius:4px;font-size:12px}}
-.muted{{color:#9aa7b8;font-size:12px}}
-.imgs{{display:flex;gap:8px;align-items:center}}.imgs img{{max-height:220px;border-radius:4px}}
-.imgs img.crop{{width:200px;height:200px;object-fit:cover;border:2px solid #f6e05e}}
-.btns{{display:flex;gap:6px;margin-top:8px}}
-button{{background:#252d3a;color:#e8edf2;border:1px solid #3c4657;border-radius:4px;
-padding:5px 10px;cursor:pointer}}button.active{{background:#2f855a;border-color:#48bb78}}
-</style></head><body>
-<div class="bar"><h2 style="margin:0">{safe_title} ({count} candidates)</h2>
-<span id="prog" class="muted">0 reviewed</span>
-<button onclick="downloadJson()">Export reviewed JSON</button></div>
-<div class="grid">{cards_html}</div>
-<script>
-const decisions={{}};
-function mark(btn,val){{
-  const c=btn.closest('.card'),id=c.dataset.id;
-  decisions[id]={{decision:val,suggested_species:c.dataset.species,ts:new Date().toISOString()}};
-  c.classList.add('done');
-  c.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('prog').textContent=Object.keys(decisions).length+' reviewed';
-}}
-function downloadJson(){{
-  const blob=new Blob([JSON.stringify(decisions,null,2)],{{type:'application/json'}});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download='weedz-review-decisions.json';
-  a.click();
-}}
-</script></body></html>"""
