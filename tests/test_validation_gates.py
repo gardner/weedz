@@ -246,3 +246,53 @@ def test_committed_gated_receipts_match_gate_rule_and_development_floor() -> Non
     scorecard = Scorecard.read(root / "scorecard.json")
     assert scorecard.results == Scorecard.collect(receipts).results
     assert (root / "scorecard.md").read_text() == scorecard.markdown()
+
+
+_V6_CHECKS: tuple[str, ...] = (
+    "plantclef2024-v6-target-species",
+    "plantclef2024-v6-target-false-alarms",
+    "danish-roadside-v6-watchlist",
+    "imageweeds-v6-region-recovery",
+    "imageweeds-v6-species",
+)
+
+
+def _v6_expected_table_token(result: CheckResult) -> str:
+    gated = [row for row in result.metrics if metrics.is_gated(row)]
+    if not gated:
+        return "ungated"
+    passing = sum(bool(row.passed) for row in gated)
+    verdict = "pass" if passing == len(gated) else "fail"
+    return f"**{verdict}** ({passing}/{len(gated)} gates)"
+
+
+def test_validation_suite_docs_match_v6_receipt_gates_and_congeneric_rates() -> None:
+    repo = Path(__file__).parents[1]
+    doc = (repo / "docs/validation-suite.md").read_text(encoding="utf-8")
+    table_rows = {
+        parts[2].strip().strip("`"): parts[4].strip()
+        for line in doc.splitlines()
+        if line.startswith("|") and len(parts := line.split("|")) >= 6
+    }
+    for check in _V6_CHECKS:
+        receipt = CheckResult.model_validate_json(
+            (repo / f"benchmarks/validation/{check}.json").read_text(encoding="utf-8")
+        )
+        token = _v6_expected_table_token(receipt)
+        status = table_rows[check]
+        assert token in status
+        if token.startswith("**fail**"):
+            assert "**pass**" not in status
+
+    fa = CheckResult.model_validate_json(
+        (repo / "benchmarks/validation/plantclef2024-v6-target-false-alarms.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    by_key = {(m.name, m.stratum): m for m in fa.metrics}
+    sg = by_key["v6_high_precision_wrong_subject", "same_genus"]
+    pooled = by_key["v6_high_precision_wrong_subject", "all"]
+    assert sg.value is not None
+    assert f"`{sg.successes}/{sg.total}` (`{sg.value * 100:.1f}%`)" in doc
+    share = sg.successes / pooled.successes * 100
+    assert f"`{sg.successes}/{pooled.successes}` (`{share:.1f}%`)" in doc
