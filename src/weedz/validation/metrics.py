@@ -1,5 +1,6 @@
 """Rates with Wilson intervals, and the binary outcomes most checks reduce to."""
 
+import bisect
 import math
 from collections import defaultdict
 from collections.abc import Iterable
@@ -57,6 +58,40 @@ def wilson(successes: int, total: int, z: float = Z_95) -> tuple[float, float]:
     centre = (p + z * z / (2 * total)) / denominator
     half = z * math.sqrt(p * (1 - p) / total + z * z / (4 * total * total)) / denominator
     return max(0.0, centre - half), min(1.0, centre + half)
+
+
+def development_floor(
+    successes: int, total: int, held_out_total: int, higher_is_better: bool
+) -> float | None:
+    """Held-out Wilson bound at the critical count where Newcombe first finds no regression.
+
+    Find the smallest (for a target) or largest (for a ceiling) held-out integer count
+    k in 0..held_out_total whose 95% Newcombe interval for (k/n_h - s_d/n_d) includes
+    non-regression, and return wilson(k, n_h)[0] or wilson(k, n_h)[1]. Because Wilson
+    bounds are strictly monotone in k, rate()'s whole-interval test then passes if and
+    only if Newcombe finds no regression, without ever reading held-out successes.
+    """
+    if not 0 <= successes <= total or held_out_total < 0:
+        raise ValueError("Development gates require valid counts")
+    if not total or not held_out_total:
+        return None
+    candidates = range(held_out_total + 1)
+    if higher_is_better:
+        critical = bisect.bisect_left(
+            candidates,
+            True,
+            key=lambda count: newcombe(count, held_out_total, successes, total)[1] >= 0.0,
+        )
+        return wilson(critical, held_out_total)[0]
+    critical = (
+        bisect.bisect_left(
+            candidates,
+            True,
+            key=lambda count: newcombe(count, held_out_total, successes, total)[0] > 0.0,
+        )
+        - 1
+    )
+    return wilson(critical, held_out_total)[1]
 
 
 def newcombe(
