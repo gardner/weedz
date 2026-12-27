@@ -315,7 +315,11 @@ class CascadeScreener:
         )
 
     def _verify_watchlist(
-        self, upright: Image.Image, watchlist: list[dict[str, Any]]
+        self,
+        upright: Image.Image,
+        watchlist: list[dict[str, Any]],
+        *,
+        verify_all_alerts: bool = False,
     ) -> tuple[list[dict[str, Any]], dict[str, Any], float]:
         ordered = self._rank_entries([dict(item) for item in watchlist])
         if self.siglip_encoder is None or self.siglip_head is None:
@@ -325,7 +329,7 @@ class CascadeScreener:
         for entry in ordered:
             sp = str(entry["species"])
             pre_key = self._candidate_rank_key(sp, float(entry["probability"]))
-            if best_key[:4] >= (*pre_key, True):
+            if best_key[:4] >= (*pre_key, True) and not (verify_all_alerts and pre_key[0] > 0):
                 break
             px, py = float(entry["peak_xy"][0]), float(entry["peak_xy"][1])
             np_prob = self._cached_nonplant(upright, (px, py), peak_cache)
@@ -350,6 +354,8 @@ class CascadeScreener:
         sample_id: str | None = None,
         metadata: dict[str, Any] | None = None,
         force_deep: bool = False,
+        top_k: int = 3,
+        verify_all_alerts: bool = False,
     ) -> dict[str, Any]:
         sid = sample_id or path.stem
         upright, model_img = self._prepare(path)
@@ -362,18 +368,28 @@ class CascadeScreener:
                 str(win_fast["species"]), float(win_fast["probability"])
             )
             return _format_result(
-                sid, path, fast, 0.0, "stage1a_triage_pass", metadata, "below_threshold", exc_fast
+                sid,
+                path,
+                fast,
+                0.0,
+                "stage1a_triage_pass",
+                metadata,
+                "below_threshold",
+                exc_fast,
+                top_k=top_k,
             )
 
         deep = self.detector.predict_image(model_img, device=self.device, multiscale=True)
-        ranked_wl, winner, nonplant_p = self._verify_watchlist(upright, list(deep["watchlist"]))
+        ranked_wl, winner, nonplant_p = self._verify_watchlist(
+            upright, list(deep["watchlist"]), verify_all_alerts=verify_all_alerts
+        )
         _assign_winner(deep, ranked_wl, winner)
         has_stage2 = self.siglip_encoder is not None and self.siglip_head is not None
         stage = "stage2_verified" if has_stage2 else "stage1b_multiscale"
         win_sp, win_prob = str(winner["species"]), float(winner["probability"])
         tier = self._alert_tier(win_sp, win_prob)
         exc = self._exceedance_ratio(win_sp, win_prob)
-        return _format_result(sid, path, deep, nonplant_p, stage, metadata, tier, exc)
+        return _format_result(sid, path, deep, nonplant_p, stage, metadata, tier, exc, top_k=top_k)
 
 
 def _assign_winner(
@@ -395,6 +411,8 @@ def _format_result(
     metadata: dict[str, Any] | None,
     alert_tier: str = "below_threshold",
     exceedance: float | None = None,
+    *,
+    top_k: int = 3,
 ) -> dict[str, Any]:
     best_p = float(pred["best_probability"])
     exc = float(exceedance) if exceedance is not None else best_p
@@ -412,6 +430,6 @@ def _format_result(
         "best_peak_xy": [round(float(v), 4) for v in pred["best_peak_xy"]],
         "best_box_px": [int(v) for v in pred["best_box_px"]],
         "stage_reached": stage,
-        "top_watchlist": list(pred["watchlist"])[:3],
+        "top_watchlist": list(pred["watchlist"])[: max(1, top_k)],
         "metadata": metadata or {},
     }

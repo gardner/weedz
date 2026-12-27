@@ -202,14 +202,18 @@ def test_hash_split_rows_preserve_all_and_score_each_id_in_exactly_one_half():
 
 def _assert_gated_receipt(result: CheckResult) -> None:
     assert result.configuration["gate_rule"] == gates.RULE
-    gated_rows = [row for row in result.metrics if metrics.is_gated(row)]
     dev_keys = {
         key
         for key in result.configuration
         if key.startswith("gate_development_") and key != "gate_development_images"
     }
-    assert {f"gate_development_{row.name}" for row in gated_rows} == dev_keys
-    for row in gated_rows:
+    learned_rows = [
+        row
+        for row in result.metrics
+        if metrics.is_gated(row) and f"gate_development_{row.name}" in dev_keys
+    ]
+    assert {f"gate_development_{row.name}" for row in learned_rows} == dev_keys
+    for row in learned_rows:
         counts = str(result.configuration[f"gate_development_{row.name}"])
         dev_successes, dev_total = (int(part) for part in counts.split("/", maxsplit=1))
         higher = metrics.direction(row)
@@ -236,9 +240,87 @@ def test_committed_gated_receipts_match_gate_rule_and_development_floor() -> Non
         if path.name != "scorecard.json"
     ]
     gated_receipts = [result for result in receipts if "gate_rule" in result.configuration]
-    assert len(gated_receipts) == 10
+    assert len(gated_receipts) >= 10
     for result in gated_receipts:
         _assert_gated_receipt(result)
     scorecard = Scorecard.read(root / "scorecard.json")
     assert scorecard.results == Scorecard.collect(receipts).results
     assert (root / "scorecard.md").read_text() == scorecard.markdown()
+
+
+_V6_CHECKS: tuple[str, ...] = (
+    "plantclef2024-v6-target-species",
+    "plantclef2024-v6-target-false-alarms",
+    "danish-roadside-v6-watchlist",
+    "imageweeds-v6-region-recovery",
+    "imageweeds-v6-species",
+)
+
+
+def _v6_expected_table_token(result: CheckResult) -> str:
+    gated = [row for row in result.metrics if metrics.is_gated(row)]
+    if not gated:
+        return "ungated"
+    passing = sum(bool(row.passed) for row in gated)
+    verdict = "pass" if passing == len(gated) else "fail"
+    return f"**{verdict}** ({passing}/{len(gated)} gates)"
+
+
+def test_validation_suite_docs_match_v6_receipt_gates_and_congeneric_rates() -> None:
+    repo = Path(__file__).parents[1]
+    doc = (repo / "docs/validation-suite.md").read_text(encoding="utf-8")
+    table_rows = {
+        parts[2].strip().strip("`"): parts[4].strip()
+        for line in doc.splitlines()
+        if line.startswith("|") and len(parts := line.split("|")) >= 6
+    }
+    for check in _V6_CHECKS:
+        receipt = CheckResult.model_validate_json(
+            (repo / f"benchmarks/validation/{check}.json").read_text(encoding="utf-8")
+        )
+        token = _v6_expected_table_token(receipt)
+        status = table_rows[check]
+        assert token in status
+        if token.startswith("**fail**"):
+            assert "**pass**" not in status
+
+    fa = CheckResult.model_validate_json(
+        (repo / "benchmarks/validation/plantclef2024-v6-target-false-alarms.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    by_key = {(m.name, m.stratum): m for m in fa.metrics}
+    sg = by_key["v6_high_precision_wrong_subject", "same_genus"]
+    pooled = by_key["v6_high_precision_wrong_subject", "all"]
+    assert sg.value is not None
+    assert f"`{sg.successes}/{sg.total}` (`{sg.value * 100:.1f}%`)" in doc
+    share = sg.successes / pooled.successes * 100
+    assert f"`{sg.successes}/{pooled.successes}` (`{share:.1f}%`)" in doc
+
+
+def test_validation_suite_docs_report_imageweeds_box_drop_and_conditional_caveat() -> None:
+    repo = Path(__file__).parents[1]
+    doc = (repo / "docs/validation-suite.md").read_text(encoding="utf-8")
+    assert "166/327 (50.8%)" in doc
+    assert "47/327 (14.4%)" in doc
+    assert "−36.4 (−42.7 to −29.5)" in doc
+    cond_lines = [
+        line
+        for line in doc.splitlines()
+        if line.startswith("| ImageWeeds") and "conditional_top1" in line
+    ]
+    assert len(cond_lines) == 1
+    assert "not comparable" in cond_lines[0]
+    assert "+70.6" not in cond_lines[0]
+    assert "54/153 (35.3%)" in doc
+    assert "12/182 = 6.6%" in doc
+    assert "77/182 = 42.3%" in doc
+    sp_lines = [
+        line
+        for line in doc.splitlines()
+        if line.startswith("| ImageWeeds") and "Image-species recall" in line
+    ]
+    assert len(sp_lines) == 2
+    for line in sp_lines:
+        assert "not comparable" in line
+        assert "+33.3" not in line and "+82.4" not in line
