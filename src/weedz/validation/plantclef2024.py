@@ -182,9 +182,9 @@ def run_check(
             held_out_stratum="test",
         )
         configuration["gate_split_policy"] = "publisher val development; publisher test held-out"
-        configuration["cohort_sha256"] = cohort_sha256(
-            (p.item.source_id, f"{p.publisher_split}/{p.item.taxon}") for p in selected
-        )
+    configuration["cohort_sha256"] = cohort_sha256(
+        (p.item.source_id, f"{p.publisher_split}/{p.item.taxon}") for p in selected
+    )
     return CheckResult(
         check=check,
         stage=STAGES[check],

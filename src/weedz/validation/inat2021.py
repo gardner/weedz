@@ -256,13 +256,13 @@ def run_check(
             held_out_stratum="held-out",
         )
         config["gate_split_policy"] = "split_of(source_id); pooled validation rows are diagnostic"
-        config["cohort_sha256"] = cohort_sha256(
-            (item.source_id, f"{item.split}/{item.taxon}") for item in selected
-        )
         limits.append(
             "Regression gates use the source-ID development half; historical inspection "
             "and pretraining overlap mean the held-out half is not fresh evidence."
         )
+    config["cohort_sha256"] = cohort_sha256(
+        (item.source_id, f"{item.split}/{item.taxon}") for item in selected
+    )
     config["device"] = context.device
     config.update(runtime(context.device))
     config["sample_limit_applied"] = context.limit is not None

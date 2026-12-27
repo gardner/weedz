@@ -365,6 +365,10 @@ def run_presence(context: RunContext) -> CheckResult:
     sam = _sam_all(cohort, images, context, cache)
     configuration = _configuration(scope, context)
     configuration.update(
+        cohort_sha256=cohort_sha256(
+            [(i.id, f"development/{i.stratum}") for i in development]
+            + [(i.id, f"held-out/{i.stratum}") for i in held_out]
+        ),
         cohort_images_sha256=_cohort_digest(images),
         development_images=len(development),
         held_out_images=len(held_out),

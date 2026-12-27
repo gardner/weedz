@@ -350,6 +350,7 @@ class CascadeScreener:
         sample_id: str | None = None,
         metadata: dict[str, Any] | None = None,
         force_deep: bool = False,
+        top_k: int = 3,
     ) -> dict[str, Any]:
         sid = sample_id or path.stem
         upright, model_img = self._prepare(path)
@@ -362,7 +363,15 @@ class CascadeScreener:
                 str(win_fast["species"]), float(win_fast["probability"])
             )
             return _format_result(
-                sid, path, fast, 0.0, "stage1a_triage_pass", metadata, "below_threshold", exc_fast
+                sid,
+                path,
+                fast,
+                0.0,
+                "stage1a_triage_pass",
+                metadata,
+                "below_threshold",
+                exc_fast,
+                top_k=top_k,
             )
 
         deep = self.detector.predict_image(model_img, device=self.device, multiscale=True)
@@ -373,7 +382,7 @@ class CascadeScreener:
         win_sp, win_prob = str(winner["species"]), float(winner["probability"])
         tier = self._alert_tier(win_sp, win_prob)
         exc = self._exceedance_ratio(win_sp, win_prob)
-        return _format_result(sid, path, deep, nonplant_p, stage, metadata, tier, exc)
+        return _format_result(sid, path, deep, nonplant_p, stage, metadata, tier, exc, top_k=top_k)
 
 
 def _assign_winner(
@@ -395,6 +404,8 @@ def _format_result(
     metadata: dict[str, Any] | None,
     alert_tier: str = "below_threshold",
     exceedance: float | None = None,
+    *,
+    top_k: int = 3,
 ) -> dict[str, Any]:
     best_p = float(pred["best_probability"])
     exc = float(exceedance) if exceedance is not None else best_p
@@ -412,6 +423,6 @@ def _format_result(
         "best_peak_xy": [round(float(v), 4) for v in pred["best_peak_xy"]],
         "best_box_px": [int(v) for v in pred["best_box_px"]],
         "stage_reached": stage,
-        "top_watchlist": list(pred["watchlist"])[:3],
+        "top_watchlist": list(pred["watchlist"])[: max(1, top_k)],
         "metadata": metadata or {},
     }
