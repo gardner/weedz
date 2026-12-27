@@ -9,10 +9,10 @@ from weedz.validation.splits import split_of
 
 type Configuration = dict[str, str | int | float | bool]
 RULE = (
-    "95% two-sample Newcombe bound at expected held-out count round(p_d*n_h), "
-    "widened by expected held-out one-sided Wilson margin: "
-    "max(0, p_d - hypot(p_d - L_d, U_e - e) - (e - L_e)) or "
-    "min(1, p_d + hypot(U_d - p_d, e - L_e) + (U_e - e))"
+    "95% held-out Wilson bound at the critical count k in 0..n_h where 95% Newcombe "
+    "(held-out minus development) first shows no regression: wilson(min k: "
+    "newcombe(k, n_h, s_d, n_d)[1] >= 0, n_h)[0] or wilson(max k: "
+    "newcombe(k, n_h, s_d, n_d)[0] <= 0, n_h)[1]"
 )
 
 

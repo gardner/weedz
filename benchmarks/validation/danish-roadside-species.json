@@ -5043,7 +5043,7 @@
       "value": 0.11615720524017467,
       "low": 0.09886828076244097,
       "high": 0.13601309190119107,
-      "target": 0.05044187724070437,
+      "target": 0.05414131722233362,
       "ceiling": null,
       "passed": true,
       "higher_is_better": true
@@ -8742,7 +8742,7 @@
     "six_group_grid_top1_total_suggestions": 1160,
     "six_group_grid_top3_total_suggestions": 3480,
     "cohort_sha256": "32062d4243ed90b406c2ea525f0074a2a3fd21b0af97d25bdc76218668b31aad",
-    "gate_rule": "95% two-sample Newcombe bound at expected held-out count round(p_d*n_h), widened by expected held-out one-sided Wilson margin: max(0, p_d - hypot(p_d - L_d, U_e - e) - (e - L_e)) or min(1, p_d + hypot(U_d - p_d, e - L_e) + (U_e - e))",
+    "gate_rule": "95% held-out Wilson bound at the critical count k in 0..n_h where 95% Newcombe (held-out minus development) first shows no regression: wilson(min k: newcombe(k, n_h, s_d, n_d)[1] >= 0, n_h)[0] or wilson(max k: newcombe(k, n_h, s_d, n_d)[0] <= 0, n_h)[1]",
     "gate_development_tiles_top5_recall": "105/1181",
     "gate_split_policy": "publisher val positives development; all publisher test positives held-out",
     "gate_development_images": 1181,

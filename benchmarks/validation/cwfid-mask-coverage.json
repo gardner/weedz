@@ -12,7 +12,7 @@
       "value": 1.0,
       "low": 0.8388748419471806,
       "high": 1.0,
-      "target": 0.638029688666641,
+      "target": 0.5839825677481064,
       "ceiling": null,
       "passed": true,
       "higher_is_better": true
@@ -310,7 +310,7 @@
     "cohort_sha256": "032131279b012d7e8f98290711cef61f7947af36f50080f4c6cfb83c81b1b9e7",
     "gate_split_policy": "publisher train development; publisher test held-out; exclude 028",
     "gate_development_images": 39,
-    "gate_rule": "95% two-sample Newcombe bound at expected held-out count round(p_d*n_h), widened by expected held-out one-sided Wilson margin: max(0, p_d - hypot(p_d - L_d, U_e - e) - (e - L_e)) or min(1, p_d + hypot(U_d - p_d, e - L_e) + (U_e - e))",
+    "gate_rule": "95% held-out Wilson bound at the critical count k in 0..n_h where 95% Newcombe (held-out minus development) first shows no regression: wilson(min k: newcombe(k, n_h, s_d, n_d)[1] >= 0, n_h)[0] or wilson(max k: newcombe(k, n_h, s_d, n_d)[0] <= 0, n_h)[1]",
     "gate_development_foreground_90pct_covered": "37/39",
     "sam3_max_side": 1024,
     "sam3_max_regions": 128,

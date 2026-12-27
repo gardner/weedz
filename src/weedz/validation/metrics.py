@@ -1,5 +1,6 @@
 """Rates with Wilson intervals, and the binary outcomes most checks reduce to."""
 
+import bisect
 import math
 from collections import defaultdict
 from collections.abc import Iterable
@@ -62,34 +63,35 @@ def wilson(successes: int, total: int, z: float = Z_95) -> tuple[float, float]:
 def development_floor(
     successes: int, total: int, held_out_total: int, higher_is_better: bool
 ) -> float | None:
-    """Two-sample Newcombe bound at expected held-out count, widened for whole-CI gates.
+    """Held-out Wilson bound at the critical count where Newcombe first finds no regression.
 
-    Combine the development Wilson distance and the opposite-side expected held-out
-    Wilson distance in quadrature (Newcombe method 10 at expected count round(p_d*n_h)),
-    then widen by the expected held-out Wilson distance on the tested side because
-    rate() requires the whole held-out interval to clear the target or ceiling.
-
-    Only the held-out denominator enters the calculation. Empty development or
-    held-out samples cannot establish a regression gate.
+    Find the smallest (for a target) or largest (for a ceiling) held-out integer count
+    k in 0..held_out_total whose 95% Newcombe interval for (k/n_h - s_d/n_d) includes
+    non-regression, and return wilson(k, n_h)[0] or wilson(k, n_h)[1]. Because Wilson
+    bounds are strictly monotone in k, rate()'s whole-interval test then passes if and
+    only if Newcombe finds no regression, without ever reading held-out successes.
     """
     if not 0 <= successes <= total or held_out_total < 0:
         raise ValueError("Development gates require valid counts")
     if not total or not held_out_total:
         return None
-    p = successes / total
-    low, high = wilson(successes, total)
-    expected_successes = round(p * held_out_total)
-    expected = expected_successes / held_out_total
-    expected_low, expected_high = wilson(expected_successes, held_out_total)
+    candidates = range(held_out_total + 1)
     if higher_is_better:
-        return max(
-            0.0,
-            p - math.hypot(p - low, expected_high - expected) - (expected - expected_low),
+        critical = bisect.bisect_left(
+            candidates,
+            True,
+            key=lambda count: newcombe(count, held_out_total, successes, total)[1] >= 0.0,
         )
-    return min(
-        1.0,
-        p + math.hypot(high - p, expected - expected_low) + (expected_high - expected),
+        return wilson(critical, held_out_total)[0]
+    critical = (
+        bisect.bisect_left(
+            candidates,
+            True,
+            key=lambda count: newcombe(count, held_out_total, successes, total)[0] > 0.0,
+        )
+        - 1
     )
+    return wilson(critical, held_out_total)[1]
 
 
 def newcombe(

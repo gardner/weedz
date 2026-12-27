@@ -12,7 +12,7 @@
       "value": 0.3916581892166836,
       "low": 0.3741927829665232,
       "high": 0.409405487068874,
-      "target": 0.36951753705222784,
+      "target": 0.3701620758995394,
       "ceiling": null,
       "passed": true,
       "higher_is_better": true
@@ -167,7 +167,7 @@
     "pillow_version": "13.0.0",
     "scipy_version": "1.16.3",
     "pydantic_version": "2.14.3",
-    "gate_rule": "95% two-sample Newcombe bound at expected held-out count round(p_d*n_h), widened by expected held-out one-sided Wilson margin: max(0, p_d - hypot(p_d - L_d, U_e - e) - (e - L_e)) or min(1, p_d + hypot(U_d - p_d, e - L_e) + (U_e - e))",
+    "gate_rule": "95% held-out Wilson bound at the critical count k in 0..n_h where 95% Newcombe (held-out minus development) first shows no regression: wilson(min k: newcombe(k, n_h, s_d, n_d)[1] >= 0, n_h)[0] or wilson(max k: newcombe(k, n_h, s_d, n_d)[0] <= 0, n_h)[1]",
     "gate_development_sam3_box_recall": "1137/2755"
   },
   "seconds": 797.56

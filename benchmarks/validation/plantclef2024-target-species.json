@@ -844,7 +844,7 @@
       "value": 0.8333333333333334,
       "low": 0.6643564949358398,
       "high": 0.9266345762815145,
-      "target": 0.3382590674714504,
+      "target": 0.33154125640533766,
       "ceiling": null,
       "passed": true,
       "higher_is_better": true
@@ -896,7 +896,7 @@
       "value": 0.5333333333333333,
       "low": 0.36142299619873297,
       "high": 0.6976761109230025,
-      "target": 0.1886788909553193,
+      "target": 0.21873920806100708,
       "ceiling": null,
       "passed": true,
       "higher_is_better": true
@@ -909,7 +909,7 @@
       "value": 0.36666666666666664,
       "low": 0.21873920806100708,
       "high": 0.5448643634520511,
-      "target": 0.064496824680156,
+      "target": 0.11792388144489496,
       "ceiling": null,
       "passed": true,
       "higher_is_better": true
@@ -1322,7 +1322,7 @@
     "pydantic_version": "2.14.3",
     "publisher_val_test_subjects": 99134,
     "publisher_val_test_binomial_taxa": 6598,
-    "gate_rule": "95% two-sample Newcombe bound at expected held-out count round(p_d*n_h), widened by expected held-out one-sided Wilson margin: max(0, p_d - hypot(p_d - L_d, U_e - e) - (e - L_e)) or min(1, p_d + hypot(U_d - p_d, e - L_e) + (U_e - e))",
+    "gate_rule": "95% held-out Wilson bound at the critical count k in 0..n_h where 95% Newcombe (held-out minus development) first shows no regression: wilson(min k: newcombe(k, n_h, s_d, n_d)[1] >= 0, n_h)[0] or wilson(max k: newcombe(k, n_h, s_d, n_d)[0] <= 0, n_h)[1]",
     "gate_development_plantclef_top1_recall": "22/30",
     "gate_development_pilot_cue_recall": "18/30",
     "gate_development_local_cue_recall": "14/30",

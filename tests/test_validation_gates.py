@@ -11,15 +11,16 @@ from weedz.validation.scorecard import CheckResult, Scorecard
 @pytest.mark.parametrize(
     "successes,total,held_out_total,higher,expected",
     [
-        (80, 100, 200, True, 0.637431373),
-        (20, 100, 200, False, 0.362568627),
+        (80, 100, 200, True, 0.628014479),
+        (20, 100, 200, False, 0.371985521),
         (0, 10, 10, True, 0.0),
         (10, 10, 10, False, 1.0),
-        # p_d=.7, n_h=13: use round(9.1)=9, not the fractional expected successes.
-        (7, 10, 13, True, 0.078309299),
-        # Lopsided near 1 and 0: hypot pairs development bound with opposite expected bound.
-        (37, 39, 20, True, 0.638029689),
-        (2, 39, 20, False, 0.361970311),
+        (7, 10, 13, True, 0.126807037),
+        (37, 39, 20, True, 0.583982568),
+        (2, 39, 20, False, 0.416017432),
+        # Near-zero and small-sample floors stay strictly positive when Newcombe rejects 0/n_h.
+        (15, 150, 153, True, 0.022336215),
+        (7, 14, 16, True, 0.065915991),
     ],
 )
 def test_floor_matches_hand_calculated_newcombe_bounds(
@@ -35,12 +36,12 @@ def test_floor_matches_hand_calculated_newcombe_bounds(
     [
         ((37, 39), (18, 20)),  # CWFID-like, near the ceiling where Wilson is lopsided
         ((30, 30), (32, 34)),  # PhenoBench-like
+        ((30, 30), (30, 34)),  # Smallest PhenoBench count where Newcombe finds no regression
     ],
 )
 def test_a_near_ceiling_held_out_sample_at_the_development_rate_passes(
     development: tuple[int, int], held_out: tuple[int, int]
 ) -> None:
-    # The pass test checks the lower bound, so the floor widens by the lower-side distance.
     bound = metrics.development_floor(*development, held_out[1], True)
     assert metrics.rate("recall", *held_out, target=bound).passed is True
 
@@ -53,14 +54,17 @@ def test_a_near_ceiling_held_out_sample_at_the_development_rate_passes(
         ((1137, 2755), (1155, 2949), True, True),  # Open Images sam3_box_recall
         ((182, 318), (166, 327), True, True),  # ImageWeeds box_recall
         ((31, 182), (17, 166), True, True),  # ImageWeeds conditional_top1
-        # Large development cohort with a noisy held-out sample within Newcombe noise.
-        ((800, 1000), (36, 50), True, True),
-        ((200, 1000), (14, 50), False, True),
+        # Boundary samples where Newcombe barely includes zero.
+        ((800, 1000), (35, 50), True, True),
+        ((200, 1000), (15, 50), False, True),
+        # Near-zero and small-sample collapses to 0 successes must fail when Newcombe rejects them.
+        ((15, 150), (0, 153), True, False),
+        ((7, 14), (0, 16), True, False),
         # Real regressions whose Newcombe 95% CIs exclude zero.
-        ((171, 1133), (100, 1100), True, False),
-        ((1137, 2755), (1000, 2949), True, False),
-        ((800, 1000), (28, 50), True, False),
-        ((200, 1000), (22, 50), False, False),
+        ((171, 1133), (134, 1100), True, False),
+        ((31, 182), (16, 166), True, False),
+        ((800, 1000), (34, 50), True, False),
+        ((200, 1000), (16, 50), False, False),
     ],
 )
 def test_within_newcombe_noise_passes_while_real_regressions_fail(
@@ -70,7 +74,8 @@ def test_within_newcombe_noise_passes_while_real_regressions_fail(
     expected_pass: bool,
 ) -> None:
     low_delta, high_delta = metrics.newcombe(*held_out, *development)
-    assert (low_delta <= 0.0 <= high_delta) is expected_pass
+    no_regression = high_delta >= 0.0 if higher else low_delta <= 0.0
+    assert no_regression is expected_pass
     bound = metrics.development_floor(*development, held_out[1], higher)
     measured = metrics.rate(
         "recall" if higher else "false_alarm_rate",
@@ -79,6 +84,32 @@ def test_within_newcombe_noise_passes_while_real_regressions_fail(
         ceiling=None if higher else bound,
     )
     assert measured.passed is expected_pass
+
+
+@pytest.mark.parametrize(
+    "development, held_out_total, higher",
+    [
+        ((15, 150), 40, True),
+        ((7, 14), 16, True),
+        ((30, 30), 34, True),
+        ((3, 40), 25, False),
+        ((0, 20), 25, False),
+    ],
+)
+def test_gate_verdict_is_exact_newcombe_non_regression_across_all_counts(
+    development: tuple[int, int], held_out_total: int, higher: bool
+) -> None:
+    bound = metrics.development_floor(*development, held_out_total, higher)
+    for hits in range(held_out_total + 1):
+        measured = metrics.rate(
+            "recall" if higher else "false_alarm_rate",
+            hits,
+            held_out_total,
+            target=bound if higher else None,
+            ceiling=None if higher else bound,
+        )
+        low_delta, high_delta = metrics.newcombe(hits, held_out_total, *development)
+        assert measured.passed is (high_delta >= 0.0 if higher else low_delta <= 0.0)
 
 
 @pytest.mark.parametrize("higher,successes", [(True, 80), (False, 20)])
@@ -197,7 +228,7 @@ def _assert_gated_receipt(result: CheckResult) -> None:
 
 
 def test_committed_gated_receipts_match_gate_rule_and_development_floor() -> None:
-    assert "Newcombe" in gates.RULE and "half-width" not in gates.RULE
+    assert "critical count" in gates.RULE and "round(" not in gates.RULE
     root = Path(__file__).parents[1] / "benchmarks/validation"
     receipts = [
         CheckResult.model_validate_json(path.read_text())

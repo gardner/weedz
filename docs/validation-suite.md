@@ -28,25 +28,24 @@ below it. A small sample therefore can't pass a strict gate by luck: 23 of 24 is
 
 Proposal, species-identification and whole-photo headline pass marks are
 **regression floors learned on development data**, not production quality
-targets. For development successes `s_d/n_d` with rate `p_d = s_d/n_d`, compute
-the 95% Wilson interval `[L_d, U_d]`. At `p_d`, compute the expected held-out
-count `k = round(p_d * n_h)`, expected rate `e = k/n_h`, and 95% Wilson interval
-`[L_e, U_e] = wilson(k, n_h)`. Combine development and expected held-out sampling
-noise as in Newcombe method 10, then subtract or add the expected held-out
-one-sided Wilson margin that the whole-interval gate test applies:
-- A higher-is-better metric gets target
-  `max(0, p_d - hypot(p_d - L_d, U_e - e) - (e - L_e))`.
-- A lower-is-better metric gets ceiling
-  `min(1, p_d + hypot(U_d - p_d, e - L_e) + (U_e - e))`.
+targets. For development successes `s_d/n_d` and held-out denominator `n_h`:
+- A higher-is-better metric finds the smallest integer `k` in `0..n_h` whose
+  95% Newcombe interval for `(k/n_h - s_d/n_d)` has upper bound `≥ 0`, and sets
+  target `wilson(k, n_h)[0]`.
+- A lower-is-better metric finds the largest integer `k` in `0..n_h` whose
+  95% Newcombe interval for `(k/n_h - s_d/n_d)` has lower bound `≤ 0`, and sets
+  ceiling `wilson(k, n_h)[1]`.
 
-Only the held-out denominator enters this calculation, never its successes. The
-whole held-out interval must clear the gate. Missing development or held-out
-trials leave the metric ungated with a reason in `limits`. Receipts record the
-rule in `gate_rule` and each development count as `gate_development_<metric> = "s/n"`.
-Small cohorts can produce permissive or zero floors. A passing gate shows that
-held-out performance is consistent with development, not that the pipeline is
-ready for production. The existing presence and target-false-alarm gates keep
-their fixed targets.
+Because Wilson bounds are strictly monotone in `k`, the whole-interval test in
+`rate()` passes if and only if the two-sample Newcombe interval finds no
+regression. Only the held-out denominator enters this calculation, never its
+successes. Missing development or held-out trials leave the metric ungated with
+a reason in `limits`. Receipts record the rule in `gate_rule` and each
+development count as `gate_development_<metric> = "s/n"`. Small cohorts can
+produce permissive floors (`0%` only when `0/n_h` itself is within Newcombe
+noise of development). A passing gate shows that held-out performance is
+consistent with development, not that the pipeline is ready for production. The
+existing presence and target-false-alarm gates keep their fixed targets.
 
 Use publisher development/test splits when available: PlantCLEF `val`/`test`,
 CWFID `train`/`test` excluding overlap 028, and Danish roadside `val`/`test`
@@ -155,7 +154,7 @@ and gate from the latest full runs.
 | Plant presence | `openimages-plant-presence` | Open Images V7 validation | Measured · 95.5% recall and 38.7% false alarms for SegFormer, 94.7% and 23.7% for SAM3 |
 | Plant presence by area | `cocostuff-vegetation-presence` | COCO-Stuff val2017 | Measured · at the pipeline's cutoff SAM3 flags 36.9% of photos with vegetation |
 | Region proposals | `cocostuff-vegetation-proposals` | COCO-Stuff val2017 | Measured · **pass** (2/2 gates) · half-covered photos 12.3% (10.5–14.3%), component IoU recall 6.0% (5.4–6.8%) |
-| Region proposals | `openimages-plant-boxes` | Open Images V7 validation | Measured · **pass** · box recall 39.2% (37.4–40.9%); lower bound clears the 36.95% development floor |
+| Region proposals | `openimages-plant-boxes` | Open Images V7 validation | Measured · **pass** · box recall 39.2% (37.4–40.9%); lower bound clears the 37.02% development floor |
 | Species identification | `inat2021-target-species` | iNat2021 validation | Measured · **pass** (3/3 gates) · held-out pilot/local cues each 10/16 (62.5%, 38.6–81.5%) |
 | Target false alarms | `inat2021-target-false-alarms` | iNat2021 validation | Measured, pilot 15/42,680 (0.035%) and local 107/42,680 (0.251%) wrong-subject cues |
 | Species identification, no training overlap | `plantclef2024-target-species` | PlantCLEF 2024 training set's own validation/test split | Measured · **pass** (3/3 gates) · test top-1 25/30 (83.3%, 66.4–92.7%), pilot cues 16/30 (53.3%) |
@@ -188,7 +187,7 @@ their scores for review ranking. On small-vegetation photos, SAM3 recovered
 proposal recall before relying on boxes to surface small plants.
 
 The box-recovery gate passes: development recovered 1,137/2,755 boxes (41.3%),
-which sets a 36.95% floor, and held-out recovered 1,155/2,949 (39.2%,
+which sets a 37.02% floor, and held-out recovered 1,155/2,949 (39.2%,
 37.4–40.9%). Held-out recall is consistent with development, but the low
 absolute recall still requires prompt and focused-view tests.
 
@@ -210,11 +209,11 @@ Compare `tree`, `grass` and `shrub` prompts before relying on these proposals
 for small or diffuse vegetation. [Proposal results](../benchmarks/validation/cocostuff-vegetation-proposals.json)
 
 Both proposal regression gates pass: development covered half of the vegetation
-in 171/1,133 photos (15.1%), which sets a 10.12% floor that held-out's 10.46%
-lower bound clears. Component IoU recovery passes its 4.63% floor at 280/4,638
-(6.0%, 5.4–6.8%). Passing these regression floors confirms consistency between
-splits, not high coverage; test the prompts before using proposals to discard
-photos.
+in 171/1,133 photos (15.1%), which sets a 10.46% floor (critical count
+135/1,100) that held-out's 135/1,100 result clears. Component IoU recovery
+passes its 4.74% floor at 280/4,638 (6.0%, 5.4–6.8%). Passing these regression
+floors confirms consistency between splits, not high coverage; test the prompts
+before using proposals to discard photos.
 
 #### iNat2021 validation
 
@@ -232,8 +231,8 @@ on a lookalike photo: 3 of 10 toetoe (*Austroderia richardii*) photos.
 
 All three species gates pass on 16 hash-held-out target photos: PlantCLEF top-1
 is 9/16 (56.2%, 33.2–76.9%), and pilot and local cues each recover 10/16 (62.5%,
-38.6–81.5%). The 14-photo development half sets permissive floors of 0.00% for
-top-1, 25.46% for pilot cues and 15.91% for local cues. Treat this as a weak
+38.6–81.5%). The 14-photo development half sets permissive floors of 6.59% for
+top-1, 23.10% for pilot cues and 18.48% for local cues. Treat this as a weak
 regression check and collect more independent target photos before making a
 production claim.
 
@@ -258,7 +257,7 @@ publisher for model selection, so their results are reported separately.
 [Species results](../benchmarks/validation/plantclef2024-target-species.json)
 
 All three publisher-val-derived species gates pass on publisher test: floors
-are 33.83% for top-1, 18.87% for pilot cues and 6.45% for local cues.
+are 33.15% for top-1, 21.87% for pilot cues and 11.79% for local cues.
 Local recall stays below pilot recall, so passing these regression floors does
 not support replacing the pilot rule.
 
@@ -294,7 +293,7 @@ Watchlist recovery and the distance-filtered multilabel subset are unmeasured;
 labels do not support precision. [Publisher comparison](../benchmarks/validation/danish-roadside-publisher-baseline.json)
 
 On all 1,145 publisher test positives, production tiles recover 133 (11.6%,
-9.9–13.6%), passing the 5.04% floor learned from 105/1,181 validation positives.
+9.9–13.6%), passing the 5.41% floor learned from 105/1,181 validation positives.
 XP4 recovers 926/1,145 (80.9%, 78.5–83.0%) against 1,008/1,181 (85.4%) on
 validation. It stays ungated because its released cutoffs were fitted on
 publisher validation, so a validation-learned floor would be in-sample and part
@@ -312,14 +311,14 @@ crop transfer alongside localization; aggregation alone leaves most labelled
 species unrecovered. Partial labels cannot establish precision.
 
 The held-out box gate passes: 166/327 (50.8%, 45.4–56.1%) has a 45.37% lower
-bound that clears its 44.22% floor from 182/318 development matches. Keep both
+bound that clears its 44.16% floor from 182/318 development matches. Keep both
 split and pooled recovery visible when testing localization changes.
 
 Both ImageWeeds species gates pass: conditional top-1 is 17/166 (10.2%,
-6.5–15.8%), clearing its 4.10% floor from 31/182 development identifications,
-and five-slot pair recall is 8/153 (5.2%, 2.7–10.0%) against a 0.00% floor from
-15/150. The low absolute pair recovery still requires classifier and
-crop-transfer improvements.
+6.5–15.8%), clearing its 6.49% floor (critical count 17/166) from 31/182
+development identifications, and five-slot pair recall is 8/153 (5.2%,
+2.7–10.0%), clearing its 2.23% floor from 15/150. The low absolute pair
+recovery still requires classifier and crop-transfer improvements.
 [Region results](../benchmarks/validation/imageweeds-region-recovery.json),
 [species results](../benchmarks/validation/imageweeds-species.json)
 
@@ -332,7 +331,7 @@ crop/weed recognition. [PhenoBench results](../benchmarks/validation/phenobench-
 
 Both PhenoBench gates pass: held-out instance recovery is 318/463 (68.7%,
 64.3–72.7%), and all 34 held-out photos are half covered (100%, 89.8–100%).
-The floors are 44.42% and 78.50%, respectively. Passing these development
+The floors are 44.50% and 73.38%, respectively. Passing these development
 floors does not remove the small-weed misses in the pooled diagnostics.
 
 On CWFID, SAM3 covers at least 90% of assessed positive pixels in all 20
@@ -343,7 +342,7 @@ precision. The earlier 60-photo SAM2 diagnostic used a different method and
 cohort. Keep dense-mask and small-instance checks alongside this result.
 [CWFID results](../benchmarks/validation/cwfid-mask-coverage.json)
 
-CWFID's 90%-coverage gate passes: 37/39 development photos set a 63.80% floor,
+CWFID's 90%-coverage gate passes: 37/39 development photos set a 58.40% floor,
 and the unchanged 20/20 test result has an 83.89% lower bound. This supports
 consistency on sparse assessed positives, alongside the dense-mask and instance
 checks above.
