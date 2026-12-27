@@ -1218,13 +1218,13 @@
     "scored_subjects": 80,
     "scored_observations": 80,
     "scored_cohort_counts": "{\"test/lookalike\": 10, \"test/target\": 30, \"val/lookalike\": 10, \"val/target\": 30}",
-    "recorded_inference_seconds": 31.917,
-    "evidence_identity": "10d8a5a110b4ce9d5df1",
+    "recorded_inference_seconds": 31.763,
+    "evidence_identity": "97515b49bcb5d92c581a",
     "gate_split_policy": "publisher val development; publisher test held-out",
     "cohort_sha256": "05e2dc32af39f1db2dac216b8509159b6a16ff13aa7ee86689562be8d44cbc1e",
     "gate_rule": "95% held-out Wilson bound at the critical count k in 0..n_h where 95% Newcombe (held-out minus development) first shows no regression: wilson(min k: newcombe(k, n_h, s_d, n_d)[1] >= 0, n_h)[0] or wilson(max k: newcombe(k, n_h, s_d, n_d)[0] <= 0, n_h)[1]",
     "gate_development_v6_balanced_recall": "27/30",
     "gate_development_v6_high_precision_recall": "24/30"
   },
-  "seconds": 48.25
+  "seconds": 48.19
 }

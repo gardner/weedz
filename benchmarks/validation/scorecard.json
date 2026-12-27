@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-27T04:26:07.863199Z",
+  "created": "2026-12-27T04:54:34.852247Z",
   "results": [
     {
       "check": "cocostuff-vegetation-presence",
@@ -13845,15 +13845,15 @@
         "scored_subjects": 80,
         "scored_observations": 80,
         "scored_cohort_counts": "{\"test/lookalike\": 10, \"test/target\": 30, \"val/lookalike\": 10, \"val/target\": 30}",
-        "recorded_inference_seconds": 31.917,
-        "evidence_identity": "10d8a5a110b4ce9d5df1",
+        "recorded_inference_seconds": 31.763,
+        "evidence_identity": "97515b49bcb5d92c581a",
         "gate_split_policy": "publisher val development; publisher test held-out",
         "cohort_sha256": "05e2dc32af39f1db2dac216b8509159b6a16ff13aa7ee86689562be8d44cbc1e",
         "gate_rule": "95% held-out Wilson bound at the critical count k in 0..n_h where 95% Newcombe (held-out minus development) first shows no regression: wilson(min k: newcombe(k, n_h, s_d, n_d)[1] >= 0, n_h)[0] or wilson(max k: newcombe(k, n_h, s_d, n_d)[0] <= 0, n_h)[1]",
         "gate_development_v6_balanced_recall": "27/30",
         "gate_development_v6_high_precision_recall": "24/30"
       },
-      "seconds": 48.25
+      "seconds": 48.19
     },
     {
       "check": "inat2021-target-false-alarms",
@@ -20698,14 +20698,14 @@
         "scored_subjects": 1234,
         "scored_observations": 1233,
         "scored_cohort_counts": "{\"test/lookalike\": 10, \"test/other_plants\": 240, \"test/same_family\": 229, \"test/same_genus\": 100, \"val/lookalike\": 10, \"val/other_plants\": 260, \"val/same_family\": 271, \"val/same_genus\": 114}",
-        "recorded_inference_seconds": 482.964,
-        "evidence_identity": "10d8a5a110b4ce9d5df1",
+        "recorded_inference_seconds": 482.351,
+        "evidence_identity": "97515b49bcb5d92c581a",
         "gate_split_policy": "publisher val development; publisher test held-out",
         "cohort_sha256": "22500f59edd3ad1843e5ceae228f768319d75675baa9762d8b665b79bb375198",
         "gate_rule": "95% held-out Wilson bound at the critical count k in 0..n_h where 95% Newcombe (held-out minus development) first shows no regression: wilson(min k: newcombe(k, n_h, s_d, n_d)[1] >= 0, n_h)[0] or wilson(max k: newcombe(k, n_h, s_d, n_d)[0] <= 0, n_h)[1]",
         "gate_development_v6_balanced_wrong_subject": "107/655"
       },
-      "seconds": 506.37
+      "seconds": 506.67
     },
     {
       "check": "danish-roadside-publisher-baseline",
