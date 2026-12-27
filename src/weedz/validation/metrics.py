@@ -62,11 +62,12 @@ def wilson(successes: int, total: int, z: float = Z_95) -> tuple[float, float]:
 def development_floor(
     successes: int, total: int, held_out_total: int, higher_is_better: bool
 ) -> float | None:
-    """Development Wilson bound widened by the expected held-out interval's distance.
+    """Two-sample Newcombe bound at expected held-out count, widened for whole-CI gates.
 
-    The pass test checks one side (a target needs the held-out *lower* bound to clear
-    it), and Wilson intervals are lopsided near 0 and 1, so the widening uses the
-    distance on that side, not the symmetric half-width.
+    Combine the development Wilson distance and the opposite-side expected held-out
+    Wilson distance in quadrature (Newcombe method 10 at expected count round(p_d*n_h)),
+    then widen by the expected held-out Wilson distance on the tested side because
+    rate() requires the whole held-out interval to clear the target or ceiling.
 
     Only the held-out denominator enters the calculation. Empty development or
     held-out samples cannot establish a regression gate.
@@ -75,13 +76,20 @@ def development_floor(
         raise ValueError("Development gates require valid counts")
     if not total or not held_out_total:
         return None
+    p = successes / total
     low, high = wilson(successes, total)
-    expected_successes = round(successes / total * held_out_total)
+    expected_successes = round(p * held_out_total)
     expected = expected_successes / held_out_total
     expected_low, expected_high = wilson(expected_successes, held_out_total)
     if higher_is_better:
-        return max(0.0, low - (expected - expected_low))
-    return min(1.0, high + (expected_high - expected))
+        return max(
+            0.0,
+            p - math.hypot(p - low, expected_high - expected) - (expected - expected_low),
+        )
+    return min(
+        1.0,
+        p + math.hypot(high - p, expected - expected_low) + (expected_high - expected),
+    )
 
 
 def newcombe(

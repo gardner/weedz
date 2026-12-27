@@ -8,7 +8,12 @@ from weedz.validation.metrics import Rate, development_floor, direction, rate
 from weedz.validation.splits import split_of
 
 type Configuration = dict[str, str | int | float | bool]
-RULE = "95% development Wilson bound widened by expected held-out Wilson half-width"
+RULE = (
+    "95% two-sample Newcombe bound at expected held-out count round(p_d*n_h), "
+    "widened by expected held-out one-sided Wilson margin: "
+    "max(0, p_d - hypot(p_d - L_d, U_e - e) - (e - L_e)) or "
+    "min(1, p_d + hypot(U_d - p_d, e - L_e) + (U_e - e))"
+)
 
 
 def cohort_sha256(items: Iterable[tuple[str, str]]) -> str:

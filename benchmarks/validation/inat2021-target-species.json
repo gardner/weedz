@@ -1156,7 +1156,7 @@
       "value": 0.5625,
       "low": 0.331785563988119,
       "high": 0.7690134759450765,
-      "target": 0.04798766062739651,
+      "target": 0.0,
       "ceiling": null,
       "passed": true,
       "higher_is_better": true
@@ -1208,7 +1208,7 @@
       "value": 0.625,
       "low": 0.38641040545502714,
       "high": 0.8151876744113636,
-      "target": 0.28151888451425566,
+      "target": 0.25464552865929246,
       "ceiling": null,
       "passed": true,
       "higher_is_better": true
@@ -1221,7 +1221,7 @@
       "value": 0.625,
       "low": 0.38641040545502714,
       "high": 0.8151876744113636,
-      "target": 0.21005271504847478,
+      "target": 0.15906758087707473,
       "ceiling": null,
       "passed": true,
       "higher_is_better": true
@@ -1771,7 +1771,7 @@
     "local_agreement": "winning PlantCLEF tile and best BioCLIP target on the same crop",
     "wrong_subject_cue_ceiling": 0.01,
     "worst_species_budget_per_method": 15,
-    "gate_rule": "95% development Wilson bound widened by expected held-out Wilson half-width",
+    "gate_rule": "95% two-sample Newcombe bound at expected held-out count round(p_d*n_h), widened by expected held-out one-sided Wilson margin: max(0, p_d - hypot(p_d - L_d, U_e - e) - (e - L_e)) or min(1, p_d + hypot(U_d - p_d, e - L_e) + (U_e - e))",
     "gate_development_plantclef_top1_recall": "7/14",
     "gate_development_pilot_cue_recall": "11/14",
     "gate_development_local_cue_recall": "10/14",

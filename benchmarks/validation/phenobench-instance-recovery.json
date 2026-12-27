@@ -766,7 +766,7 @@
       "value": 0.6868250539956804,
       "low": 0.6431889435502727,
       "high": 0.7273865414056306,
-      "target": 0.46126037145192833,
+      "target": 0.44416916492318764,
       "ceiling": null,
       "passed": true,
       "higher_is_better": true
@@ -1124,7 +1124,7 @@
     "image_limit": "none",
     "cohort_sha256": "2b15e29bdb1ac8354e193296da6a2a0f556aba1d5a1cf5bd1fbd2e7e11376631",
     "gate_split_policy": "split_of(source_id); pooled validation rows are diagnostic",
-    "gate_rule": "95% development Wilson bound widened by expected held-out Wilson half-width",
+    "gate_rule": "95% two-sample Newcombe bound at expected held-out count round(p_d*n_h), widened by expected held-out one-sided Wilson margin: max(0, p_d - hypot(p_d - L_d, U_e - e) - (e - L_e)) or min(1, p_d + hypot(U_d - p_d, e - L_e) + (U_e - e))",
     "gate_development_foreground_half_covered": "30/30",
     "gate_development_instance_recall": "217/390",
     "sam3_max_side": 1024,
