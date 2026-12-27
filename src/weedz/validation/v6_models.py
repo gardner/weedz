@@ -59,16 +59,24 @@ class V6Evidence(BaseModel):
     v6b_tiers: dict[str, str]
     ensemble_probs: dict[str, float]
     ensemble_tiers: dict[str, str]
+    v6a_exceedance: dict[str, float] = Field(default_factory=dict)
+    v6b_exceedance: dict[str, float] = Field(default_factory=dict)
+    ensemble_exceedance: dict[str, float] = Field(default_factory=dict)
     inference_seconds: float = Field(default=0.0, ge=0, allow_inf_nan=False)
 
     def ranked_watchlist(self, source: str = "ensemble") -> tuple[str, ...]:
-        probs = getattr(self, f"{source}_probs")
-        tiers = getattr(self, f"{source}_tiers")
+        probs: dict[str, float] = getattr(self, f"{source}_probs")
+        tiers: dict[str, str] = getattr(self, f"{source}_tiers")
+        exc: dict[str, float] = getattr(self, f"{source}_exceedance")
         tier_rank = {"below_threshold": 0, "balanced": 1, "high_precision": 2}
         ordered = sorted(
             probs,
-            key=lambda sp: (tier_rank.get(tiers.get(sp, "below_threshold"), 0), probs[sp], sp),
-            reverse=True,
+            key=lambda sp: (
+                -tier_rank.get(tiers.get(sp, "below_threshold"), 0),
+                -exc.get(sp, probs[sp]),
+                -probs[sp],
+                sp,
+            ),
         )
         return tuple(ordered)
 
@@ -128,17 +136,18 @@ def _load_detector(model_dir: Path, device: str) -> PatchMilDetector:
     return PatchMilDetector.from_saved(model_dir, vit=vit, device=device)
 
 
-def _ensemble_tier(
+def _ensemble_tier_and_exc(
     species: str,
     prob: float,
     det_a: PatchMilDetector,
     det_b: PatchMilDetector,
-) -> str:
+) -> tuple[str, float]:
     cal_a, cal_b = det_a.calibration, det_b.calibration
     if cal_a is None or cal_b is None:
-        if prob > 0.75:
-            return "high_precision"
-        return "balanced" if prob > 0.50 else "below_threshold"
+        tier = (
+            "high_precision" if prob > 0.75 else ("balanced" if prob > 0.50 else "below_threshold")
+        )
+        return tier, round(prob, 5)
     hp = (
         WEIGHT_A * cal_a.high_precision_thresholds[species]
         + WEIGHT_B * cal_b.high_precision_thresholds[species]
@@ -147,24 +156,27 @@ def _ensemble_tier(
         WEIGHT_A * cal_a.balanced_thresholds[species]
         + WEIGHT_B * cal_b.balanced_thresholds[species]
     )
+    exc = round(prob / max(1e-5, hp), 5)
     if prob > max(1e-5, hp):
-        return "high_precision"
+        return "high_precision", exc
     if prob > max(1e-5, bal):
-        return "balanced"
-    return "below_threshold"
+        return "balanced", exc
+    return "below_threshold", exc
 
 
-def _extract_probs_and_tiers(
+def _extract_probs_tiers_exc(
     result: dict, screener: CascadeScreener
-) -> tuple[dict[str, float], dict[str, str]]:
+) -> tuple[dict[str, float], dict[str, str], dict[str, float]]:
     probs: dict[str, float] = {}
     tiers: dict[str, str] = {}
+    exc: dict[str, float] = {}
     for entry in result["top_watchlist"]:
         sp = str(entry["species"])
         p = float(entry["probability"])
         probs[sp] = round(p, 5)
         tiers[sp] = screener._alert_tier(sp, p)
-    return probs, tiers
+        exc[sp] = round(screener._exceedance_ratio(sp, p), 5)
+    return probs, tiers, exc
 
 
 def load_v6_predictor(
@@ -188,14 +200,15 @@ def load_v6_predictor(
         t0 = time.monotonic()
         res_a = scr_a.screen_file(path, force_deep=force_deep, top_k=len(NZ_15_WATCHLIST))
         res_b = scr_b.screen_file(path, force_deep=force_deep, top_k=len(NZ_15_WATCHLIST))
-        pa, ta = _extract_probs_and_tiers(res_a, scr_a)
-        pb, tb = _extract_probs_and_tiers(res_b, scr_b)
+        pa, ta, ea = _extract_probs_tiers_exc(res_a, scr_a)
+        pb, tb, eb = _extract_probs_tiers_exc(res_b, scr_b)
         pe: dict[str, float] = {}
         te: dict[str, str] = {}
+        ee: dict[str, float] = {}
         for sp in NZ_15_WATCHLIST:
             blended = round(WEIGHT_A * pa.get(sp, 0.0) + WEIGHT_B * pb.get(sp, 0.0), 5)
             pe[sp] = blended
-            te[sp] = _ensemble_tier(sp, blended, det_a, det_b)
+            te[sp], ee[sp] = _ensemble_tier_and_exc(sp, blended, det_a, det_b)
         return V6Evidence(
             v6a_probs=pa,
             v6a_tiers=ta,
@@ -203,6 +216,9 @@ def load_v6_predictor(
             v6b_tiers=tb,
             ensemble_probs=pe,
             ensemble_tiers=te,
+            v6a_exceedance=ea,
+            v6b_exceedance=eb,
+            ensemble_exceedance=ee,
             inference_seconds=round(time.monotonic() - t0, 6),
         )
 

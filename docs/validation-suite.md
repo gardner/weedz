@@ -98,7 +98,7 @@ uv run main.py validate compare benchmarks/validation/scorecard.json \
   benchmarks/validation/scorecard.json
 ```
 
-This exits 0 across 1,514 metrics: **1,358 no clear change** and 156 unmeasured.
+This exits 0 across 2,173 metrics: **2,002 no clear change** and 171 unmeasured.
 Metrics unmeasured in both runs are listed last.
 SegFormer's Open Images recall is 1,433/1,500 each: difference 0.0 points (95% CI −1.5 to +1.5).
 
@@ -165,6 +165,11 @@ and gate from the latest full runs.
 | Species identification | `imageweeds-species` | ImageWeeds v2 primary138 | Measured · **pass** (2/2 gates) · held-out conditional top-1 17/166 (10.2%, 6.5–15.8%); five-slot pairs 8/153 (5.2%, 2.7–10.0%) |
 | Region proposals | `phenobench-instance-recovery` | PhenoBench development64 | Measured · **pass** (2/2 gates) · held-out instance recovery 318/463 (68.7%, 64.3–72.7%) |
 | Region proposals | `cwfid-mask-coverage` | CWFID publisher test, excluding 028 | Measured · **pass** · ≥90% of assessed positive pixels covered in 20/20 photos (100%, 83.9–100%) |
+| Species identification, v6 Cascade | `plantclef2024-v6-target-species` | PlantCLEF 2024 training set's own validation/test split | Measured · **pass** (2/2 gates) · test balanced/high-precision recall 26/30 (86.7%, 70.3–94.7%), 8/10 pampas, 0/20 *Cytisus* confusion |
+| Target false alarms, v6 Cascade | `plantclef2024-v6-target-false-alarms` | PlantCLEF 2024 validation/test non-target cohort | Measured · **pass** on val-learned balanced ceiling (19.3% ≤ 27.1%); high-precision 0/20 lookalike and 1/240 (0.42%) test unrelated plants, 78.5% on non-NZ European congenerics |
+| Whole-photo species list, v6 zero-shot | `danish-roadside-v6-watchlist` | Danish roadside | Measured · held-out recall 189/227 (83.3% balanced, 91.3% *Cytisus*, 63.6% *Lupinus* vs 0.9% baseline); `v6b` 15/483 (3.1%) `7_no_species` false alarms |
+| Region proposals, v6 Patch-MIL + SAM 2.1 | `imageweeds-v6-region-recovery` | ImageWeeds v2 primary138 | Measured · comparison, ungated (dev-fitted Patch-MIL) · held-out peak-in-box 69/327 (21.1%), SAM 2.1 box recall 47/327 (14.4%) with 0 training boxes |
+| Species identification, v6 Patch-MIL | `imageweeds-v6-species` | ImageWeeds v2 primary138 | Measured · comparison, ungated (dev-fitted Patch-MIL) · held-out conditional top-1 38/47 (80.9%), localized ID 38/327 (11.6%), balanced species recall 134/153 (87.6%) |
 
 ### What this showed
 
@@ -697,3 +702,89 @@ evidence; the other full runs reused smoke predictions and computed the remainin
 photos. Times include archive and checkpoint verification; CWFID's full
 replay reused all 59 smoke predictions (20 test plus 39 development photos).
 All four `--limit 50` smoke commands completed successfully.
+
+### v6 Cascade and Patch-MIL checks
+
+Five checks evaluate the `v6` Patch-MIL cascade (`CascadeScreener`,
+`PatchMilDetector` and `ContextVerifierHead`) and point-seeded `SAM 2.1 Hiera tiny`
+against the frozen baseline cohorts ([#190](https://github.com/gardner/weedz/issues/190)):
+
+| Cohort (shared `cohort_sha256` where applicable) | Metric | November baseline | `v6` result | Δ (95% Newcombe CI, pp) |
+| --- | --- | --- | --- | --- |
+| PlantCLEF 2024 `test` (`05e2dc32…`) | Target recall (`v6_high_precision` vs `local_cue`) | 11/30 (36.7%) | 26/30 (86.7%) | **+50.0 (+25.8 to +66.8)** |
+| PlantCLEF 2024 `test` (`05e2dc32…`) | Target recall (`v6_high_precision` vs `pilot_cue`) | 16/30 (53.3%) | 26/30 (86.7%) | **+33.3 (+10.2 to +52.3)** |
+| PlantCLEF 2024 `test` (`05e2dc32…`) | *Cortaderia selloana* recall (`v6_high_precision` vs `local_cue`) | 1/10 (10.0%) | 8/10 (80.0%) | **+70.0 (+26.6 to +86.5)** |
+| Danish roadside `held-out` (`test`) | *Cytisus scoparius* recall (`v6_balanced` vs `tiles_top5`) | 2/161 (1.2%) | 147/161 (91.3%) | **+90.1 (+83.8 to +93.6)** |
+| Danish roadside `held-out` (`test`) | *Lupinus polyphyllus* recall (`v6_balanced` vs `tiles_top5`) | 0/66 (0.0%) | 42/66 (63.6%) | **+63.6 (+50.4 to +74.2)** |
+| ImageWeeds `held-out` (`e194b52f…`) | `conditional_top1` | 17/166 (10.2%) | 38/47 (80.9%) | **+70.6 (+56.1 to +80.1)** |
+| ImageWeeds `held-out` (`e194b52f…`) | `localized_and_identified` | 17/327 (5.2%) | 38/327 (11.6%) | **+6.4 (+2.2 to +10.8)** |
+| ImageWeeds `held-out` (`e194b52f…`) | Image-species recall (`v6_high_precision` vs 5-slot `max_score`) | 8/153 (5.2%) | 59/153 (38.6%) | **+33.3 (+24.6 to +41.6)** |
+| ImageWeeds `held-out` (`e194b52f…`) | Image-species recall (`v6_balanced` vs 5-slot `max_score`) | 8/153 (5.2%) | 134/153 (87.6%) | **+82.4 (+74.6 to +87.4)** |
+
+Key findings from the `v6` checks:
+
+- **PlantCLEF 2024 targets and non-targets:** `plantclef2024-v6-target-species`
+  passes both `val`-derived gates on `test` (`26/30` at balanced and
+  high-precision; `27/30` on `v6b`), with `0/20` lookalike confusion on
+  *Cytisus scoparius*. On `plantclef2024-v6-target-false-alarms` (`1,234`
+  non-target subjects deliberately enriched with all `214` same-genus subjects),
+  high-precision wrong-subject alarms are `0/20` (`0.0%`) on lookalikes and
+  `1/240` (`0.42%`, `3/500 = 0.60%` pooled) on unrelated `other_plants`, while
+  non-NZ European congenerics absent from `NZ_65_CLASSES` (*Ulex minor*,
+  *Ulex parviflorus*, *Ulex gallii*, *Clematis flammula* and *Clematis cirrhosa*)
+  account for `168/184` pooled alarms (`78.5%`). Deployments outside New Zealand
+  must add regional congeneric negative classes.
+  [Species results](../benchmarks/validation/plantclef2024-v6-target-species.json),
+  [false-alarm results](../benchmarks/validation/plantclef2024-v6-target-false-alarms.json)
+- **Danish roadside zero-shot transfer:** Trained only on New Zealand data,
+  `danish-roadside-v6-watchlist` recovers `189/227` (`83.3%`) balanced and
+  `172/227` (`75.8%`) high-precision `held-out` *Cytisus* and *Lupinus*
+  positives (up from `2/227` = `0.9%`). Route differences between `val` (`89.8%`)
+  and `test` (`83.3%`) put the `test` Wilson lower bound `0.9` points below the
+  `val`-derived floor (`77.9%` vs `78.8%`). On `7_no_species` (`483` verified
+  negative `test` frames), `v6b` (`Pl@ntDINO 768px`) triggers on `15/483`
+  (`3.1%`), whereas `v6a` (`PlantCLEF ViT-B/14`) triggers on `99/483` (`20.5%`),
+  lifting the ensemble above the `2%`/`5%` ceilings (`6.6%`/`16.6%`).
+  [Roadside v6 results](../benchmarks/validation/danish-roadside-v6-watchlist.json)
+- **ImageWeeds weak Patch-MIL and point-seeded SAM 2.1:** Fitted strictly on the
+  `71` `development` photos using weak image-level species labels only (`0`
+  human boxes and `0` `held-out` photos), `imageweeds-v6-species` raises
+  `held-out` `conditional_top1` to `38/47` (`80.9%`) and doubles end-to-end
+  `localized_and_identified` to `38/327` (`11.6%`) with at most `48` `SAM 2.1`
+  point-seeded proposals per photo (`0` text prompts). Both ImageWeeds `v6`
+  checks remain ungated comparisons because `development` is in-sample for
+  `v6-patch-mil-dev`.
+  [ImageWeeds v6 regions](../benchmarks/validation/imageweeds-v6-region-recovery.json),
+  [ImageWeeds v6 species](../benchmarks/validation/imageweeds-v6-species.json)
+
+#### Rerun the v6 checks
+
+Link the verified `v6` and `SAM 2.1` checkpoints under `--data-root`:
+
+| Directory | Files |
+| --- | --- |
+| `v6-cascade/models/v6a-vitb14/` | `manifest.json`, `weights.pt` (`nz-v6a-clean-vitb14-65cls`) |
+| `v6-cascade/models/v6b-plantdino/` | `manifest.json`, `weights.pt` (`nz-v6b-plantdino-768px-65cls`) |
+| `v6-cascade/models/siglip2-verifier/` | `head.pt`, `siglip2-so400m-patch14-384.safetensors` |
+| `imageweeds/models/v6-patch-mil-dev/` | `manifest.json`, `weights.pt` (development-only ImageWeeds `PatchMilDetector`) |
+| `imageweeds/models/` | `sam2.1_hiera_tiny.pt` |
+
+Run all five checks with the CUDA 13.2 `SAM 2.1` environment:
+
+```sh
+export PY_CUDA="$HOME/.cache/weedz-segmentation/runtime/.venv/bin/python"
+export PYTHONPATH="$PWD/src:$HOME/.cache/weedz-segmentation/runtime/.venv/lib/python3.12/site-packages:$PWD/.venv/lib/python3.12/site-packages"
+for check in \
+  plantclef2024-v6-target-species \
+  plantclef2024-v6-target-false-alarms \
+  danish-roadside-v6-watchlist \
+  imageweeds-v6-region-recovery \
+  imageweeds-v6-species
+do
+  CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
+    "$PY_CUDA" main.py validate run "$check" \
+    --data-root "$DATA_ROOT" --device cuda:0 --output benchmarks/validation
+done
+uv run main.py validate scorecard benchmarks/validation/*.json \
+  --output benchmarks/validation/scorecard.json --markdown benchmarks/validation/scorecard.md
+```

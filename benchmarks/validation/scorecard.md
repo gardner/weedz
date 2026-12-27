@@ -5,9 +5,9 @@
 | Stage | Checks | Gated passing | Gated failing | Gated unmeasured |
 | --- | ---: | ---: | ---: | ---: |
 | plant-presence | 2 | 6 | 28 | 6 |
-| region-proposals | 6 | 9 | 0 | 0 |
-| species-identification | 5 | 12 | 1 | 0 |
-| target-false-alarms | 2 | 5 | 3 | 0 |
+| region-proposals | 6 | 7 | 0 | 0 |
+| species-identification | 5 | 10 | 0 | 0 |
+| target-false-alarms | 3 | 6 | 7 | 0 |
 | whole-photo-species | 3 | 1 | 4 | 0 |
 
 ## Headline gates
@@ -32,16 +32,11 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | region-proposals | cocostuff-vegetation-proposals | component_iou_recall | all | 280/4638 | 6.0% (5.4–6.8%) | pass (≥ 5%) |
 | region-proposals | cwfid-mask-coverage | foreground_90pct_covered | all | 20/20 | 100.0% (83.9–100.0%) | pass (≥ 58%) |
 | region-proposals | imageweeds-region-recovery | box_recall | held-out | 166/327 | 50.8% (45.4–56.1%) | pass (≥ 44%) |
-| region-proposals | imageweeds-v6-region-recovery | peak_in_box_recall | held-out | 69/327 | 21.1% (17.0–25.8%) | pass (≥ 14%) |
-| region-proposals | imageweeds-v6-region-recovery | sam2_box_recall | held-out | 47/327 | 14.4% (11.0–18.6%) | pass (≥ 7%) |
 | region-proposals | openimages-plant-boxes | sam3_box_recall | all | 1155/2949 | 39.2% (37.4–40.9%) | pass (≥ 37%) |
 | region-proposals | phenobench-instance-recovery | foreground_half_covered | held-out | 34/34 | 100.0% (89.8–100.0%) | pass (≥ 73%) |
 | region-proposals | phenobench-instance-recovery | instance_recall | held-out | 318/463 | 68.7% (64.3–72.7%) | pass (≥ 45%) |
 | species-identification | imageweeds-species | conditional_top1 | held-out | 17/166 | 10.2% (6.5–15.8%) | pass (≥ 6%) |
 | species-identification | imageweeds-species | image_species_max_score_at5 | held-out | 8/153 | 5.2% (2.7–10.0%) | pass (≥ 2%) |
-| species-identification | imageweeds-v6-species | conditional_top1 | held-out | 38/47 | 80.9% (67.5–89.6%) | pass (≥ 45%) |
-| species-identification | imageweeds-v6-species | image_species_balanced_recall | held-out | 134/153 | 87.6% (81.4–91.9%) | fail (≥ 87%) |
-| species-identification | imageweeds-v6-species | image_species_max_score_at5 | held-out | 153/153 | 100.0% (97.6–100.0%) | pass (≥ 93%) |
 | species-identification | inat2021-target-species | plantclef_top1_recall | held-out | 9/16 | 56.2% (33.2–76.9%) | pass (≥ 7%) |
 | species-identification | inat2021-target-species | pilot_cue_recall | held-out | 10/16 | 62.5% (38.6–81.5%) | pass (≥ 23%) |
 | species-identification | inat2021-target-species | local_cue_recall | held-out | 10/16 | 62.5% (38.6–81.5%) | pass (≥ 18%) |
@@ -54,6 +49,8 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | target-false-alarms | inat2021-target-false-alarms | local_cue_wrong_subject | all | 107/42680 | 0.3% (0.2–0.3%) | pass (≤ 1%) |
 | target-false-alarms | plantclef2024-target-false-alarms | pilot_cue_wrong_subject | all | 49/20503 | 0.2% (0.2–0.3%) | pass (≤ 1%) |
 | target-false-alarms | plantclef2024-target-false-alarms | local_cue_wrong_subject | all | 223/20503 | 1.1% (1.0–1.2%) | fail (≤ 1%) |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | v6_high_precision_wrong_subject | all | 184/1234 | 14.9% (13.0–17.0%) | fail (≤ 1%) |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | v6_balanced_wrong_subject | test | 112/579 | 19.3% (16.3–22.8%) | pass (≤ 27%) |
 | whole-photo-species | danish-roadside-species | tiles_top5_recall | held-out | 133/1145 | 11.6% (9.9–13.6%) | pass (≥ 5%) |
 | whole-photo-species | danish-roadside-v6-watchlist | v6_balanced_recall | held-out | 189/227 | 83.3% (77.9–87.6%) | fail (≥ 79%) |
 | whole-photo-species | danish-roadside-v6-watchlist | v6_high_precision_recall | held-out | 172/227 | 75.8% (69.8–80.9%) | fail (≥ 73%) |
@@ -234,7 +231,7 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/taxon:Ambrosia artemisiifolia | 20/95 | 21.1% (14.1–30.3%) | — |
 | region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/taxon:Bassia scoparia | 7/66 | 10.6% (5.2–20.3%) | — |
 | region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/taxon:Erigeron canadensis | 2/51 | 3.9% (1.1–13.2%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out | 69/327 | 21.1% (17.0–25.8%) | pass (≥ 14%) |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out | 69/327 | 21.1% (17.0–25.8%) | — |
 | region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/crop:maize | 32/180 | 17.8% (12.9–24.0%) | — |
 | region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/crop:soybean | 37/147 | 25.2% (18.8–32.8%) | — |
 | region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/taxon:Amaranthus retroflexus | 14/46 | 30.4% (19.1–44.8%) | — |
@@ -242,7 +239,7 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/taxon:Ambrosia artemisiifolia | 24/81 | 29.6% (20.8–40.3%) | — |
 | region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/taxon:Bassia scoparia | 19/76 | 25.0% (16.6–35.8%) | — |
 | region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/taxon:Erigeron canadensis | 2/57 | 3.5% (1.0–11.9%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out | 47/327 | 14.4% (11.0–18.6%) | pass (≥ 7%) |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out | 47/327 | 14.4% (11.0–18.6%) | — |
 | region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/crop:maize | 21/180 | 11.7% (7.8–17.2%) | — |
 | region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/crop:soybean | 26/147 | 17.7% (12.4–24.7%) | — |
 | region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/taxon:Amaranthus retroflexus | 10/46 | 21.7% (12.3–35.6%) | — |
@@ -503,14 +500,6 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | taxon:Ambrosia artemisiifolia | 37/38 | 97.4% (86.5–99.5%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | taxon:Bassia scoparia | 13/20 | 65.0% (43.3–81.9%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | taxon:Erigeron canadensis | 2/3 | 66.7% (20.8–93.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | all | 92/92 | 100.0% (96.0–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | crop:maize | 59/59 | 100.0% (93.9–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | crop:soybean | 33/33 | 100.0% (89.6–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | taxon:Amaranthus retroflexus | 20/20 | 100.0% (83.9–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | taxon:Amaranthus tuberculatus | 11/11 | 100.0% (74.1–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | taxon:Ambrosia artemisiifolia | 38/38 | 100.0% (90.8–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | taxon:Bassia scoparia | 20/20 | 100.0% (83.9–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | taxon:Erigeron canadensis | 3/3 | 100.0% (43.9–100.0%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | all | 144/387 | 37.2% (32.5–42.1%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | crop:maize | 91/211 | 43.1% (36.6–49.9%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | crop:soybean | 53/176 | 30.1% (23.8–37.3%) | — |
@@ -527,14 +516,30 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | taxon:Ambrosia artemisiifolia | 69/72 | 95.8% (88.5–98.6%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | taxon:Bassia scoparia | 67/68 | 98.5% (92.1–99.7%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | taxon:Erigeron canadensis | 64/65 | 98.5% (91.8–99.7%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | all | 303/303 | 100.0% (98.7–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | crop:maize | 194/194 | 100.0% (98.1–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | crop:soybean | 109/109 | 100.0% (96.6–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | taxon:Amaranthus retroflexus | 48/48 | 100.0% (92.6–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | taxon:Amaranthus tuberculatus | 50/50 | 100.0% (92.9–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | taxon:Ambrosia artemisiifolia | 72/72 | 100.0% (94.9–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | taxon:Bassia scoparia | 68/68 | 100.0% (94.7–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | taxon:Erigeron canadensis | 65/65 | 100.0% (94.4–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | all | 19/387 | 4.9% (3.2–7.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | crop:maize | 13/211 | 6.2% (3.6–10.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | crop:soybean | 6/176 | 3.4% (1.6–7.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | taxon:Amaranthus retroflexus | 3/90 | 3.3% (1.1–9.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | taxon:Amaranthus tuberculatus | 2/88 | 2.3% (0.6–7.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | taxon:Ambrosia artemisiifolia | 7/66 | 10.6% (5.2–20.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | taxon:Bassia scoparia | 5/70 | 7.1% (3.1–15.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | taxon:Erigeron canadensis | 2/73 | 2.7% (0.8–9.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | all | 162/303 | 53.5% (47.8–59.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | crop:maize | 108/194 | 55.7% (48.6–62.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | crop:soybean | 54/109 | 49.5% (40.3–58.8%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | taxon:Amaranthus retroflexus | 21/48 | 43.8% (30.7–57.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | taxon:Amaranthus tuberculatus | 37/50 | 74.0% (60.4–84.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | taxon:Ambrosia artemisiifolia | 35/72 | 48.6% (37.4–59.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | taxon:Bassia scoparia | 36/68 | 52.9% (41.2–64.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | taxon:Erigeron canadensis | 33/65 | 50.8% (38.9–62.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | all | 120/303 | 39.6% (34.3–45.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | crop:maize | 72/194 | 37.1% (30.6–44.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | crop:soybean | 48/109 | 44.0% (35.1–53.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | taxon:Amaranthus retroflexus | 7/48 | 14.6% (7.2–27.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | taxon:Amaranthus tuberculatus | 26/50 | 52.0% (38.5–65.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | taxon:Ambrosia artemisiifolia | 44/72 | 61.1% (49.6–71.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | taxon:Bassia scoparia | 10/68 | 14.7% (8.2–25.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | taxon:Erigeron canadensis | 33/65 | 50.8% (38.9–62.5%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | all | 73/645 | 11.3% (9.1–14.0%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | crop:maize | 45/417 | 10.8% (8.2–14.1%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | crop:soybean | 28/228 | 12.3% (8.6–17.2%) | — |
@@ -551,14 +556,6 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/taxon:Ambrosia artemisiifolia | 20/20 | 100.0% (83.9–100.0%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/taxon:Bassia scoparia | 3/7 | 42.9% (15.8–75.0%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/taxon:Erigeron canadensis | 2/2 | 100.0% (34.2–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development | 45/45 | 100.0% (92.1–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development/crop:maize | 38/38 | 100.0% (90.8–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development/crop:soybean | 7/7 | 100.0% (64.6–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development/taxon:Amaranthus retroflexus | 10/10 | 100.0% (72.2–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development/taxon:Amaranthus tuberculatus | 6/6 | 100.0% (61.0–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development/taxon:Ambrosia artemisiifolia | 20/20 | 100.0% (83.9–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development/taxon:Bassia scoparia | 7/7 | 100.0% (64.6–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development/taxon:Erigeron canadensis | 2/2 | 100.0% (34.2–100.0%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development | 67/205 | 32.7% (26.6–39.4%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/crop:maize | 52/138 | 37.7% (30.0–46.0%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/crop:soybean | 15/67 | 22.4% (14.1–33.7%) | — |
@@ -575,14 +572,30 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/taxon:Ambrosia artemisiifolia | 39/39 | 100.0% (91.0–100.0%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/taxon:Bassia scoparia | 31/31 | 100.0% (89.0–100.0%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/taxon:Erigeron canadensis | 32/32 | 100.0% (89.3–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development | 150/150 | 100.0% (97.5–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development/crop:maize | 112/112 | 100.0% (96.7–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development/crop:soybean | 38/38 | 100.0% (90.8–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development/taxon:Amaranthus retroflexus | 24/24 | 100.0% (86.2–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development/taxon:Amaranthus tuberculatus | 24/24 | 100.0% (86.2–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development/taxon:Ambrosia artemisiifolia | 39/39 | 100.0% (91.0–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development/taxon:Bassia scoparia | 31/31 | 100.0% (89.0–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development/taxon:Erigeron canadensis | 32/32 | 100.0% (89.3–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development | 7/205 | 3.4% (1.7–6.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development/crop:maize | 7/138 | 5.1% (2.5–10.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development/crop:soybean | 0/67 | 0.0% (0.0–5.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development/taxon:Amaranthus retroflexus | 2/47 | 4.3% (1.2–14.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development/taxon:Amaranthus tuberculatus | 0/47 | 0.0% (0.0–7.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development/taxon:Ambrosia artemisiifolia | 2/32 | 6.2% (1.7–20.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development/taxon:Bassia scoparia | 2/40 | 5.0% (1.4–16.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development/taxon:Erigeron canadensis | 1/39 | 2.6% (0.5–13.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development | 103/150 | 68.7% (60.9–75.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development/crop:maize | 73/112 | 65.2% (56.0–73.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development/crop:soybean | 30/38 | 78.9% (63.7–88.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development/taxon:Amaranthus retroflexus | 16/24 | 66.7% (46.7–82.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development/taxon:Amaranthus tuberculatus | 21/24 | 87.5% (69.0–95.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development/taxon:Ambrosia artemisiifolia | 22/39 | 56.4% (41.0–70.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development/taxon:Bassia scoparia | 22/31 | 71.0% (53.4–83.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development/taxon:Erigeron canadensis | 22/32 | 68.8% (51.4–82.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development | 66/150 | 44.0% (36.3–52.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development/crop:maize | 45/112 | 40.2% (31.6–49.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development/crop:soybean | 21/38 | 55.3% (39.7–69.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development/taxon:Amaranthus retroflexus | 4/24 | 16.7% (6.7–35.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development/taxon:Amaranthus tuberculatus | 14/24 | 58.3% (38.8–75.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development/taxon:Ambrosia artemisiifolia | 24/39 | 61.5% (45.9–75.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development/taxon:Bassia scoparia | 5/31 | 16.1% (7.1–32.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development/taxon:Erigeron canadensis | 19/32 | 59.4% (42.3–74.5%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development | 35/318 | 11.0% (8.0–14.9%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/crop:maize | 29/237 | 12.2% (8.7–17.0%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/crop:soybean | 6/81 | 7.4% (3.4–15.2%) | — |
@@ -591,7 +604,7 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/taxon:Ambrosia artemisiifolia | 20/95 | 21.1% (14.1–30.3%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/taxon:Bassia scoparia | 3/66 | 4.5% (1.6–12.5%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/taxon:Erigeron canadensis | 2/51 | 3.9% (1.1–13.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out | 38/47 | 80.9% (67.5–89.6%) | pass (≥ 45%) |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out | 38/47 | 80.9% (67.5–89.6%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/crop:maize | 16/21 | 76.2% (54.9–89.4%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/crop:soybean | 22/26 | 84.6% (66.5–93.8%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/taxon:Amaranthus retroflexus | 8/10 | 80.0% (49.0–94.3%) | — |
@@ -599,14 +612,6 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/taxon:Ambrosia artemisiifolia | 17/18 | 94.4% (74.2–99.0%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/taxon:Bassia scoparia | 10/13 | 76.9% (49.7–91.8%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/taxon:Erigeron canadensis | 0/1 | 0.0% (0.0–79.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out | 47/47 | 100.0% (92.4–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out/crop:maize | 21/21 | 100.0% (84.5–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out/crop:soybean | 26/26 | 100.0% (87.1–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out/taxon:Amaranthus retroflexus | 10/10 | 100.0% (72.2–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out/taxon:Amaranthus tuberculatus | 5/5 | 100.0% (56.6–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out/taxon:Ambrosia artemisiifolia | 18/18 | 100.0% (82.4–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out/taxon:Bassia scoparia | 13/13 | 100.0% (77.2–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out/taxon:Erigeron canadensis | 1/1 | 100.0% (20.7–100.0%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out | 77/182 | 42.3% (35.4–49.6%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/crop:maize | 39/73 | 53.4% (42.1–64.4%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/crop:soybean | 38/109 | 34.9% (26.6–44.2%) | — |
@@ -615,7 +620,7 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/taxon:Ambrosia artemisiifolia | 13/34 | 38.2% (23.9–55.0%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/taxon:Bassia scoparia | 27/30 | 90.0% (74.4–96.5%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/taxon:Erigeron canadensis | 17/34 | 50.0% (34.1–65.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out | 134/153 | 87.6% (81.4–91.9%) | fail (≥ 87%) |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out | 134/153 | 87.6% (81.4–91.9%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/crop:maize | 75/82 | 91.5% (83.4–95.8%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/crop:soybean | 59/71 | 83.1% (72.7–90.1%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/taxon:Amaranthus retroflexus | 20/24 | 83.3% (64.1–93.3%) | — |
@@ -623,14 +628,30 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/taxon:Ambrosia artemisiifolia | 30/33 | 90.9% (76.4–96.9%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/taxon:Bassia scoparia | 36/37 | 97.3% (86.2–99.5%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/taxon:Erigeron canadensis | 32/33 | 97.0% (84.7–99.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out | 153/153 | 100.0% (97.6–100.0%) | pass (≥ 93%) |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out/crop:maize | 82/82 | 100.0% (95.5–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out/crop:soybean | 71/71 | 100.0% (94.9–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out/taxon:Amaranthus retroflexus | 24/24 | 100.0% (86.2–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out/taxon:Amaranthus tuberculatus | 26/26 | 100.0% (87.1–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out/taxon:Ambrosia artemisiifolia | 33/33 | 100.0% (89.6–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out/taxon:Bassia scoparia | 37/37 | 100.0% (90.6–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out/taxon:Erigeron canadensis | 33/33 | 100.0% (89.6–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out | 12/182 | 6.6% (3.8–11.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out/crop:maize | 6/73 | 8.2% (3.8–16.8%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out/crop:soybean | 6/109 | 5.5% (2.5–11.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out/taxon:Amaranthus retroflexus | 1/43 | 2.3% (0.4–12.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out/taxon:Amaranthus tuberculatus | 2/41 | 4.9% (1.3–16.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out/taxon:Ambrosia artemisiifolia | 5/34 | 14.7% (6.4–30.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out/taxon:Bassia scoparia | 3/30 | 10.0% (3.5–25.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out/taxon:Erigeron canadensis | 1/34 | 2.9% (0.5–14.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out | 59/153 | 38.6% (31.2–46.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out/crop:maize | 35/82 | 42.7% (32.5–53.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out/crop:soybean | 24/71 | 33.8% (23.9–45.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out/taxon:Amaranthus retroflexus | 5/24 | 20.8% (9.2–40.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out/taxon:Amaranthus tuberculatus | 16/26 | 61.5% (42.5–77.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out/taxon:Ambrosia artemisiifolia | 13/33 | 39.4% (24.7–56.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out/taxon:Bassia scoparia | 14/37 | 37.8% (24.1–53.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out/taxon:Erigeron canadensis | 11/33 | 33.3% (19.8–50.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out | 54/153 | 35.3% (28.2–43.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out/crop:maize | 27/82 | 32.9% (23.7–43.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out/crop:soybean | 27/71 | 38.0% (27.6–49.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out/taxon:Amaranthus retroflexus | 3/24 | 12.5% (4.3–31.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out/taxon:Amaranthus tuberculatus | 12/26 | 46.2% (28.8–64.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out/taxon:Ambrosia artemisiifolia | 20/33 | 60.6% (43.7–75.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out/taxon:Bassia scoparia | 5/37 | 13.5% (5.9–28.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out/taxon:Erigeron canadensis | 14/33 | 42.4% (27.2–59.2%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out | 38/327 | 11.6% (8.6–15.5%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/crop:maize | 16/180 | 8.9% (5.5–14.0%) | — |
 | species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/crop:soybean | 22/147 | 15.0% (10.1–21.6%) | — |
@@ -1228,6 +1249,246 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | target-false-alarms | plantclef2024-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | local_cue_worst_species | test/Clematis viticella | 2/10 | 20.0% (5.7–51.0%) | — |
 | target-false-alarms | plantclef2024-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | local_cue_worst_species | test/Genista scorpius | 2/10 | 20.0% (5.7–51.0%) | — |
 | target-false-alarms | plantclef2024-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | local_cue_worst_species | test/Saccharum spontaneum | 2/10 | 20.0% (5.7–51.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | all | 236/1234 | 19.1% (17.0–21.4%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | lookalike | 0/20 | 0.0% (0.0–16.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | same_genus | 178/214 | 83.2% (77.6–87.6%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | same_family | 37/500 | 7.4% (5.4–10.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | other_plants | 21/500 | 4.2% (2.8–6.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis viticella | 20/20 | 100.0% (83.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex minor | 20/20 | 100.0% (83.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis recta | 19/20 | 95.0% (76.4–99.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex parviflorus | 19/20 | 95.0% (76.4–99.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis alpina | 18/20 | 90.0% (69.9–97.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex gallii | 18/20 | 90.0% (69.9–97.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis flammula | 13/20 | 65.0% (43.3–81.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis orientalis | 12/20 | 60.0% (38.7–78.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex argenteus | 9/9 | 100.0% (70.1–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex australis | 7/7 | 100.0% (64.6–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis cirrhosa | 5/20 | 25.0% (11.2–46.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex densus | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex eriocladus | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex jussiaei | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Bromus benekenii | 2/4 | 50.0% (15.0–85.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | all | 184/1234 | 14.9% (13.0–17.0%) | fail (≤ 1%) |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | lookalike | 0/20 | 0.0% (0.0–16.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | same_genus | 168/214 | 78.5% (72.5–83.5%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | same_family | 13/500 | 2.6% (1.5–4.4%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | other_plants | 3/500 | 0.6% (0.2–1.7%) | fail (≤ 1%) |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex minor | 20/20 | 100.0% (83.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex parviflorus | 19/20 | 95.0% (76.4–99.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis alpina | 18/20 | 90.0% (69.9–97.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis recta | 18/20 | 90.0% (69.9–97.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis viticella | 18/20 | 90.0% (69.9–97.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex gallii | 17/20 | 85.0% (64.0–94.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis flammula | 13/20 | 65.0% (43.3–81.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex argenteus | 9/9 | 100.0% (70.1–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis orientalis | 8/20 | 40.0% (21.9–61.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex australis | 7/7 | 100.0% (64.6–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex densus | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex eriocladus | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis cirrhosa | 3/20 | 15.0% (5.2–36.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex jussiaei | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex canescens | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | all | 233/1234 | 18.9% (16.8–21.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | lookalike | 0/20 | 0.0% (0.0–16.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | same_genus | 162/214 | 75.7% (69.5–81.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | same_family | 44/500 | 8.8% (6.6–11.6%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | other_plants | 27/500 | 5.4% (3.7–7.7%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex minor | 20/20 | 100.0% (83.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex parviflorus | 19/20 | 95.0% (76.4–99.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis viticella | 18/20 | 90.0% (69.9–97.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex gallii | 18/20 | 90.0% (69.9–97.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis alpina | 17/20 | 85.0% (64.0–94.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis recta | 16/20 | 80.0% (58.4–91.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis flammula | 10/20 | 50.0% (29.9–70.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex argenteus | 9/9 | 100.0% (70.1–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex australis | 7/7 | 100.0% (64.6–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis orientalis | 6/20 | 30.0% (14.5–51.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis cirrhosa | 5/20 | 25.0% (11.2–46.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex densus | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex eriocladus | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Bromus benekenii | 3/4 | 75.0% (30.1–95.4%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex jussiaei | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | all | 217/1234 | 17.6% (15.6–19.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | lookalike | 0/20 | 0.0% (0.0–16.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | same_genus | 184/214 | 86.0% (80.7–90.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | same_family | 25/500 | 5.0% (3.4–7.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | other_plants | 8/500 | 1.6% (0.8–3.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Ulex minor | 20/20 | 100.0% (83.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Clematis recta | 19/20 | 95.0% (76.4–99.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Ulex gallii | 19/20 | 95.0% (76.4–99.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Ulex parviflorus | 19/20 | 95.0% (76.4–99.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Clematis alpina | 18/20 | 90.0% (69.9–97.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Clematis viticella | 18/20 | 90.0% (69.9–97.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Clematis flammula | 15/20 | 75.0% (53.1–88.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Clematis orientalis | 15/20 | 75.0% (53.1–88.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Ulex argenteus | 9/9 | 100.0% (70.1–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Clematis cirrhosa | 7/20 | 35.0% (18.1–56.7%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Ulex australis | 7/7 | 100.0% (64.6–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Ulex densus | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Ulex eriocladus | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Ulex jussiaei | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Saccharum spontaneum | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | val | 124/655 | 18.9% (16.1–22.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | val/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | val/same_genus | 94/114 | 82.5% (74.4–88.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | val/same_family | 20/271 | 7.4% (4.8–11.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | val/other_plants | 10/260 | 3.8% (2.1–6.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis viticella | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex parviflorus | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis recta | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex gallii | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis alpina | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis flammula | 6/10 | 60.0% (31.3–83.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex argenteus | 5/5 | 100.0% (56.6–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis cirrhosa | 4/10 | 40.0% (16.8–68.7%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis orientalis | 4/10 | 40.0% (16.8–68.7%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex australis | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex densus | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex eriocladus | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex canescens | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex erinaceus | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | val | 97/655 | 14.8% (12.3–17.7%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | val/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | val/same_genus | 89/114 | 78.1% (69.6–84.7%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | val/same_family | 6/271 | 2.2% (1.0–4.7%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | val/other_plants | 2/260 | 0.8% (0.2–2.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex parviflorus | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis recta | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis viticella | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex gallii | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis alpina | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis flammula | 6/10 | 60.0% (31.3–83.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex argenteus | 5/5 | 100.0% (56.6–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex australis | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex densus | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex eriocladus | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis cirrhosa | 2/10 | 20.0% (5.7–51.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis orientalis | 2/10 | 20.0% (5.7–51.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex canescens | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex erinaceus | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | val | 119/655 | 18.2% (15.4–21.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | val/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | val/same_genus | 86/114 | 75.4% (66.8–82.4%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | val/same_family | 23/271 | 8.5% (5.7–12.4%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | val/other_plants | 10/260 | 3.8% (2.1–6.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex parviflorus | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Clematis recta | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Clematis viticella | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex gallii | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Clematis alpina | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex argenteus | 5/5 | 100.0% (56.6–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Clematis flammula | 4/10 | 40.0% (16.8–68.7%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex australis | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Clematis cirrhosa | 3/10 | 30.0% (10.8–60.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex densus | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex eriocladus | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Bromus benekenii | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex canescens | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex jussiaei | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | val | 119/655 | 18.2% (15.4–21.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | val/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | val/same_genus | 99/114 | 86.8% (79.4–91.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | val/same_family | 13/271 | 4.8% (2.8–8.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | val/other_plants | 7/260 | 2.7% (1.3–5.5%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Ulex gallii | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Ulex parviflorus | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Clematis recta | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Clematis viticella | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Clematis alpina | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Clematis flammula | 7/10 | 70.0% (39.7–89.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Clematis orientalis | 7/10 | 70.0% (39.7–89.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Clematis cirrhosa | 5/10 | 50.0% (23.7–76.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Ulex argenteus | 5/5 | 100.0% (56.6–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Ulex australis | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Ulex densus | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Ulex eriocladus | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Ulex canescens | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Ulex erinaceus | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | test | 112/579 | 19.3% (16.3–22.8%) | pass (≤ 27%) |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | test/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | test/same_genus | 84/100 | 84.0% (75.6–89.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | test/same_family | 17/229 | 7.4% (4.7–11.6%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | test/other_plants | 11/240 | 4.6% (2.6–8.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Clematis alpina | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Clematis recta | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Clematis viticella | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Ulex gallii | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Ulex parviflorus | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Clematis orientalis | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Clematis flammula | 7/10 | 70.0% (39.7–89.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Ulex argenteus | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Ulex australis | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Actaea spicata | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Adenocarpus decorticans | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Ammannia coccinea | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Ampelodesmos mauritanicus | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Avena sterilis | 1/3 | 33.3% (6.1–79.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | test | 87/579 | 15.0% (12.3–18.2%) | fail (≤ 1%) |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | test/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | test/same_genus | 79/100 | 79.0% (70.0–85.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | test/same_family | 7/229 | 3.1% (1.5–6.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | test/other_plants | 1/240 | 0.4% (0.1–2.3%) | fail (≤ 1%) |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis alpina | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis recta | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis viticella | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Ulex parviflorus | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Ulex gallii | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis flammula | 7/10 | 70.0% (39.7–89.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis orientalis | 6/10 | 60.0% (31.3–83.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Ulex argenteus | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Ulex australis | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Actaea spicata | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Adenocarpus decorticans | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis cirrhosa | 1/10 | 10.0% (1.8–40.4%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Echinospartum horridum | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Genista hispanica | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | test | 114/579 | 19.7% (16.7–23.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | test/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | test/same_genus | 76/100 | 76.0% (66.8–83.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | test/same_family | 21/229 | 9.2% (6.1–13.6%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | test/other_plants | 17/240 | 7.1% (4.5–11.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Clematis alpina | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Clematis viticella | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Ulex gallii | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Ulex parviflorus | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Clematis recta | 7/10 | 70.0% (39.7–89.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Clematis flammula | 6/10 | 60.0% (31.3–83.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Clematis orientalis | 5/10 | 50.0% (23.7–76.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Ulex argenteus | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Ulex australis | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Clematis cirrhosa | 2/10 | 20.0% (5.7–51.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Actaea spicata | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Adenocarpus decorticans | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Ammannia coccinea | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Avena fatua | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | test | 98/579 | 16.9% (14.1–20.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | test/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | test/same_genus | 85/100 | 85.0% (76.7–90.7%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | test/same_family | 12/229 | 5.2% (3.0–8.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | test/other_plants | 1/240 | 0.4% (0.1–2.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Clematis alpina | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Clematis recta | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Clematis viticella | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Ulex gallii | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Ulex parviflorus | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Clematis flammula | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Clematis orientalis | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Ulex argenteus | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Ulex australis | 3/3 | 100.0% (43.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Clematis cirrhosa | 2/10 | 20.0% (5.7–51.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Actaea spicata | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Ampelodesmos mauritanicus | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Avena sterilis | 1/3 | 33.3% (6.1–79.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Dorycnopsis gerardi | 1/1 | 100.0% (20.7–100.0%) | — |
 | whole-photo-species | danish-roadside-publisher-baseline | danish-roadside | held-out | released_cutoffs_recall | all | 642/778 | 82.5% (79.7–85.0%) | — |
 | whole-photo-species | danish-roadside-publisher-baseline | danish-roadside | held-out | released_cutoffs_recall | all/Solidago | 192/238 | 80.7% (75.2–85.2%) | — |
 | whole-photo-species | danish-roadside-publisher-baseline | danish-roadside | held-out | released_cutoffs_recall | all/Cytisus scoparius | 114/125 | 91.2% (84.9–95.0%) | — |

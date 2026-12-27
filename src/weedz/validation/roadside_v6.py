@@ -61,7 +61,8 @@ def evidence_identity(context: RunContext) -> str:
 def _eligible_item(item: Item) -> bool:
     if item.source_split == "multilabel":
         return item.split == "held-out" and any(g in NZ_ROADSIDE_WATCHLIST for g in item.positives)
-    if item.file_name.split("/")[1] == "7_no_species":
+    parts = item.file_name.split("/")
+    if len(parts) > 1 and parts[1] == "7_no_species":
         return item.source_split == "test" and item.split == "held-out"
     return item.source_split in {"val", "test"} and any(
         g in NZ_ROADSIDE_WATCHLIST for g in item.positives

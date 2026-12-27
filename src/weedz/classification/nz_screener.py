@@ -315,7 +315,11 @@ class CascadeScreener:
         )
 
     def _verify_watchlist(
-        self, upright: Image.Image, watchlist: list[dict[str, Any]]
+        self,
+        upright: Image.Image,
+        watchlist: list[dict[str, Any]],
+        *,
+        verify_all_alerts: bool = False,
     ) -> tuple[list[dict[str, Any]], dict[str, Any], float]:
         ordered = self._rank_entries([dict(item) for item in watchlist])
         if self.siglip_encoder is None or self.siglip_head is None:
@@ -325,7 +329,7 @@ class CascadeScreener:
         for entry in ordered:
             sp = str(entry["species"])
             pre_key = self._candidate_rank_key(sp, float(entry["probability"]))
-            if best_key[:4] >= (*pre_key, True):
+            if best_key[:4] >= (*pre_key, True) and not (verify_all_alerts and pre_key[0] > 0):
                 break
             px, py = float(entry["peak_xy"][0]), float(entry["peak_xy"][1])
             np_prob = self._cached_nonplant(upright, (px, py), peak_cache)
@@ -375,7 +379,9 @@ class CascadeScreener:
             )
 
         deep = self.detector.predict_image(model_img, device=self.device, multiscale=True)
-        ranked_wl, winner, nonplant_p = self._verify_watchlist(upright, list(deep["watchlist"]))
+        ranked_wl, winner, nonplant_p = self._verify_watchlist(
+            upright, list(deep["watchlist"]), verify_all_alerts=(top_k > 3)
+        )
         _assign_winner(deep, ranked_wl, winner)
         has_stage2 = self.siglip_encoder is not None and self.siglip_head is not None
         stage = "stage2_verified" if has_stage2 else "stage1b_multiscale"

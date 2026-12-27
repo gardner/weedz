@@ -428,9 +428,9 @@
       "value": 0.21100917431192662,
       "low": 0.17027004655440198,
       "high": 0.2584593494720127,
-      "target": 0.14253636325905839,
+      "target": null,
       "ceiling": null,
-      "passed": true,
+      "passed": null,
       "higher_is_better": true
     },
     {
@@ -532,9 +532,9 @@
       "value": 0.1437308868501529,
       "low": 0.1098396163715745,
       "high": 0.18589556497315887,
-      "target": 0.06759153989001605,
+      "target": null,
       "ceiling": null,
-      "passed": true,
+      "passed": null,
       "higher_is_better": true
     },
     {
@@ -635,8 +635,9 @@
     "All decoded-pixel aliases are quarantined, including conflicting annotation aliases. An image with any invalid source box is withheld whole; no clipping or label union.",
     "Box matching is one-to-one maximum cardinality at IoU >=0.5 in the first 100 retained SAM3 proposals. Boxes do not establish individual plant or mask accuracy.",
     "Region and image-species-pair Wilson intervals ignore dependence within photographs. No independently established site split or pretraining exclusion. ImageWeeds is CC BY 4.0.",
-    "PatchMilDetector weights and thresholds were fitted strictly on the 71 development images using weak image-level species presence only (zero human boxes, zero held-out images). Pooled all-stratum rows mix development and held-out; evaluate held-out only.",
-    "SAM 2.1 Hiera tiny masks are seeded solely at Patch-MIL heatmap local maxima without text prompts. Balanced false-alarm rows treat unlabelled species among the five ImageWeeds weeds as absent; partial source labelling makes that an upper bound."
+    "Ungated comparison (like danish-roadside-publisher-baseline): PatchMilDetector weights and thresholds were fitted on the 71 development images (weak image-level species presence only; zero boxes, zero held-out images), so development counts are in-sample and cannot set an unbiased development_floor. Evaluate held-out rows only.",
+    "The closed-set head covers only the five ImageWeeds weed classes, so five-slot top-5 metrics are omitted as tautological; top-1 and calibrated balanced/high-precision operating points are reported instead.",
+    "SAM 2.1 Hiera tiny masks are seeded solely at Patch-MIL heatmap local maxima without text prompts. False-alarm rows treat unlabelled species among the five ImageWeeds weeds as absent; partial source labelling makes that an upper bound."
   ],
   "inputs": {
     "imageweeds/source/imageweeds-soybean.zip": "3cb63ffdac4c8ece9e08a33389395585fcd4ea380ee3b933bdd549df55c1ecc2",
@@ -849,6 +850,7 @@
     "v6_runtime_sam-2_version": "1.0",
     "model": "PatchMilDetector (Pl@ntDINO 768px 48x48, dev-only weak presence) + SAM 2.1 tiny",
     "training_split": "ImageWeeds v2 primary138 development ONLY (0 boxes, 0 held-out images)",
+    "classifier_vocabulary": "five ImageWeeds weed species (closed-set multi-label sigmoid)",
     "sam2_code_revision": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
     "sam2_config": "configs/sam2.1/sam2.1_hiera_t.yaml",
     "peak_proposal_floor": 0.08,
@@ -860,11 +862,8 @@
     "boxes": 645,
     "quarantined_alias_records": 36,
     "invalid_geometry_images": 1,
-    "gate_split_policy": "split_of(source_id); dev-fitted model and gates checked on held-out",
-    "cohort_sha256": "e194b52f4d331390d0df0a32b0e82ba70e0162c1686e469a0974134af938578f",
-    "gate_rule": "95% held-out Wilson bound at the critical count k in 0..n_h where 95% Newcombe (held-out minus development) first shows no regression: wilson(min k: newcombe(k, n_h, s_d, n_d)[1] >= 0, n_h)[0] or wilson(max k: newcombe(k, n_h, s_d, n_d)[0] <= 0, n_h)[1]",
-    "gate_development_peak_in_box_recall": "77/318",
-    "gate_development_sam2_box_recall": "45/318"
+    "gate_split_policy": "ungated comparison: development split is in-sample for v6-patch-mil-dev",
+    "cohort_sha256": "e194b52f4d331390d0df0a32b0e82ba70e0162c1686e469a0974134af938578f"
   },
-  "seconds": 849.49
+  "seconds": 46.41
 }
