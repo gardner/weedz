@@ -3168,12 +3168,12 @@
     "scored_subjects": 1234,
     "scored_observations": 1233,
     "scored_cohort_counts": "{\"test/lookalike\": 10, \"test/other_plants\": 240, \"test/same_family\": 229, \"test/same_genus\": 100, \"val/lookalike\": 10, \"val/other_plants\": 260, \"val/same_family\": 271, \"val/same_genus\": 114}",
-    "recorded_inference_seconds": 512.251,
-    "evidence_identity": "713d39a694b93ffb09d9",
+    "recorded_inference_seconds": 482.964,
+    "evidence_identity": "10d8a5a110b4ce9d5df1",
     "gate_split_policy": "publisher val development; publisher test held-out",
     "cohort_sha256": "22500f59edd3ad1843e5ceae228f768319d75675baa9762d8b665b79bb375198",
     "gate_rule": "95% held-out Wilson bound at the critical count k in 0..n_h where 95% Newcombe (held-out minus development) first shows no regression: wilson(min k: newcombe(k, n_h, s_d, n_d)[1] >= 0, n_h)[0] or wilson(max k: newcombe(k, n_h, s_d, n_d)[0] <= 0, n_h)[1]",
     "gate_development_v6_balanced_wrong_subject": "107/655"
   },
-  "seconds": 533.02
+  "seconds": 506.37
 }

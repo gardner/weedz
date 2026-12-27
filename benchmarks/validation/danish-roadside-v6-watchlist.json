@@ -2590,13 +2590,13 @@
     "distance_filter_metres": 100,
     "split_salt": "weedz-validation-v1",
     "device": "cuda:0",
-    "recorded_inference_seconds": 938.478,
-    "evidence_identity": "5578f79f1927df008939",
+    "recorded_inference_seconds": 878.236,
+    "evidence_identity": "dbc4dad8104843df7241",
     "gate_split_policy": "publisher val positives dev; publisher test positives held-out",
     "cohort_sha256": "94f75054bec048946087cf8a202e6f4080f297dc83f182f8ed358854d6f96a1f",
     "gate_rule": "95% held-out Wilson bound at the critical count k in 0..n_h where 95% Newcombe (held-out minus development) first shows no regression: wilson(min k: newcombe(k, n_h, s_d, n_d)[1] >= 0, n_h)[0] or wilson(max k: newcombe(k, n_h, s_d, n_d)[0] <= 0, n_h)[1]",
     "gate_development_v6_balanced_recall": "237/264",
     "gate_development_v6_high_precision_recall": "226/264"
   },
-  "seconds": 895.92
+  "seconds": 912.98
 }

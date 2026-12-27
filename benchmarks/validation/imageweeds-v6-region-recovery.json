@@ -2,7 +2,7 @@
   "check": "imageweeds-v6-region-recovery",
   "stage": "region-proposals",
   "dataset": "ImageWeeds v2 primary138",
-  "split": "held-out",
+  "split": "validation",
   "metrics": [
     {
       "name": "peak_in_box_recall",
@@ -865,5 +865,5 @@
     "gate_split_policy": "ungated comparison: development split is in-sample for v6-patch-mil-dev",
     "cohort_sha256": "e194b52f4d331390d0df0a32b0e82ba70e0162c1686e469a0974134af938578f"
   },
-  "seconds": 48.5
+  "seconds": 797.25
 }

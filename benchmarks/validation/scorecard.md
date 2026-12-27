@@ -199,54 +199,54 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | region-proposals | imageweeds-region-recovery | ImageWeeds v2 primary138 | validation | box_recall | held-out/taxon:Ambrosia artemisiifolia | 49/81 | 60.5% (49.6–70.4%) | — |
 | region-proposals | imageweeds-region-recovery | ImageWeeds v2 primary138 | validation | box_recall | held-out/taxon:Bassia scoparia | 39/76 | 51.3% (40.3–62.2%) | — |
 | region-proposals | imageweeds-region-recovery | ImageWeeds v2 primary138 | validation | box_recall | held-out/taxon:Erigeron canadensis | 30/57 | 52.6% (39.9–65.0%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | all | 146/645 | 22.6% (19.6–26.0%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | crop:maize | 95/417 | 22.8% (19.0–27.0%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | crop:soybean | 51/228 | 22.4% (17.4–28.2%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | taxon:Amaranthus retroflexus | 29/101 | 28.7% (20.8–38.2%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | taxon:Amaranthus tuberculatus | 22/118 | 18.6% (12.6–26.6%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | taxon:Ambrosia artemisiifolia | 53/176 | 30.1% (23.8–37.3%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | taxon:Bassia scoparia | 34/142 | 23.9% (17.7–31.6%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | taxon:Erigeron canadensis | 8/108 | 7.4% (3.8–13.9%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | all | 92/645 | 14.3% (11.8–17.2%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | crop:maize | 59/417 | 14.1% (11.1–17.8%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | crop:soybean | 33/228 | 14.5% (10.5–19.6%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | taxon:Amaranthus retroflexus | 20/101 | 19.8% (13.2–28.6%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | taxon:Amaranthus tuberculatus | 11/118 | 9.3% (5.3–15.9%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | taxon:Ambrosia artemisiifolia | 38/176 | 21.6% (16.2–28.2%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | taxon:Bassia scoparia | 20/142 | 14.1% (9.3–20.8%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | taxon:Erigeron canadensis | 3/108 | 2.8% (0.9–7.9%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development | 77/318 | 24.2% (19.8–29.2%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development/crop:maize | 63/237 | 26.6% (21.4–32.5%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development/crop:soybean | 14/81 | 17.3% (10.6–26.9%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development/taxon:Amaranthus retroflexus | 15/55 | 27.3% (17.3–40.2%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development/taxon:Amaranthus tuberculatus | 12/51 | 23.5% (14.0–36.8%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development/taxon:Ambrosia artemisiifolia | 29/95 | 30.5% (22.2–40.4%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development/taxon:Bassia scoparia | 15/66 | 22.7% (14.3–34.2%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development/taxon:Erigeron canadensis | 6/51 | 11.8% (5.5–23.4%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development | 45/318 | 14.2% (10.7–18.4%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/crop:maize | 38/237 | 16.0% (11.9–21.2%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/crop:soybean | 7/81 | 8.6% (4.2–16.8%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/taxon:Amaranthus retroflexus | 10/55 | 18.2% (10.2–30.3%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/taxon:Amaranthus tuberculatus | 6/51 | 11.8% (5.5–23.4%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/taxon:Ambrosia artemisiifolia | 20/95 | 21.1% (14.1–30.3%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/taxon:Bassia scoparia | 7/66 | 10.6% (5.2–20.3%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/taxon:Erigeron canadensis | 2/51 | 3.9% (1.1–13.2%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out | 69/327 | 21.1% (17.0–25.8%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/crop:maize | 32/180 | 17.8% (12.9–24.0%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/crop:soybean | 37/147 | 25.2% (18.8–32.8%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/taxon:Amaranthus retroflexus | 14/46 | 30.4% (19.1–44.8%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/taxon:Amaranthus tuberculatus | 10/67 | 14.9% (8.3–25.3%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/taxon:Ambrosia artemisiifolia | 24/81 | 29.6% (20.8–40.3%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/taxon:Bassia scoparia | 19/76 | 25.0% (16.6–35.8%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/taxon:Erigeron canadensis | 2/57 | 3.5% (1.0–11.9%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out | 47/327 | 14.4% (11.0–18.6%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/crop:maize | 21/180 | 11.7% (7.8–17.2%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/crop:soybean | 26/147 | 17.7% (12.4–24.7%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/taxon:Amaranthus retroflexus | 10/46 | 21.7% (12.3–35.6%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/taxon:Amaranthus tuberculatus | 5/67 | 7.5% (3.2–16.3%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/taxon:Ambrosia artemisiifolia | 18/81 | 22.2% (14.5–32.4%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/taxon:Bassia scoparia | 13/76 | 17.1% (10.3–27.1%) | — |
-| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/taxon:Erigeron canadensis | 1/57 | 1.8% (0.3–9.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | all | 146/645 | 22.6% (19.6–26.0%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | crop:maize | 95/417 | 22.8% (19.0–27.0%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | crop:soybean | 51/228 | 22.4% (17.4–28.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | taxon:Amaranthus retroflexus | 29/101 | 28.7% (20.8–38.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | taxon:Amaranthus tuberculatus | 22/118 | 18.6% (12.6–26.6%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | taxon:Ambrosia artemisiifolia | 53/176 | 30.1% (23.8–37.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | taxon:Bassia scoparia | 34/142 | 23.9% (17.7–31.6%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | taxon:Erigeron canadensis | 8/108 | 7.4% (3.8–13.9%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | all | 92/645 | 14.3% (11.8–17.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | crop:maize | 59/417 | 14.1% (11.1–17.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | crop:soybean | 33/228 | 14.5% (10.5–19.6%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | taxon:Amaranthus retroflexus | 20/101 | 19.8% (13.2–28.6%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | taxon:Amaranthus tuberculatus | 11/118 | 9.3% (5.3–15.9%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | taxon:Ambrosia artemisiifolia | 38/176 | 21.6% (16.2–28.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | taxon:Bassia scoparia | 20/142 | 14.1% (9.3–20.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | taxon:Erigeron canadensis | 3/108 | 2.8% (0.9–7.9%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | development | 77/318 | 24.2% (19.8–29.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | development/crop:maize | 63/237 | 26.6% (21.4–32.5%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | development/crop:soybean | 14/81 | 17.3% (10.6–26.9%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | development/taxon:Amaranthus retroflexus | 15/55 | 27.3% (17.3–40.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | development/taxon:Amaranthus tuberculatus | 12/51 | 23.5% (14.0–36.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | development/taxon:Ambrosia artemisiifolia | 29/95 | 30.5% (22.2–40.4%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | development/taxon:Bassia scoparia | 15/66 | 22.7% (14.3–34.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | development/taxon:Erigeron canadensis | 6/51 | 11.8% (5.5–23.4%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | development | 45/318 | 14.2% (10.7–18.4%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | development/crop:maize | 38/237 | 16.0% (11.9–21.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | development/crop:soybean | 7/81 | 8.6% (4.2–16.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | development/taxon:Amaranthus retroflexus | 10/55 | 18.2% (10.2–30.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | development/taxon:Amaranthus tuberculatus | 6/51 | 11.8% (5.5–23.4%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | development/taxon:Ambrosia artemisiifolia | 20/95 | 21.1% (14.1–30.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | development/taxon:Bassia scoparia | 7/66 | 10.6% (5.2–20.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | development/taxon:Erigeron canadensis | 2/51 | 3.9% (1.1–13.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | held-out | 69/327 | 21.1% (17.0–25.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | held-out/crop:maize | 32/180 | 17.8% (12.9–24.0%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | held-out/crop:soybean | 37/147 | 25.2% (18.8–32.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | held-out/taxon:Amaranthus retroflexus | 14/46 | 30.4% (19.1–44.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | held-out/taxon:Amaranthus tuberculatus | 10/67 | 14.9% (8.3–25.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | held-out/taxon:Ambrosia artemisiifolia | 24/81 | 29.6% (20.8–40.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | held-out/taxon:Bassia scoparia | 19/76 | 25.0% (16.6–35.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | peak_in_box_recall | held-out/taxon:Erigeron canadensis | 2/57 | 3.5% (1.0–11.9%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | held-out | 47/327 | 14.4% (11.0–18.6%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | held-out/crop:maize | 21/180 | 11.7% (7.8–17.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | held-out/crop:soybean | 26/147 | 17.7% (12.4–24.7%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | held-out/taxon:Amaranthus retroflexus | 10/46 | 21.7% (12.3–35.6%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | held-out/taxon:Amaranthus tuberculatus | 5/67 | 7.5% (3.2–16.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | held-out/taxon:Ambrosia artemisiifolia | 18/81 | 22.2% (14.5–32.4%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | held-out/taxon:Bassia scoparia | 13/76 | 17.1% (10.3–27.1%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | validation | sam2_box_recall | held-out/taxon:Erigeron canadensis | 1/57 | 1.8% (0.3–9.3%) | — |
 | region-proposals | openimages-plant-boxes | Open Images V7 validation | held-out | sam3_box_recall | all | 1155/2949 | 39.2% (37.4–40.9%) | pass (≥ 37%) |
 | region-proposals | openimages-plant-boxes | Open Images V7 validation | held-out | sam3_box_recall | small | 500/1468 | 34.1% (31.7–36.5%) | — |
 | region-proposals | openimages-plant-boxes | Open Images V7 validation | held-out | sam3_box_recall | medium | 374/824 | 45.4% (42.0–48.8%) | — |
@@ -492,174 +492,174 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | imageweeds-species | ImageWeeds v2 primary138 | validation | source_box_top5 | held-out/taxon:Ambrosia artemisiifolia | 50/81 | 61.7% (50.8–71.6%) | — |
 | species-identification | imageweeds-species | ImageWeeds v2 primary138 | validation | source_box_top5 | held-out/taxon:Bassia scoparia | 18/76 | 23.7% (15.5–34.4%) | — |
 | species-identification | imageweeds-species | ImageWeeds v2 primary138 | validation | source_box_top5 | held-out/taxon:Erigeron canadensis | 14/57 | 24.6% (15.2–37.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | all | 73/92 | 79.3% (70.0–86.4%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | crop:maize | 45/59 | 76.3% (64.0–85.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | crop:soybean | 28/33 | 84.8% (69.1–93.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | taxon:Amaranthus retroflexus | 16/20 | 80.0% (58.4–91.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | taxon:Amaranthus tuberculatus | 5/11 | 45.5% (21.3–72.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | taxon:Ambrosia artemisiifolia | 37/38 | 97.4% (86.5–99.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | taxon:Bassia scoparia | 13/20 | 65.0% (43.3–81.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | taxon:Erigeron canadensis | 2/3 | 66.7% (20.8–93.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | all | 144/387 | 37.2% (32.5–42.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | crop:maize | 91/211 | 43.1% (36.6–49.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | crop:soybean | 53/176 | 30.1% (23.8–37.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | taxon:Amaranthus retroflexus | 33/90 | 36.7% (27.4–47.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | taxon:Amaranthus tuberculatus | 2/88 | 2.3% (0.6–7.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | taxon:Ambrosia artemisiifolia | 22/66 | 33.3% (23.2–45.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | taxon:Bassia scoparia | 60/70 | 85.7% (75.7–92.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | taxon:Erigeron canadensis | 27/73 | 37.0% (26.8–48.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | all | 280/303 | 92.4% (88.9–94.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | crop:maize | 185/194 | 95.4% (91.4–97.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | crop:soybean | 95/109 | 87.2% (79.6–92.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | taxon:Amaranthus retroflexus | 43/48 | 89.6% (77.8–95.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | taxon:Amaranthus tuberculatus | 37/50 | 74.0% (60.4–84.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | taxon:Ambrosia artemisiifolia | 69/72 | 95.8% (88.5–98.6%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | taxon:Bassia scoparia | 67/68 | 98.5% (92.1–99.7%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | taxon:Erigeron canadensis | 64/65 | 98.5% (91.8–99.7%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | all | 19/387 | 4.9% (3.2–7.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | crop:maize | 13/211 | 6.2% (3.6–10.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | crop:soybean | 6/176 | 3.4% (1.6–7.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | taxon:Amaranthus retroflexus | 3/90 | 3.3% (1.1–9.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | taxon:Amaranthus tuberculatus | 2/88 | 2.3% (0.6–7.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | taxon:Ambrosia artemisiifolia | 7/66 | 10.6% (5.2–20.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | taxon:Bassia scoparia | 5/70 | 7.1% (3.1–15.7%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | taxon:Erigeron canadensis | 2/73 | 2.7% (0.8–9.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | all | 162/303 | 53.5% (47.8–59.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | crop:maize | 108/194 | 55.7% (48.6–62.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | crop:soybean | 54/109 | 49.5% (40.3–58.8%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | taxon:Amaranthus retroflexus | 21/48 | 43.8% (30.7–57.7%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | taxon:Amaranthus tuberculatus | 37/50 | 74.0% (60.4–84.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | taxon:Ambrosia artemisiifolia | 35/72 | 48.6% (37.4–59.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | taxon:Bassia scoparia | 36/68 | 52.9% (41.2–64.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | taxon:Erigeron canadensis | 33/65 | 50.8% (38.9–62.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | all | 120/303 | 39.6% (34.3–45.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | crop:maize | 72/194 | 37.1% (30.6–44.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | crop:soybean | 48/109 | 44.0% (35.1–53.4%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | taxon:Amaranthus retroflexus | 7/48 | 14.6% (7.2–27.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | taxon:Amaranthus tuberculatus | 26/50 | 52.0% (38.5–65.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | taxon:Ambrosia artemisiifolia | 44/72 | 61.1% (49.6–71.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | taxon:Bassia scoparia | 10/68 | 14.7% (8.2–25.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | taxon:Erigeron canadensis | 33/65 | 50.8% (38.9–62.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | all | 73/645 | 11.3% (9.1–14.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | crop:maize | 45/417 | 10.8% (8.2–14.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | crop:soybean | 28/228 | 12.3% (8.6–17.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | taxon:Amaranthus retroflexus | 16/101 | 15.8% (10.0–24.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | taxon:Amaranthus tuberculatus | 5/118 | 4.2% (1.8–9.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | taxon:Ambrosia artemisiifolia | 37/176 | 21.0% (15.7–27.6%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | taxon:Bassia scoparia | 13/142 | 9.2% (5.4–15.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | taxon:Erigeron canadensis | 2/108 | 1.9% (0.5–6.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development | 35/45 | 77.8% (63.7–87.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/crop:maize | 29/38 | 76.3% (60.8–87.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/crop:soybean | 6/7 | 85.7% (48.7–97.4%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/taxon:Amaranthus retroflexus | 8/10 | 80.0% (49.0–94.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/taxon:Amaranthus tuberculatus | 2/6 | 33.3% (9.7–70.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/taxon:Ambrosia artemisiifolia | 20/20 | 100.0% (83.9–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/taxon:Bassia scoparia | 3/7 | 42.9% (15.8–75.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/taxon:Erigeron canadensis | 2/2 | 100.0% (34.2–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development | 67/205 | 32.7% (26.6–39.4%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/crop:maize | 52/138 | 37.7% (30.0–46.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/crop:soybean | 15/67 | 22.4% (14.1–33.7%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/taxon:Amaranthus retroflexus | 15/47 | 31.9% (20.4–46.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/taxon:Amaranthus tuberculatus | 0/47 | 0.0% (0.0–7.6%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/taxon:Ambrosia artemisiifolia | 9/32 | 28.1% (15.6–45.4%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/taxon:Bassia scoparia | 33/40 | 82.5% (68.1–91.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/taxon:Erigeron canadensis | 10/39 | 25.6% (14.6–41.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development | 146/150 | 97.3% (93.3–99.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/crop:maize | 110/112 | 98.2% (93.7–99.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/crop:soybean | 36/38 | 94.7% (82.7–98.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/taxon:Amaranthus retroflexus | 23/24 | 95.8% (79.8–99.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/taxon:Amaranthus tuberculatus | 21/24 | 87.5% (69.0–95.7%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/taxon:Ambrosia artemisiifolia | 39/39 | 100.0% (91.0–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/taxon:Bassia scoparia | 31/31 | 100.0% (89.0–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/taxon:Erigeron canadensis | 32/32 | 100.0% (89.3–100.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development | 7/205 | 3.4% (1.7–6.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development/crop:maize | 7/138 | 5.1% (2.5–10.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development/crop:soybean | 0/67 | 0.0% (0.0–5.4%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development/taxon:Amaranthus retroflexus | 2/47 | 4.3% (1.2–14.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development/taxon:Amaranthus tuberculatus | 0/47 | 0.0% (0.0–7.6%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development/taxon:Ambrosia artemisiifolia | 2/32 | 6.2% (1.7–20.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development/taxon:Bassia scoparia | 2/40 | 5.0% (1.4–16.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | development/taxon:Erigeron canadensis | 1/39 | 2.6% (0.5–13.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development | 103/150 | 68.7% (60.9–75.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development/crop:maize | 73/112 | 65.2% (56.0–73.4%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development/crop:soybean | 30/38 | 78.9% (63.7–88.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development/taxon:Amaranthus retroflexus | 16/24 | 66.7% (46.7–82.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development/taxon:Amaranthus tuberculatus | 21/24 | 87.5% (69.0–95.7%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development/taxon:Ambrosia artemisiifolia | 22/39 | 56.4% (41.0–70.7%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development/taxon:Bassia scoparia | 22/31 | 71.0% (53.4–83.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | development/taxon:Erigeron canadensis | 22/32 | 68.8% (51.4–82.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development | 66/150 | 44.0% (36.3–52.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development/crop:maize | 45/112 | 40.2% (31.6–49.4%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development/crop:soybean | 21/38 | 55.3% (39.7–69.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development/taxon:Amaranthus retroflexus | 4/24 | 16.7% (6.7–35.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development/taxon:Amaranthus tuberculatus | 14/24 | 58.3% (38.8–75.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development/taxon:Ambrosia artemisiifolia | 24/39 | 61.5% (45.9–75.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development/taxon:Bassia scoparia | 5/31 | 16.1% (7.1–32.6%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | development/taxon:Erigeron canadensis | 19/32 | 59.4% (42.3–74.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development | 35/318 | 11.0% (8.0–14.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/crop:maize | 29/237 | 12.2% (8.7–17.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/crop:soybean | 6/81 | 7.4% (3.4–15.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/taxon:Amaranthus retroflexus | 8/55 | 14.5% (7.6–26.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/taxon:Amaranthus tuberculatus | 2/51 | 3.9% (1.1–13.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/taxon:Ambrosia artemisiifolia | 20/95 | 21.1% (14.1–30.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/taxon:Bassia scoparia | 3/66 | 4.5% (1.6–12.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/taxon:Erigeron canadensis | 2/51 | 3.9% (1.1–13.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out | 38/47 | 80.9% (67.5–89.6%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/crop:maize | 16/21 | 76.2% (54.9–89.4%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/crop:soybean | 22/26 | 84.6% (66.5–93.8%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/taxon:Amaranthus retroflexus | 8/10 | 80.0% (49.0–94.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/taxon:Amaranthus tuberculatus | 3/5 | 60.0% (23.1–88.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/taxon:Ambrosia artemisiifolia | 17/18 | 94.4% (74.2–99.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/taxon:Bassia scoparia | 10/13 | 76.9% (49.7–91.8%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/taxon:Erigeron canadensis | 0/1 | 0.0% (0.0–79.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out | 77/182 | 42.3% (35.4–49.6%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/crop:maize | 39/73 | 53.4% (42.1–64.4%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/crop:soybean | 38/109 | 34.9% (26.6–44.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/taxon:Amaranthus retroflexus | 18/43 | 41.9% (28.4–56.7%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/taxon:Amaranthus tuberculatus | 2/41 | 4.9% (1.3–16.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/taxon:Ambrosia artemisiifolia | 13/34 | 38.2% (23.9–55.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/taxon:Bassia scoparia | 27/30 | 90.0% (74.4–96.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/taxon:Erigeron canadensis | 17/34 | 50.0% (34.1–65.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out | 134/153 | 87.6% (81.4–91.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/crop:maize | 75/82 | 91.5% (83.4–95.8%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/crop:soybean | 59/71 | 83.1% (72.7–90.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/taxon:Amaranthus retroflexus | 20/24 | 83.3% (64.1–93.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/taxon:Amaranthus tuberculatus | 16/26 | 61.5% (42.5–77.6%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/taxon:Ambrosia artemisiifolia | 30/33 | 90.9% (76.4–96.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/taxon:Bassia scoparia | 36/37 | 97.3% (86.2–99.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/taxon:Erigeron canadensis | 32/33 | 97.0% (84.7–99.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out | 12/182 | 6.6% (3.8–11.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out/crop:maize | 6/73 | 8.2% (3.8–16.8%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out/crop:soybean | 6/109 | 5.5% (2.5–11.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out/taxon:Amaranthus retroflexus | 1/43 | 2.3% (0.4–12.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out/taxon:Amaranthus tuberculatus | 2/41 | 4.9% (1.3–16.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out/taxon:Ambrosia artemisiifolia | 5/34 | 14.7% (6.4–30.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out/taxon:Bassia scoparia | 3/30 | 10.0% (3.5–25.6%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_false_alarm_rate | held-out/taxon:Erigeron canadensis | 1/34 | 2.9% (0.5–14.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out | 59/153 | 38.6% (31.2–46.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out/crop:maize | 35/82 | 42.7% (32.5–53.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out/crop:soybean | 24/71 | 33.8% (23.9–45.4%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out/taxon:Amaranthus retroflexus | 5/24 | 20.8% (9.2–40.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out/taxon:Amaranthus tuberculatus | 16/26 | 61.5% (42.5–77.6%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out/taxon:Ambrosia artemisiifolia | 13/33 | 39.4% (24.7–56.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out/taxon:Bassia scoparia | 14/37 | 37.8% (24.1–53.9%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_high_precision_recall | held-out/taxon:Erigeron canadensis | 11/33 | 33.3% (19.8–50.4%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out | 54/153 | 35.3% (28.2–43.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out/crop:maize | 27/82 | 32.9% (23.7–43.7%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out/crop:soybean | 27/71 | 38.0% (27.6–49.7%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out/taxon:Amaranthus retroflexus | 3/24 | 12.5% (4.3–31.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out/taxon:Amaranthus tuberculatus | 12/26 | 46.2% (28.8–64.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out/taxon:Ambrosia artemisiifolia | 20/33 | 60.6% (43.7–75.3%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out/taxon:Bassia scoparia | 5/37 | 13.5% (5.9–28.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_top1_recall | held-out/taxon:Erigeron canadensis | 14/33 | 42.4% (27.2–59.2%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out | 38/327 | 11.6% (8.6–15.5%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/crop:maize | 16/180 | 8.9% (5.5–14.0%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/crop:soybean | 22/147 | 15.0% (10.1–21.6%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/taxon:Amaranthus retroflexus | 8/46 | 17.4% (9.1–30.7%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/taxon:Amaranthus tuberculatus | 3/67 | 4.5% (1.5–12.4%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/taxon:Ambrosia artemisiifolia | 17/81 | 21.0% (13.5–31.1%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/taxon:Bassia scoparia | 10/76 | 13.2% (7.3–22.6%) | — |
-| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/taxon:Erigeron canadensis | 0/57 | 0.0% (0.0–6.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | all | 73/92 | 79.3% (70.0–86.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | crop:maize | 45/59 | 76.3% (64.0–85.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | crop:soybean | 28/33 | 84.8% (69.1–93.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | taxon:Amaranthus retroflexus | 16/20 | 80.0% (58.4–91.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | taxon:Amaranthus tuberculatus | 5/11 | 45.5% (21.3–72.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | taxon:Ambrosia artemisiifolia | 37/38 | 97.4% (86.5–99.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | taxon:Bassia scoparia | 13/20 | 65.0% (43.3–81.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | taxon:Erigeron canadensis | 2/3 | 66.7% (20.8–93.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | all | 144/387 | 37.2% (32.5–42.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | crop:maize | 91/211 | 43.1% (36.6–49.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | crop:soybean | 53/176 | 30.1% (23.8–37.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | taxon:Amaranthus retroflexus | 33/90 | 36.7% (27.4–47.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | taxon:Amaranthus tuberculatus | 2/88 | 2.3% (0.6–7.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | taxon:Ambrosia artemisiifolia | 22/66 | 33.3% (23.2–45.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | taxon:Bassia scoparia | 60/70 | 85.7% (75.7–92.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | taxon:Erigeron canadensis | 27/73 | 37.0% (26.8–48.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | all | 280/303 | 92.4% (88.9–94.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | crop:maize | 185/194 | 95.4% (91.4–97.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | crop:soybean | 95/109 | 87.2% (79.6–92.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | taxon:Amaranthus retroflexus | 43/48 | 89.6% (77.8–95.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | taxon:Amaranthus tuberculatus | 37/50 | 74.0% (60.4–84.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | taxon:Ambrosia artemisiifolia | 69/72 | 95.8% (88.5–98.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | taxon:Bassia scoparia | 67/68 | 98.5% (92.1–99.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | taxon:Erigeron canadensis | 64/65 | 98.5% (91.8–99.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | all | 19/387 | 4.9% (3.2–7.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | crop:maize | 13/211 | 6.2% (3.6–10.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | crop:soybean | 6/176 | 3.4% (1.6–7.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | taxon:Amaranthus retroflexus | 3/90 | 3.3% (1.1–9.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | taxon:Amaranthus tuberculatus | 2/88 | 2.3% (0.6–7.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | taxon:Ambrosia artemisiifolia | 7/66 | 10.6% (5.2–20.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | taxon:Bassia scoparia | 5/70 | 7.1% (3.1–15.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | taxon:Erigeron canadensis | 2/73 | 2.7% (0.8–9.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | all | 162/303 | 53.5% (47.8–59.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | crop:maize | 108/194 | 55.7% (48.6–62.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | crop:soybean | 54/109 | 49.5% (40.3–58.8%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | taxon:Amaranthus retroflexus | 21/48 | 43.8% (30.7–57.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | taxon:Amaranthus tuberculatus | 37/50 | 74.0% (60.4–84.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | taxon:Ambrosia artemisiifolia | 35/72 | 48.6% (37.4–59.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | taxon:Bassia scoparia | 36/68 | 52.9% (41.2–64.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | taxon:Erigeron canadensis | 33/65 | 50.8% (38.9–62.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | all | 120/303 | 39.6% (34.3–45.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | crop:maize | 72/194 | 37.1% (30.6–44.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | crop:soybean | 48/109 | 44.0% (35.1–53.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | taxon:Amaranthus retroflexus | 7/48 | 14.6% (7.2–27.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | taxon:Amaranthus tuberculatus | 26/50 | 52.0% (38.5–65.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | taxon:Ambrosia artemisiifolia | 44/72 | 61.1% (49.6–71.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | taxon:Bassia scoparia | 10/68 | 14.7% (8.2–25.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | taxon:Erigeron canadensis | 33/65 | 50.8% (38.9–62.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | all | 73/645 | 11.3% (9.1–14.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | crop:maize | 45/417 | 10.8% (8.2–14.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | crop:soybean | 28/228 | 12.3% (8.6–17.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | taxon:Amaranthus retroflexus | 16/101 | 15.8% (10.0–24.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | taxon:Amaranthus tuberculatus | 5/118 | 4.2% (1.8–9.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | taxon:Ambrosia artemisiifolia | 37/176 | 21.0% (15.7–27.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | taxon:Bassia scoparia | 13/142 | 9.2% (5.4–15.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | taxon:Erigeron canadensis | 2/108 | 1.9% (0.5–6.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | development | 35/45 | 77.8% (63.7–87.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | development/crop:maize | 29/38 | 76.3% (60.8–87.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | development/crop:soybean | 6/7 | 85.7% (48.7–97.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | development/taxon:Amaranthus retroflexus | 8/10 | 80.0% (49.0–94.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | development/taxon:Amaranthus tuberculatus | 2/6 | 33.3% (9.7–70.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | development/taxon:Ambrosia artemisiifolia | 20/20 | 100.0% (83.9–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | development/taxon:Bassia scoparia | 3/7 | 42.9% (15.8–75.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | development/taxon:Erigeron canadensis | 2/2 | 100.0% (34.2–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | development | 67/205 | 32.7% (26.6–39.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | development/crop:maize | 52/138 | 37.7% (30.0–46.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | development/crop:soybean | 15/67 | 22.4% (14.1–33.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | development/taxon:Amaranthus retroflexus | 15/47 | 31.9% (20.4–46.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | development/taxon:Amaranthus tuberculatus | 0/47 | 0.0% (0.0–7.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | development/taxon:Ambrosia artemisiifolia | 9/32 | 28.1% (15.6–45.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | development/taxon:Bassia scoparia | 33/40 | 82.5% (68.1–91.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | development/taxon:Erigeron canadensis | 10/39 | 25.6% (14.6–41.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | development | 146/150 | 97.3% (93.3–99.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | development/crop:maize | 110/112 | 98.2% (93.7–99.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | development/crop:soybean | 36/38 | 94.7% (82.7–98.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | development/taxon:Amaranthus retroflexus | 23/24 | 95.8% (79.8–99.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | development/taxon:Amaranthus tuberculatus | 21/24 | 87.5% (69.0–95.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | development/taxon:Ambrosia artemisiifolia | 39/39 | 100.0% (91.0–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | development/taxon:Bassia scoparia | 31/31 | 100.0% (89.0–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | development/taxon:Erigeron canadensis | 32/32 | 100.0% (89.3–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | development | 7/205 | 3.4% (1.7–6.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | development/crop:maize | 7/138 | 5.1% (2.5–10.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | development/crop:soybean | 0/67 | 0.0% (0.0–5.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | development/taxon:Amaranthus retroflexus | 2/47 | 4.3% (1.2–14.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | development/taxon:Amaranthus tuberculatus | 0/47 | 0.0% (0.0–7.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | development/taxon:Ambrosia artemisiifolia | 2/32 | 6.2% (1.7–20.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | development/taxon:Bassia scoparia | 2/40 | 5.0% (1.4–16.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | development/taxon:Erigeron canadensis | 1/39 | 2.6% (0.5–13.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | development | 103/150 | 68.7% (60.9–75.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | development/crop:maize | 73/112 | 65.2% (56.0–73.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | development/crop:soybean | 30/38 | 78.9% (63.7–88.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | development/taxon:Amaranthus retroflexus | 16/24 | 66.7% (46.7–82.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | development/taxon:Amaranthus tuberculatus | 21/24 | 87.5% (69.0–95.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | development/taxon:Ambrosia artemisiifolia | 22/39 | 56.4% (41.0–70.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | development/taxon:Bassia scoparia | 22/31 | 71.0% (53.4–83.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | development/taxon:Erigeron canadensis | 22/32 | 68.8% (51.4–82.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | development | 66/150 | 44.0% (36.3–52.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | development/crop:maize | 45/112 | 40.2% (31.6–49.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | development/crop:soybean | 21/38 | 55.3% (39.7–69.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | development/taxon:Amaranthus retroflexus | 4/24 | 16.7% (6.7–35.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | development/taxon:Amaranthus tuberculatus | 14/24 | 58.3% (38.8–75.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | development/taxon:Ambrosia artemisiifolia | 24/39 | 61.5% (45.9–75.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | development/taxon:Bassia scoparia | 5/31 | 16.1% (7.1–32.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | development/taxon:Erigeron canadensis | 19/32 | 59.4% (42.3–74.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | development | 35/318 | 11.0% (8.0–14.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | development/crop:maize | 29/237 | 12.2% (8.7–17.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | development/crop:soybean | 6/81 | 7.4% (3.4–15.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | development/taxon:Amaranthus retroflexus | 8/55 | 14.5% (7.6–26.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | development/taxon:Amaranthus tuberculatus | 2/51 | 3.9% (1.1–13.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | development/taxon:Ambrosia artemisiifolia | 20/95 | 21.1% (14.1–30.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | development/taxon:Bassia scoparia | 3/66 | 4.5% (1.6–12.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | development/taxon:Erigeron canadensis | 2/51 | 3.9% (1.1–13.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | held-out | 38/47 | 80.9% (67.5–89.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | held-out/crop:maize | 16/21 | 76.2% (54.9–89.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | held-out/crop:soybean | 22/26 | 84.6% (66.5–93.8%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | held-out/taxon:Amaranthus retroflexus | 8/10 | 80.0% (49.0–94.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | held-out/taxon:Amaranthus tuberculatus | 3/5 | 60.0% (23.1–88.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | held-out/taxon:Ambrosia artemisiifolia | 17/18 | 94.4% (74.2–99.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | held-out/taxon:Bassia scoparia | 10/13 | 76.9% (49.7–91.8%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | conditional_top1 | held-out/taxon:Erigeron canadensis | 0/1 | 0.0% (0.0–79.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | held-out | 77/182 | 42.3% (35.4–49.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | held-out/crop:maize | 39/73 | 53.4% (42.1–64.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | held-out/crop:soybean | 38/109 | 34.9% (26.6–44.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | held-out/taxon:Amaranthus retroflexus | 18/43 | 41.9% (28.4–56.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | held-out/taxon:Amaranthus tuberculatus | 2/41 | 4.9% (1.3–16.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | held-out/taxon:Ambrosia artemisiifolia | 13/34 | 38.2% (23.9–55.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | held-out/taxon:Bassia scoparia | 27/30 | 90.0% (74.4–96.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_false_alarm_rate | held-out/taxon:Erigeron canadensis | 17/34 | 50.0% (34.1–65.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | held-out | 134/153 | 87.6% (81.4–91.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | held-out/crop:maize | 75/82 | 91.5% (83.4–95.8%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | held-out/crop:soybean | 59/71 | 83.1% (72.7–90.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | held-out/taxon:Amaranthus retroflexus | 20/24 | 83.3% (64.1–93.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | held-out/taxon:Amaranthus tuberculatus | 16/26 | 61.5% (42.5–77.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | held-out/taxon:Ambrosia artemisiifolia | 30/33 | 90.9% (76.4–96.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | held-out/taxon:Bassia scoparia | 36/37 | 97.3% (86.2–99.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_balanced_recall | held-out/taxon:Erigeron canadensis | 32/33 | 97.0% (84.7–99.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | held-out | 12/182 | 6.6% (3.8–11.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | held-out/crop:maize | 6/73 | 8.2% (3.8–16.8%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | held-out/crop:soybean | 6/109 | 5.5% (2.5–11.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | held-out/taxon:Amaranthus retroflexus | 1/43 | 2.3% (0.4–12.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | held-out/taxon:Amaranthus tuberculatus | 2/41 | 4.9% (1.3–16.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | held-out/taxon:Ambrosia artemisiifolia | 5/34 | 14.7% (6.4–30.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | held-out/taxon:Bassia scoparia | 3/30 | 10.0% (3.5–25.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_false_alarm_rate | held-out/taxon:Erigeron canadensis | 1/34 | 2.9% (0.5–14.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | held-out | 59/153 | 38.6% (31.2–46.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | held-out/crop:maize | 35/82 | 42.7% (32.5–53.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | held-out/crop:soybean | 24/71 | 33.8% (23.9–45.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | held-out/taxon:Amaranthus retroflexus | 5/24 | 20.8% (9.2–40.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | held-out/taxon:Amaranthus tuberculatus | 16/26 | 61.5% (42.5–77.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | held-out/taxon:Ambrosia artemisiifolia | 13/33 | 39.4% (24.7–56.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | held-out/taxon:Bassia scoparia | 14/37 | 37.8% (24.1–53.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_high_precision_recall | held-out/taxon:Erigeron canadensis | 11/33 | 33.3% (19.8–50.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | held-out | 54/153 | 35.3% (28.2–43.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | held-out/crop:maize | 27/82 | 32.9% (23.7–43.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | held-out/crop:soybean | 27/71 | 38.0% (27.6–49.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | held-out/taxon:Amaranthus retroflexus | 3/24 | 12.5% (4.3–31.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | held-out/taxon:Amaranthus tuberculatus | 12/26 | 46.2% (28.8–64.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | held-out/taxon:Ambrosia artemisiifolia | 20/33 | 60.6% (43.7–75.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | held-out/taxon:Bassia scoparia | 5/37 | 13.5% (5.9–28.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | image_species_top1_recall | held-out/taxon:Erigeron canadensis | 14/33 | 42.4% (27.2–59.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | held-out | 38/327 | 11.6% (8.6–15.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | held-out/crop:maize | 16/180 | 8.9% (5.5–14.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | held-out/crop:soybean | 22/147 | 15.0% (10.1–21.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | held-out/taxon:Amaranthus retroflexus | 8/46 | 17.4% (9.1–30.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | held-out/taxon:Amaranthus tuberculatus | 3/67 | 4.5% (1.5–12.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | held-out/taxon:Ambrosia artemisiifolia | 17/81 | 21.0% (13.5–31.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | held-out/taxon:Bassia scoparia | 10/76 | 13.2% (7.3–22.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | validation | localized_and_identified | held-out/taxon:Erigeron canadensis | 0/57 | 0.0% (0.0–6.3%) | — |
 | species-identification | inat2021-target-species | iNat2021 validation | validation | plantclef_top1_recall | all | 16/30 | 53.3% (36.1–69.8%) | — |
 | species-identification | inat2021-target-species | iNat2021 validation | validation | plantclef_top5_recall | all | 26/30 | 86.7% (70.3–94.7%) | — |
 | species-identification | inat2021-target-species | iNat2021 validation | validation | bioclip_top1_recall | all | 28/30 | 93.3% (78.7–98.2%) | — |

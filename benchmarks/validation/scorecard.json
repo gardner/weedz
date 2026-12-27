@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-27T03:06:29.158999Z",
+  "created": "2026-12-27T04:26:07.863199Z",
   "results": [
     {
       "check": "cocostuff-vegetation-presence",
@@ -2435,7 +2435,7 @@
       "check": "imageweeds-v6-region-recovery",
       "stage": "region-proposals",
       "dataset": "ImageWeeds v2 primary138",
-      "split": "held-out",
+      "split": "validation",
       "metrics": [
         {
           "name": "peak_in_box_recall",
@@ -3298,7 +3298,7 @@
         "gate_split_policy": "ungated comparison: development split is in-sample for v6-patch-mil-dev",
         "cohort_sha256": "e194b52f4d331390d0df0a32b0e82ba70e0162c1686e469a0974134af938578f"
       },
-      "seconds": 48.5
+      "seconds": 797.25
     },
     {
       "check": "openimages-plant-boxes",
@@ -7071,7 +7071,7 @@
       "check": "imageweeds-v6-species",
       "stage": "species-identification",
       "dataset": "ImageWeeds v2 primary138",
-      "split": "held-out",
+      "split": "validation",
       "metrics": [
         {
           "name": "conditional_top1",
@@ -9494,7 +9494,7 @@
         "gate_split_policy": "ungated comparison: development split is in-sample for v6-patch-mil-dev",
         "cohort_sha256": "e194b52f4d331390d0df0a32b0e82ba70e0162c1686e469a0974134af938578f"
       },
-      "seconds": 46.0
+      "seconds": 42.5
     },
     {
       "check": "inat2021-target-species",
@@ -13845,15 +13845,15 @@
         "scored_subjects": 80,
         "scored_observations": 80,
         "scored_cohort_counts": "{\"test/lookalike\": 10, \"test/target\": 30, \"val/lookalike\": 10, \"val/target\": 30}",
-        "recorded_inference_seconds": 34.459,
-        "evidence_identity": "713d39a694b93ffb09d9",
+        "recorded_inference_seconds": 31.917,
+        "evidence_identity": "10d8a5a110b4ce9d5df1",
         "gate_split_policy": "publisher val development; publisher test held-out",
         "cohort_sha256": "05e2dc32af39f1db2dac216b8509159b6a16ff13aa7ee86689562be8d44cbc1e",
         "gate_rule": "95% held-out Wilson bound at the critical count k in 0..n_h where 95% Newcombe (held-out minus development) first shows no regression: wilson(min k: newcombe(k, n_h, s_d, n_d)[1] >= 0, n_h)[0] or wilson(max k: newcombe(k, n_h, s_d, n_d)[0] <= 0, n_h)[1]",
         "gate_development_v6_balanced_recall": "27/30",
         "gate_development_v6_high_precision_recall": "24/30"
       },
-      "seconds": 51.71
+      "seconds": 48.25
     },
     {
       "check": "inat2021-target-false-alarms",
@@ -20698,14 +20698,14 @@
         "scored_subjects": 1234,
         "scored_observations": 1233,
         "scored_cohort_counts": "{\"test/lookalike\": 10, \"test/other_plants\": 240, \"test/same_family\": 229, \"test/same_genus\": 100, \"val/lookalike\": 10, \"val/other_plants\": 260, \"val/same_family\": 271, \"val/same_genus\": 114}",
-        "recorded_inference_seconds": 512.251,
-        "evidence_identity": "713d39a694b93ffb09d9",
+        "recorded_inference_seconds": 482.964,
+        "evidence_identity": "10d8a5a110b4ce9d5df1",
         "gate_split_policy": "publisher val development; publisher test held-out",
         "cohort_sha256": "22500f59edd3ad1843e5ceae228f768319d75675baa9762d8b665b79bb375198",
         "gate_rule": "95% held-out Wilson bound at the critical count k in 0..n_h where 95% Newcombe (held-out minus development) first shows no regression: wilson(min k: newcombe(k, n_h, s_d, n_d)[1] >= 0, n_h)[0] or wilson(max k: newcombe(k, n_h, s_d, n_d)[0] <= 0, n_h)[1]",
         "gate_development_v6_balanced_wrong_subject": "107/655"
       },
-      "seconds": 533.02
+      "seconds": 506.37
     },
     {
       "check": "danish-roadside-publisher-baseline",
@@ -37530,15 +37530,15 @@
         "distance_filter_metres": 100,
         "split_salt": "weedz-validation-v1",
         "device": "cuda:0",
-        "recorded_inference_seconds": 938.478,
-        "evidence_identity": "5578f79f1927df008939",
+        "recorded_inference_seconds": 878.236,
+        "evidence_identity": "dbc4dad8104843df7241",
         "gate_split_policy": "publisher val positives dev; publisher test positives held-out",
         "cohort_sha256": "94f75054bec048946087cf8a202e6f4080f297dc83f182f8ed358854d6f96a1f",
         "gate_rule": "95% held-out Wilson bound at the critical count k in 0..n_h where 95% Newcombe (held-out minus development) first shows no regression: wilson(min k: newcombe(k, n_h, s_d, n_d)[1] >= 0, n_h)[0] or wilson(max k: newcombe(k, n_h, s_d, n_d)[0] <= 0, n_h)[1]",
         "gate_development_v6_balanced_recall": "237/264",
         "gate_development_v6_high_precision_recall": "226/264"
       },
-      "seconds": 895.92
+      "seconds": 912.98
     }
   ]
 }
