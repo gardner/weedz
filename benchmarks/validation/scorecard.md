@@ -43,16 +43,16 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | plantclef2024-target-species | plantclef_top1_recall | test | 25/30 | 83.3% (66.4–92.7%) | pass (≥ 33%) |
 | species-identification | plantclef2024-target-species | pilot_cue_recall | test | 16/30 | 53.3% (36.1–69.8%) | pass (≥ 22%) |
 | species-identification | plantclef2024-target-species | local_cue_recall | test | 11/30 | 36.7% (21.9–54.5%) | pass (≥ 12%) |
-| species-identification | plantclef2024-v6-target-species | v6_balanced_recall | test | 26/30 | 86.7% (70.3–94.7%) | pass (≥ 52%) |
-| species-identification | plantclef2024-v6-target-species | v6_high_precision_recall | test | 26/30 | 86.7% (70.3–94.7%) | pass (≥ 39%) |
+| species-identification | plantclef2024-v6-target-species | v6_balanced_recall | test | 24/30 | 80.0% (62.7–90.5%) | pass (≥ 52%) |
+| species-identification | plantclef2024-v6-target-species | v6_high_precision_recall | test | 24/30 | 80.0% (62.7–90.5%) | pass (≥ 39%) |
 | target-false-alarms | inat2021-target-false-alarms | pilot_cue_wrong_subject | all | 15/42680 | 0.0% (0.0–0.1%) | pass (≤ 1%) |
 | target-false-alarms | inat2021-target-false-alarms | local_cue_wrong_subject | all | 107/42680 | 0.3% (0.2–0.3%) | pass (≤ 1%) |
 | target-false-alarms | plantclef2024-target-false-alarms | pilot_cue_wrong_subject | all | 49/20503 | 0.2% (0.2–0.3%) | pass (≤ 1%) |
 | target-false-alarms | plantclef2024-target-false-alarms | local_cue_wrong_subject | all | 223/20503 | 1.1% (1.0–1.2%) | fail (≤ 1%) |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | v6_high_precision_wrong_subject | all | 184/1234 | 14.9% (13.0–17.0%) | fail (≤ 1%) |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | v6_balanced_wrong_subject | test | 112/579 | 19.3% (16.3–22.8%) | pass (≤ 27%) |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | v6_high_precision_wrong_subject | all | 169/1234 | 13.7% (11.9–15.7%) | fail (≤ 1%) |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | v6_balanced_wrong_subject | test | 100/579 | 17.3% (14.4–20.6%) | pass (≤ 24%) |
 | whole-photo-species | danish-roadside-species | tiles_top5_recall | held-out | 133/1145 | 11.6% (9.9–13.6%) | pass (≥ 5%) |
-| whole-photo-species | danish-roadside-v6-watchlist | v6_balanced_recall | held-out | 189/227 | 83.3% (77.9–87.6%) | fail (≥ 79%) |
+| whole-photo-species | danish-roadside-v6-watchlist | v6_balanced_recall | held-out | 187/227 | 82.4% (76.9–86.8%) | fail (≥ 79%) |
 | whole-photo-species | danish-roadside-v6-watchlist | v6_high_precision_recall | held-out | 172/227 | 75.8% (69.8–80.9%) | fail (≥ 73%) |
 
 ## Full results
@@ -888,22 +888,22 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | plantclef2024-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | pilot_cue_confusion | test/Cytisus scoparius | 0/10 | 0.0% (0.0–27.8%) | — |
 | species-identification | plantclef2024-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | local_cue_confusion | test | 1/10 | 10.0% (1.8–40.4%) | — |
 | species-identification | plantclef2024-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | local_cue_confusion | test/Cytisus scoparius | 1/10 | 10.0% (1.8–40.4%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | all | 54/60 | 90.0% (79.9–95.3%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | all | 53/60 | 88.3% (77.8–94.2%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | all | 50/60 | 83.3% (72.0–90.7%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | all | 49/60 | 81.7% (70.1–89.4%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | all | 51/60 | 85.0% (73.9–91.9%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | all | 51/60 | 85.0% (73.9–91.9%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | all | 48/60 | 80.0% (68.2–88.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | all | 44/60 | 73.3% (61.0–82.9%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | all | 55/60 | 91.7% (81.9–96.4%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | Clematis vitalba | 18/20 | 90.0% (69.9–97.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | Clematis vitalba | 18/20 | 90.0% (69.9–97.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | Clematis vitalba | 18/20 | 90.0% (69.9–97.2%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | Clematis vitalba | 18/20 | 90.0% (69.9–97.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | Clematis vitalba | 17/20 | 85.0% (64.0–94.8%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | Clematis vitalba | 18/20 | 90.0% (69.9–97.2%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | Cortaderia selloana | 17/20 | 85.0% (64.0–94.8%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | Cortaderia selloana | 17/20 | 85.0% (64.0–94.8%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | Cortaderia selloana | 16/20 | 80.0% (58.4–91.9%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | Cortaderia selloana | 16/20 | 80.0% (58.4–91.9%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | Cortaderia selloana | 15/20 | 75.0% (53.1–88.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | Cortaderia selloana | 15/20 | 75.0% (53.1–88.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | Cortaderia selloana | 14/20 | 70.0% (48.1–85.5%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | Cortaderia selloana | 12/20 | 60.0% (38.7–78.1%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | Cortaderia selloana | 18/20 | 90.0% (69.9–97.2%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | Ulex europaeus | 19/20 | 95.0% (76.4–99.1%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | Ulex europaeus | 18/20 | 90.0% (69.9–97.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | Ulex europaeus | 18/20 | 90.0% (69.9–97.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | Ulex europaeus | 16/20 | 80.0% (58.4–91.9%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | Ulex europaeus | 15/20 | 75.0% (53.1–88.8%) | — |
@@ -918,10 +918,10 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_confusion | Cytisus scoparius | 0/20 | 0.0% (0.0–16.1%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_confusion | all | 0/20 | 0.0% (0.0–16.1%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_confusion | Cytisus scoparius | 0/20 | 0.0% (0.0–16.1%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | val | 28/30 | 93.3% (78.7–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | val | 27/30 | 90.0% (74.4–96.5%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | val | 27/30 | 90.0% (74.4–96.5%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | val | 24/30 | 80.0% (62.7–90.5%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | val | 25/30 | 83.3% (66.4–92.7%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | val | 22/30 | 73.3% (55.6–85.8%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | val | 28/30 | 93.3% (78.7–98.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | val/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | val/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
@@ -931,9 +931,9 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | val/Cortaderia selloana | 9/10 | 90.0% (59.6–98.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | val/Cortaderia selloana | 9/10 | 90.0% (59.6–98.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | val/Cortaderia selloana | 8/10 | 80.0% (49.0–94.3%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | val/Cortaderia selloana | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | val/Cortaderia selloana | 6/10 | 60.0% (31.3–83.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | val/Cortaderia selloana | 10/10 | 100.0% (72.2–100.0%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | val/Ulex europaeus | 10/10 | 100.0% (72.2–100.0%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | val/Ulex europaeus | 9/10 | 90.0% (59.6–98.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | val/Ulex europaeus | 9/10 | 90.0% (59.6–98.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | val/Ulex europaeus | 7/10 | 70.0% (39.7–89.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | val/Ulex europaeus | 7/10 | 70.0% (39.7–89.2%) | — |
@@ -948,20 +948,20 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_confusion | val/Cytisus scoparius | 0/10 | 0.0% (0.0–27.8%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_confusion | val | 0/10 | 0.0% (0.0–27.8%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_confusion | val/Cytisus scoparius | 0/10 | 0.0% (0.0–27.8%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | test | 26/30 | 86.7% (70.3–94.7%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | test | 26/30 | 86.7% (70.3–94.7%) | pass (≥ 52%) |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | test | 26/30 | 86.7% (70.3–94.7%) | pass (≥ 39%) |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | test | 24/30 | 80.0% (62.7–90.5%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | test | 24/30 | 80.0% (62.7–90.5%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | test | 24/30 | 80.0% (62.7–90.5%) | pass (≥ 52%) |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | test | 24/30 | 80.0% (62.7–90.5%) | pass (≥ 39%) |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | test | 22/30 | 73.3% (55.6–85.8%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | test | 27/30 | 90.0% (74.4–96.5%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | test/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | test/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | test/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | test/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | test/Clematis vitalba | 8/10 | 80.0% (49.0–94.3%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | test/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | test/Cortaderia selloana | 8/10 | 80.0% (49.0–94.3%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | test/Cortaderia selloana | 8/10 | 80.0% (49.0–94.3%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | test/Cortaderia selloana | 8/10 | 80.0% (49.0–94.3%) | — |
-| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | test/Cortaderia selloana | 7/10 | 70.0% (39.7–89.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | test/Cortaderia selloana | 6/10 | 60.0% (31.3–83.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | test/Cortaderia selloana | 6/10 | 60.0% (31.3–83.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | test/Cortaderia selloana | 6/10 | 60.0% (31.3–83.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | test/Cortaderia selloana | 6/10 | 60.0% (31.3–83.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | test/Cortaderia selloana | 8/10 | 80.0% (49.0–94.3%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | test/Ulex europaeus | 9/10 | 90.0% (59.6–98.2%) | — |
 | species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | test/Ulex europaeus | 9/10 | 90.0% (59.6–98.2%) | — |
@@ -1249,70 +1249,70 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | target-false-alarms | plantclef2024-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | local_cue_worst_species | test/Clematis viticella | 2/10 | 20.0% (5.7–51.0%) | — |
 | target-false-alarms | plantclef2024-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | local_cue_worst_species | test/Genista scorpius | 2/10 | 20.0% (5.7–51.0%) | — |
 | target-false-alarms | plantclef2024-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | local_cue_worst_species | test/Saccharum spontaneum | 2/10 | 20.0% (5.7–51.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | all | 236/1234 | 19.1% (17.0–21.4%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | all | 207/1234 | 16.8% (14.8–19.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | lookalike | 0/20 | 0.0% (0.0–16.1%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | same_genus | 178/214 | 83.2% (77.6–87.6%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | same_family | 37/500 | 7.4% (5.4–10.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | other_plants | 21/500 | 4.2% (2.8–6.3%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis viticella | 20/20 | 100.0% (83.9–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | same_genus | 165/214 | 77.1% (71.0–82.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | same_family | 28/500 | 5.6% (3.9–8.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | other_plants | 14/500 | 2.8% (1.7–4.6%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex minor | 20/20 | 100.0% (83.9–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis recta | 19/20 | 95.0% (76.4–99.1%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex parviflorus | 19/20 | 95.0% (76.4–99.1%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis alpina | 18/20 | 90.0% (69.9–97.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis recta | 18/20 | 90.0% (69.9–97.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex gallii | 18/20 | 90.0% (69.9–97.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis alpina | 15/20 | 75.0% (53.1–88.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis viticella | 15/20 | 75.0% (53.1–88.8%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis flammula | 13/20 | 65.0% (43.3–81.9%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis orientalis | 12/20 | 60.0% (38.7–78.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis orientalis | 10/20 | 50.0% (29.9–70.1%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex argenteus | 9/9 | 100.0% (70.1–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex australis | 7/7 | 100.0% (64.6–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Clematis cirrhosa | 5/20 | 25.0% (11.2–46.9%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex densus | 4/4 | 100.0% (51.0–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex eriocladus | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex eriocladus | 3/4 | 75.0% (30.1–95.4%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Ulex jussiaei | 3/3 | 100.0% (43.9–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | Bromus benekenii | 2/4 | 50.0% (15.0–85.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | all | 184/1234 | 14.9% (13.0–17.0%) | fail (≤ 1%) |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | all | 169/1234 | 13.7% (11.9–15.7%) | fail (≤ 1%) |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | lookalike | 0/20 | 0.0% (0.0–16.1%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | same_genus | 168/214 | 78.5% (72.5–83.5%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | same_family | 13/500 | 2.6% (1.5–4.4%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | same_genus | 155/214 | 72.4% (66.1–78.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | same_family | 11/500 | 2.2% (1.2–3.9%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | other_plants | 3/500 | 0.6% (0.2–1.7%) | fail (≤ 1%) |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex minor | 20/20 | 100.0% (83.9–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex parviflorus | 19/20 | 95.0% (76.4–99.1%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis alpina | 18/20 | 90.0% (69.9–97.2%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis recta | 18/20 | 90.0% (69.9–97.2%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis viticella | 18/20 | 90.0% (69.9–97.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis recta | 17/20 | 85.0% (64.0–94.8%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex gallii | 17/20 | 85.0% (64.0–94.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis alpina | 15/20 | 75.0% (53.1–88.8%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis flammula | 13/20 | 65.0% (43.3–81.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis viticella | 13/20 | 65.0% (43.3–81.9%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex argenteus | 9/9 | 100.0% (70.1–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis orientalis | 8/20 | 40.0% (21.9–61.3%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex australis | 7/7 | 100.0% (64.6–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis orientalis | 6/20 | 30.0% (14.5–51.9%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex densus | 4/4 | 100.0% (51.0–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex eriocladus | 4/4 | 100.0% (51.0–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Clematis cirrhosa | 3/20 | 15.0% (5.2–36.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex eriocladus | 3/4 | 75.0% (30.1–95.4%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex jussiaei | 3/3 | 100.0% (43.9–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex canescens | 2/2 | 100.0% (34.2–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | all | 233/1234 | 18.9% (16.8–21.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | Ulex erinaceus | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | all | 208/1234 | 16.9% (14.9–19.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | lookalike | 0/20 | 0.0% (0.0–16.1%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | same_genus | 162/214 | 75.7% (69.5–81.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | same_family | 44/500 | 8.8% (6.6–11.6%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | other_plants | 27/500 | 5.4% (3.7–7.7%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | same_genus | 147/214 | 68.7% (62.2–74.5%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | same_family | 37/500 | 7.4% (5.4–10.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | other_plants | 24/500 | 4.8% (3.2–7.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex minor | 20/20 | 100.0% (83.9–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex parviflorus | 19/20 | 95.0% (76.4–99.1%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis viticella | 18/20 | 90.0% (69.9–97.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex gallii | 18/20 | 90.0% (69.9–97.2%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis alpina | 17/20 | 85.0% (64.0–94.8%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis recta | 16/20 | 80.0% (58.4–91.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis alpina | 13/20 | 65.0% (43.3–81.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis recta | 13/20 | 65.0% (43.3–81.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis viticella | 13/20 | 65.0% (43.3–81.9%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis flammula | 10/20 | 50.0% (29.9–70.1%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex argenteus | 9/9 | 100.0% (70.1–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex australis | 7/7 | 100.0% (64.6–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis orientalis | 6/20 | 30.0% (14.5–51.9%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis cirrhosa | 5/20 | 25.0% (11.2–46.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Clematis cirrhosa | 4/20 | 20.0% (8.1–41.6%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex densus | 4/4 | 100.0% (51.0–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex eriocladus | 4/4 | 100.0% (51.0–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Bromus benekenii | 3/4 | 75.0% (30.1–95.4%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex eriocladus | 3/4 | 75.0% (30.1–95.4%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | Ulex jussiaei | 3/3 | 100.0% (43.9–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | all | 217/1234 | 17.6% (15.6–19.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | all | 209/1234 | 16.9% (14.9–19.1%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | lookalike | 0/20 | 0.0% (0.0–16.1%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | same_genus | 184/214 | 86.0% (80.7–90.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | same_family | 25/500 | 5.0% (3.4–7.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | same_genus | 183/214 | 85.5% (80.2–89.6%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | same_family | 18/500 | 3.6% (2.3–5.6%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | other_plants | 8/500 | 1.6% (0.8–3.1%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Ulex minor | 20/20 | 100.0% (83.9–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Clematis recta | 19/20 | 95.0% (76.4–99.1%) | — |
@@ -1323,63 +1323,63 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Clematis flammula | 15/20 | 75.0% (53.1–88.8%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Clematis orientalis | 15/20 | 75.0% (53.1–88.8%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Ulex argenteus | 9/9 | 100.0% (70.1–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Clematis cirrhosa | 7/20 | 35.0% (18.1–56.7%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Ulex australis | 7/7 | 100.0% (64.6–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Clematis cirrhosa | 6/20 | 30.0% (14.5–51.9%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Ulex densus | 4/4 | 100.0% (51.0–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Ulex eriocladus | 4/4 | 100.0% (51.0–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Ulex jussiaei | 3/3 | 100.0% (43.9–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Saccharum spontaneum | 2/2 | 100.0% (34.2–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | val | 124/655 | 18.9% (16.1–22.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | Tripidium ravennae | 2/4 | 50.0% (15.0–85.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | val | 107/655 | 16.3% (13.7–19.4%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | val/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | val/same_genus | 94/114 | 82.5% (74.4–88.3%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | val/same_family | 20/271 | 7.4% (4.8–11.1%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | val/other_plants | 10/260 | 3.8% (2.1–6.9%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis viticella | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | val/same_genus | 86/114 | 75.4% (66.8–82.4%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | val/same_family | 15/271 | 5.5% (3.4–8.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | val/other_plants | 6/260 | 2.3% (1.1–4.9%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex parviflorus | 10/10 | 100.0% (72.2–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis recta | 9/10 | 90.0% (59.6–98.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex gallii | 9/10 | 90.0% (59.6–98.2%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis alpina | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis recta | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis alpina | 7/10 | 70.0% (39.7–89.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis flammula | 6/10 | 60.0% (31.3–83.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis viticella | 6/10 | 60.0% (31.3–83.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex argenteus | 5/5 | 100.0% (56.6–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis cirrhosa | 4/10 | 40.0% (16.8–68.7%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis orientalis | 4/10 | 40.0% (16.8–68.7%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex australis | 4/4 | 100.0% (51.0–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Clematis orientalis | 3/10 | 30.0% (10.8–60.3%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex densus | 3/3 | 100.0% (43.9–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex eriocladus | 3/3 | 100.0% (43.9–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex canescens | 2/2 | 100.0% (34.2–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex erinaceus | 2/2 | 100.0% (34.2–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | val | 97/655 | 14.8% (12.3–17.7%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | val/Ulex jussiaei | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | val | 88/655 | 13.4% (11.0–16.3%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | val/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | val/same_genus | 89/114 | 78.1% (69.6–84.7%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | val/same_family | 6/271 | 2.2% (1.0–4.7%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | val/same_genus | 81/114 | 71.1% (62.1–78.6%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | val/same_family | 5/271 | 1.8% (0.8–4.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | val/other_plants | 2/260 | 0.8% (0.2–2.8%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex parviflorus | 10/10 | 100.0% (72.2–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis recta | 9/10 | 90.0% (59.6–98.2%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis viticella | 9/10 | 90.0% (59.6–98.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex gallii | 9/10 | 90.0% (59.6–98.2%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis alpina | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis recta | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis alpina | 7/10 | 70.0% (39.7–89.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis flammula | 6/10 | 60.0% (31.3–83.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis viticella | 5/10 | 50.0% (23.7–76.3%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex argenteus | 5/5 | 100.0% (56.6–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex australis | 4/4 | 100.0% (51.0–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex densus | 3/3 | 100.0% (43.9–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex eriocladus | 3/3 | 100.0% (43.9–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis cirrhosa | 2/10 | 20.0% (5.7–51.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Clematis orientalis | 2/10 | 20.0% (5.7–51.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex canescens | 2/2 | 100.0% (34.2–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex erinaceus | 2/2 | 100.0% (34.2–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | val | 119/655 | 18.2% (15.4–21.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex jussiaei | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | val/Ulex micranthus | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | val | 105/655 | 16.0% (13.4–19.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | val/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | val/same_genus | 86/114 | 75.4% (66.8–82.4%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | val/same_family | 23/271 | 8.5% (5.7–12.4%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | val/other_plants | 10/260 | 3.8% (2.1–6.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | val/same_genus | 78/114 | 68.4% (59.4–76.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | val/same_family | 19/271 | 7.0% (4.5–10.7%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | val/other_plants | 8/260 | 3.1% (1.6–6.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex parviflorus | 10/10 | 100.0% (72.2–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Clematis recta | 9/10 | 90.0% (59.6–98.2%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Clematis viticella | 9/10 | 90.0% (59.6–98.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex gallii | 9/10 | 90.0% (59.6–98.2%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Clematis alpina | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Clematis alpina | 7/10 | 70.0% (39.7–89.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Clematis recta | 6/10 | 60.0% (31.3–83.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Clematis viticella | 6/10 | 60.0% (31.3–83.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex argenteus | 5/5 | 100.0% (56.6–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Clematis flammula | 4/10 | 40.0% (16.8–68.7%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex australis | 4/4 | 100.0% (51.0–100.0%) | — |
@@ -1387,12 +1387,12 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex densus | 3/3 | 100.0% (43.9–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex eriocladus | 3/3 | 100.0% (43.9–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Bromus benekenii | 2/2 | 100.0% (34.2–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex canescens | 2/2 | 100.0% (34.2–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex jussiaei | 2/2 | 100.0% (34.2–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | val | 119/655 | 18.2% (15.4–21.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | val/Ulex micranthus | 2/2 | 100.0% (34.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | val | 115/655 | 17.6% (14.8–20.7%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | val/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | val/same_genus | 99/114 | 86.8% (79.4–91.9%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | val/same_family | 13/271 | 4.8% (2.8–8.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | val/same_family | 9/271 | 3.3% (1.8–6.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | val/other_plants | 7/260 | 2.7% (1.3–5.5%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Ulex gallii | 10/10 | 100.0% (72.2–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
@@ -1409,70 +1409,70 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Ulex eriocladus | 3/3 | 100.0% (43.9–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Ulex canescens | 2/2 | 100.0% (34.2–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | val/Ulex erinaceus | 2/2 | 100.0% (34.2–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | test | 112/579 | 19.3% (16.3–22.8%) | pass (≤ 27%) |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | test | 100/579 | 17.3% (14.4–20.6%) | pass (≤ 24%) |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | test/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | test/same_genus | 84/100 | 84.0% (75.6–89.9%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | test/same_family | 17/229 | 7.4% (4.7–11.6%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | test/other_plants | 11/240 | 4.6% (2.6–8.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Clematis alpina | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | test/same_genus | 79/100 | 79.0% (70.0–85.8%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | test/same_family | 13/229 | 5.7% (3.3–9.5%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_wrong_subject | test/other_plants | 8/240 | 3.3% (1.7–6.4%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Clematis recta | 10/10 | 100.0% (72.2–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Clematis viticella | 10/10 | 100.0% (72.2–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Clematis viticella | 9/10 | 90.0% (59.6–98.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Ulex gallii | 9/10 | 90.0% (59.6–98.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Ulex parviflorus | 9/10 | 90.0% (59.6–98.2%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Clematis orientalis | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Clematis alpina | 8/10 | 80.0% (49.0–94.3%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Clematis flammula | 7/10 | 70.0% (39.7–89.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Clematis orientalis | 7/10 | 70.0% (39.7–89.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Ulex argenteus | 4/4 | 100.0% (51.0–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Ulex australis | 3/3 | 100.0% (43.9–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Actaea spicata | 1/1 | 100.0% (20.7–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Adenocarpus decorticans | 1/1 | 100.0% (20.7–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Ammannia coccinea | 1/1 | 100.0% (20.7–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Ampelodesmos mauritanicus | 1/1 | 100.0% (20.7–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Avena sterilis | 1/3 | 33.3% (6.1–79.2%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | test | 87/579 | 15.0% (12.3–18.2%) | fail (≤ 1%) |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Bromus benekenii | 1/2 | 50.0% (9.5–90.5%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_worst_species | test/Clematis cirrhosa | 1/10 | 10.0% (1.8–40.4%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | test | 81/579 | 14.0% (11.4–17.1%) | fail (≤ 1%) |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | test/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | test/same_genus | 79/100 | 79.0% (70.0–85.8%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | test/same_family | 7/229 | 3.1% (1.5–6.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | test/same_genus | 74/100 | 74.0% (64.6–81.6%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | test/same_family | 6/229 | 2.6% (1.2–5.6%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_wrong_subject | test/other_plants | 1/240 | 0.4% (0.1–2.3%) | fail (≤ 1%) |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis alpina | 10/10 | 100.0% (72.2–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis recta | 9/10 | 90.0% (59.6–98.2%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis viticella | 9/10 | 90.0% (59.6–98.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Ulex parviflorus | 9/10 | 90.0% (59.6–98.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis alpina | 8/10 | 80.0% (49.0–94.3%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis viticella | 8/10 | 80.0% (49.0–94.3%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Ulex gallii | 8/10 | 80.0% (49.0–94.3%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis flammula | 7/10 | 70.0% (39.7–89.2%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis orientalis | 6/10 | 60.0% (31.3–83.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis orientalis | 5/10 | 50.0% (23.7–76.3%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Ulex argenteus | 4/4 | 100.0% (51.0–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Ulex australis | 3/3 | 100.0% (43.9–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Actaea spicata | 1/1 | 100.0% (20.7–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Adenocarpus decorticans | 1/1 | 100.0% (20.7–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Clematis cirrhosa | 1/10 | 10.0% (1.8–40.4%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Echinospartum horridum | 1/1 | 100.0% (20.7–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Genista hispanica | 1/1 | 100.0% (20.7–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | test | 114/579 | 19.7% (16.7–23.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_worst_species | test/Genista triacanthos | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | test | 103/579 | 17.8% (14.9–21.1%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | test/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | test/same_genus | 76/100 | 76.0% (66.8–83.3%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | test/same_family | 21/229 | 9.2% (6.1–13.6%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | test/other_plants | 17/240 | 7.1% (4.5–11.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | test/same_genus | 69/100 | 69.0% (59.4–77.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | test/same_family | 18/229 | 7.9% (5.0–12.1%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_wrong_subject | test/other_plants | 16/240 | 6.7% (4.1–10.6%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Ulex minor | 10/10 | 100.0% (72.2–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Clematis alpina | 9/10 | 90.0% (59.6–98.2%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Clematis viticella | 9/10 | 90.0% (59.6–98.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Ulex gallii | 9/10 | 90.0% (59.6–98.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Ulex parviflorus | 9/10 | 90.0% (59.6–98.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Clematis recta | 7/10 | 70.0% (39.7–89.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Clematis viticella | 7/10 | 70.0% (39.7–89.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Clematis alpina | 6/10 | 60.0% (31.3–83.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Clematis flammula | 6/10 | 60.0% (31.3–83.2%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Clematis orientalis | 5/10 | 50.0% (23.7–76.3%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Ulex argenteus | 4/4 | 100.0% (51.0–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Ulex australis | 3/3 | 100.0% (43.9–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Clematis cirrhosa | 2/10 | 20.0% (5.7–51.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Actaea spicata | 1/1 | 100.0% (20.7–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Adenocarpus decorticans | 1/1 | 100.0% (20.7–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Ammannia coccinea | 1/1 | 100.0% (20.7–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Avena fatua | 1/1 | 100.0% (20.7–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | test | 98/579 | 16.9% (14.1–20.2%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_worst_species | test/Berberis vulgaris | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | test | 94/579 | 16.2% (13.5–19.5%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | test/lookalike | 0/10 | 0.0% (0.0–27.8%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | test/same_genus | 85/100 | 85.0% (76.7–90.7%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | test/same_family | 12/229 | 5.2% (3.0–8.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | test/same_genus | 84/100 | 84.0% (75.6–89.9%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | test/same_family | 9/229 | 3.9% (2.1–7.3%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_wrong_subject | test/other_plants | 1/240 | 0.4% (0.1–2.3%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Clematis alpina | 10/10 | 100.0% (72.2–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Clematis recta | 10/10 | 100.0% (72.2–100.0%) | — |
@@ -1484,11 +1484,11 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Clematis orientalis | 8/10 | 80.0% (49.0–94.3%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Ulex argenteus | 4/4 | 100.0% (51.0–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Ulex australis | 3/3 | 100.0% (43.9–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Clematis cirrhosa | 2/10 | 20.0% (5.7–51.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Actaea spicata | 1/1 | 100.0% (20.7–100.0%) | — |
 | target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Ampelodesmos mauritanicus | 1/1 | 100.0% (20.7–100.0%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Avena sterilis | 1/3 | 33.3% (6.1–79.2%) | — |
-| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Dorycnopsis gerardi | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Clematis cirrhosa | 1/10 | 10.0% (1.8–40.4%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Echinospartum horridum | 1/1 | 100.0% (20.7–100.0%) | — |
+| target-false-alarms | plantclef2024-v6-target-false-alarms | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_worst_species | test/Genista hispanica | 1/1 | 100.0% (20.7–100.0%) | — |
 | whole-photo-species | danish-roadside-publisher-baseline | danish-roadside | held-out | released_cutoffs_recall | all | 642/778 | 82.5% (79.7–85.0%) | — |
 | whole-photo-species | danish-roadside-publisher-baseline | danish-roadside | held-out | released_cutoffs_recall | all/Solidago | 192/238 | 80.7% (75.2–85.2%) | — |
 | whole-photo-species | danish-roadside-publisher-baseline | danish-roadside | held-out | released_cutoffs_recall | all/Cytisus scoparius | 114/125 | 91.2% (84.9–95.0%) | — |
@@ -2122,21 +2122,21 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | development | 237/264 | 89.8% (85.5–92.9%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | development/Cytisus scoparius | 179/199 | 89.9% (85.0–93.4%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | development/Lupinus polyphyllus | 58/65 | 89.2% (79.4–94.7%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | held-out | 189/227 | 83.3% (77.9–87.6%) | fail (≥ 79%) |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | held-out/Cytisus scoparius | 147/161 | 91.3% (85.9–94.7%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | held-out/Lupinus polyphyllus | 42/66 | 63.6% (51.6–74.2%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | all | 177/208 | 85.1% (79.6–89.3%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | all/Cytisus scoparius | 111/125 | 88.8% (82.1–93.2%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | all/Lupinus polyphyllus | 66/83 | 79.5% (69.6–86.8%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test | 189/227 | 83.3% (77.9–87.6%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/Cytisus scoparius | 147/161 | 91.3% (85.9–94.7%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/Lupinus polyphyllus | 42/66 | 63.6% (51.6–74.2%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/distance-filtered | 159/186 | 85.5% (79.7–89.8%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/distance-filtered/Cytisus scoparius | 119/131 | 90.8% (84.7–94.7%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/distance-filtered/Lupinus polyphyllus | 40/55 | 72.7% (59.8–82.7%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel | 81/97 | 83.5% (74.9–89.6%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel/Cytisus scoparius | 38/46 | 82.6% (69.3–90.9%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel/Lupinus polyphyllus | 43/51 | 84.3% (72.0–91.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | held-out | 187/227 | 82.4% (76.9–86.8%) | fail (≥ 79%) |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | held-out/Cytisus scoparius | 146/161 | 90.7% (85.2–94.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | held-out/Lupinus polyphyllus | 41/66 | 62.1% (50.1–72.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | all | 175/208 | 84.1% (78.6–88.5%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | all/Cytisus scoparius | 110/125 | 88.0% (81.1–92.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | all/Lupinus polyphyllus | 65/83 | 78.3% (68.3–85.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test | 187/227 | 82.4% (76.9–86.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/Cytisus scoparius | 146/161 | 90.7% (85.2–94.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/Lupinus polyphyllus | 41/66 | 62.1% (50.1–72.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/distance-filtered | 157/186 | 84.4% (78.5–88.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/distance-filtered/Cytisus scoparius | 118/131 | 90.1% (83.8–94.1%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/distance-filtered/Lupinus polyphyllus | 39/55 | 70.9% (57.9–81.2%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel | 79/97 | 81.4% (72.6–87.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel/Cytisus scoparius | 37/46 | 80.4% (66.8–89.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel/Lupinus polyphyllus | 42/51 | 82.4% (69.7–90.4%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel/distance-filtered | 0/0 | unmeasured | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel/distance-filtered/Cytisus scoparius | 0/0 | unmeasured | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel/distance-filtered/Lupinus polyphyllus | 0/0 | unmeasured | — |
@@ -2146,60 +2146,60 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | held-out | 172/227 | 75.8% (69.8–80.9%) | fail (≥ 73%) |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | held-out/Cytisus scoparius | 136/161 | 84.5% (78.1–89.3%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | held-out/Lupinus polyphyllus | 36/66 | 54.5% (42.6–66.0%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | all | 160/208 | 76.9% (70.7–82.1%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | all/Cytisus scoparius | 103/125 | 82.4% (74.8–88.1%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | all/Lupinus polyphyllus | 57/83 | 68.7% (58.1–77.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | all | 158/208 | 76.0% (69.7–81.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | all/Cytisus scoparius | 102/125 | 81.6% (73.9–87.4%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | all/Lupinus polyphyllus | 56/83 | 67.5% (56.8–76.6%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | test | 172/227 | 75.8% (69.8–80.9%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | test/Cytisus scoparius | 136/161 | 84.5% (78.1–89.3%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | test/Lupinus polyphyllus | 36/66 | 54.5% (42.6–66.0%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | test/distance-filtered | 145/186 | 78.0% (71.5–83.3%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | test/distance-filtered/Cytisus scoparius | 109/131 | 83.2% (75.9–88.6%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | test/distance-filtered/Lupinus polyphyllus | 36/55 | 65.5% (52.3–76.6%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel | 71/97 | 73.2% (63.6–81.0%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel/Cytisus scoparius | 34/46 | 73.9% (59.7–84.4%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel/Lupinus polyphyllus | 37/51 | 72.5% (59.1–82.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel | 69/97 | 71.1% (61.4–79.2%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel/Cytisus scoparius | 33/46 | 71.7% (57.5–82.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel/Lupinus polyphyllus | 36/51 | 70.6% (57.0–81.3%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel/distance-filtered | 0/0 | unmeasured | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel/distance-filtered/Cytisus scoparius | 0/0 | unmeasured | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel/distance-filtered/Lupinus polyphyllus | 0/0 | unmeasured | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | development | 250/264 | 94.7% (91.3–96.8%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | development/Cytisus scoparius | 193/199 | 97.0% (93.6–98.6%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | development/Lupinus polyphyllus | 57/65 | 87.7% (77.5–93.6%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | held-out | 198/227 | 87.2% (82.3–91.0%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | development | 255/264 | 96.6% (93.6–98.2%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | development/Cytisus scoparius | 191/199 | 96.0% (92.3–97.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | development/Lupinus polyphyllus | 64/65 | 98.5% (91.8–99.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | held-out | 211/227 | 93.0% (88.9–95.6%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | held-out/Cytisus scoparius | 155/161 | 96.3% (92.1–98.3%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | held-out/Lupinus polyphyllus | 43/66 | 65.2% (53.1–75.5%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | all | 188/208 | 90.4% (85.6–93.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | held-out/Lupinus polyphyllus | 56/66 | 84.8% (74.3–91.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | all | 194/208 | 93.3% (89.0–95.9%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | all/Cytisus scoparius | 122/125 | 97.6% (93.2–99.2%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | all/Lupinus polyphyllus | 66/83 | 79.5% (69.6–86.8%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test | 198/227 | 87.2% (82.3–91.0%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | all/Lupinus polyphyllus | 72/83 | 86.7% (77.8–92.4%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test | 211/227 | 93.0% (88.9–95.6%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test/Cytisus scoparius | 155/161 | 96.3% (92.1–98.3%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test/Lupinus polyphyllus | 43/66 | 65.2% (53.1–75.5%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test/distance-filtered | 167/186 | 89.8% (84.6–93.4%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test/distance-filtered/Cytisus scoparius | 126/131 | 96.2% (91.4–98.4%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test/distance-filtered/Lupinus polyphyllus | 41/55 | 74.5% (61.7–84.2%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | multilabel | 87/97 | 89.7% (82.1–94.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test/Lupinus polyphyllus | 56/66 | 84.8% (74.3–91.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test/distance-filtered | 174/186 | 93.5% (89.1–96.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test/distance-filtered/Cytisus scoparius | 127/131 | 96.9% (92.4–98.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test/distance-filtered/Lupinus polyphyllus | 47/55 | 85.5% (73.8–92.4%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | multilabel | 88/97 | 90.7% (83.3–95.0%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | multilabel/Cytisus scoparius | 44/46 | 95.7% (85.5–98.8%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | multilabel/Lupinus polyphyllus | 43/51 | 84.3% (72.0–91.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | multilabel/Lupinus polyphyllus | 44/51 | 86.3% (74.3–93.2%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | multilabel/distance-filtered | 0/0 | unmeasured | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | multilabel/distance-filtered/Cytisus scoparius | 0/0 | unmeasured | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | multilabel/distance-filtered/Lupinus polyphyllus | 0/0 | unmeasured | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | development | 235/264 | 89.0% (84.7–92.2%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | development/Cytisus scoparius | 175/199 | 87.9% (82.7–91.8%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | development/Lupinus polyphyllus | 60/65 | 92.3% (83.2–96.7%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | held-out | 195/227 | 85.9% (80.8–89.8%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | held-out/Cytisus scoparius | 145/161 | 90.1% (84.5–93.8%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | held-out/Lupinus polyphyllus | 50/66 | 75.8% (64.2–84.5%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | all | 177/208 | 85.1% (79.6–89.3%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | all/Cytisus scoparius | 109/125 | 87.2% (80.2–92.0%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | all/Lupinus polyphyllus | 68/83 | 81.9% (72.3–88.7%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test | 195/227 | 85.9% (80.8–89.8%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/Cytisus scoparius | 145/161 | 90.1% (84.5–93.8%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/Lupinus polyphyllus | 50/66 | 75.8% (64.2–84.5%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/distance-filtered | 161/186 | 86.6% (80.9–90.7%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/distance-filtered/Cytisus scoparius | 117/131 | 89.3% (82.9–93.5%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/distance-filtered/Lupinus polyphyllus | 44/55 | 80.0% (67.6–88.4%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel | 79/97 | 81.4% (72.6–87.9%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel/Cytisus scoparius | 36/46 | 78.3% (64.4–87.7%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel/Lupinus polyphyllus | 43/51 | 84.3% (72.0–91.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | held-out | 193/227 | 85.0% (79.8–89.1%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | held-out/Cytisus scoparius | 144/161 | 89.4% (83.7–93.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | held-out/Lupinus polyphyllus | 49/66 | 74.2% (62.6–83.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | all | 175/208 | 84.1% (78.6–88.5%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | all/Cytisus scoparius | 108/125 | 86.4% (79.3–91.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | all/Lupinus polyphyllus | 67/83 | 80.7% (71.0–87.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test | 193/227 | 85.0% (79.8–89.1%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/Cytisus scoparius | 144/161 | 89.4% (83.7–93.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/Lupinus polyphyllus | 49/66 | 74.2% (62.6–83.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/distance-filtered | 159/186 | 85.5% (79.7–89.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/distance-filtered/Cytisus scoparius | 116/131 | 88.5% (82.0–92.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/distance-filtered/Lupinus polyphyllus | 43/55 | 78.2% (65.6–87.1%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel | 77/97 | 79.4% (70.3–86.2%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel/Cytisus scoparius | 35/46 | 76.1% (62.1–86.1%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel/Lupinus polyphyllus | 42/51 | 82.4% (69.7–90.4%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel/distance-filtered | 0/0 | unmeasured | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel/distance-filtered/Cytisus scoparius | 0/0 | unmeasured | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel/distance-filtered/Lupinus polyphyllus | 0/0 | unmeasured | — |
@@ -2226,9 +2226,9 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | multilabel/distance-filtered/Lupinus polyphyllus | 0/0 | unmeasured | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_false_alarm_rate | test | 32/483 | 6.6% (4.7–9.2%) | fail (≤ 2%) |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_false_alarm_rate | test/distance-filtered | 28/409 | 6.8% (4.8–9.7%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_false_alarm_rate | test | 80/483 | 16.6% (13.5–20.1%) | fail (≤ 5%) |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_false_alarm_rate | test/distance-filtered | 72/409 | 17.6% (14.2–21.6%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_false_alarm_rate | test | 99/483 | 20.5% (17.1–24.3%) | — |
-| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_false_alarm_rate | test/distance-filtered | 89/409 | 21.8% (18.0–26.0%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_false_alarm_rate | test | 77/483 | 15.9% (12.9–19.5%) | fail (≤ 5%) |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_false_alarm_rate | test/distance-filtered | 69/409 | 16.9% (13.6–20.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_false_alarm_rate | test | 89/483 | 18.4% (15.2–22.1%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_false_alarm_rate | test/distance-filtered | 79/409 | 19.3% (15.8–23.4%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_false_alarm_rate | test | 15/483 | 3.1% (1.9–5.1%) | — |
 | whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_false_alarm_rate | test/distance-filtered | 15/409 | 3.7% (2.2–6.0%) | — |

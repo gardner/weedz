@@ -2425,5 +2425,5 @@
     "gate_split_policy": "ungated comparison: development split is in-sample for v6-patch-mil-dev",
     "cohort_sha256": "e194b52f4d331390d0df0a32b0e82ba70e0162c1686e469a0974134af938578f"
   },
-  "seconds": 42.34
+  "seconds": 46.0
 }

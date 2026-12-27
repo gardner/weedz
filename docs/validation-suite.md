@@ -165,9 +165,9 @@ and gate from the latest full runs.
 | Species identification | `imageweeds-species` | ImageWeeds v2 primary138 | Measured · **pass** (2/2 gates) · held-out conditional top-1 17/166 (10.2%, 6.5–15.8%); five-slot pairs 8/153 (5.2%, 2.7–10.0%) |
 | Region proposals | `phenobench-instance-recovery` | PhenoBench development64 | Measured · **pass** (2/2 gates) · held-out instance recovery 318/463 (68.7%, 64.3–72.7%) |
 | Region proposals | `cwfid-mask-coverage` | CWFID publisher test, excluding 028 | Measured · **pass** · ≥90% of assessed positive pixels covered in 20/20 photos (100%, 83.9–100%) |
-| Species identification, v6 Cascade | `plantclef2024-v6-target-species` | PlantCLEF 2024 training set's own validation/test split | Measured · **pass** (2/2 gates) · test balanced/high-precision recall 26/30 (86.7%, 70.3–94.7%), 8/10 pampas, 0/20 *Cytisus* confusion |
-| Target false alarms, v6 Cascade | `plantclef2024-v6-target-false-alarms` | PlantCLEF 2024 validation/test non-target cohort | Measured · **pass** on val-learned balanced ceiling (19.3% ≤ 27.1%); high-precision 0/20 lookalike and 1/240 (0.42%) test unrelated plants, 78.5% on non-NZ European congenerics |
-| Whole-photo species list, v6 zero-shot | `danish-roadside-v6-watchlist` | Danish roadside | Measured · held-out recall 189/227 (83.3% balanced, 91.3% *Cytisus*, 63.6% *Lupinus* vs 0.9% baseline); `v6b` 15/483 (3.1%) `7_no_species` false alarms |
+| Species identification, v6 Cascade | `plantclef2024-v6-target-species` | PlantCLEF 2024 training set's own validation/test split | Measured · **pass** (2/2 gates) · test balanced/high-precision recall 24/30 (80.0%, 62.7–90.5%; `v6b` 27/30 = 90.0%), 0/20 *Cytisus* confusion |
+| Target false alarms, v6 Cascade | `plantclef2024-v6-target-false-alarms` | PlantCLEF 2024 validation/test non-target cohort | Measured · **pass** on val-learned balanced ceiling (17.3% ≤ 24.0%); high-precision 0/20 lookalike and 1/240 (0.42%) test unrelated plants, 72.4% on non-NZ European congenerics |
+| Whole-photo species list, v6 zero-shot | `danish-roadside-v6-watchlist` | Danish roadside | Measured · held-out recall 187/227 (82.4% balanced, 90.7% *Cytisus*, 62.1% *Lupinus* vs 0.9% baseline); `v6b` 15/483 (3.1%) `7_no_species` false alarms |
 | Region proposals, v6 Patch-MIL + SAM 2.1 | `imageweeds-v6-region-recovery` | ImageWeeds v2 primary138 | Measured · comparison, ungated (dev-fitted Patch-MIL) · held-out peak-in-box 69/327 (21.1%), SAM 2.1 box recall 47/327 (14.4%) with 0 training boxes |
 | Species identification, v6 Patch-MIL | `imageweeds-v6-species` | ImageWeeds v2 primary138 | Measured · comparison, ungated (dev-fitted Patch-MIL) · held-out conditional top-1 38/47 (80.9%), localized ID 38/327 (11.6%), balanced species recall 134/153 (87.6%) |
 
@@ -711,11 +711,13 @@ against the frozen baseline cohorts ([#190](https://github.com/gardner/weedz/iss
 
 | Cohort (shared `cohort_sha256` where applicable) | Metric | November baseline | `v6` result | Δ (95% Newcombe CI, pp) |
 | --- | --- | --- | --- | --- |
-| PlantCLEF 2024 `test` (`05e2dc32…`) | Target recall (`v6_high_precision` vs `local_cue`) | 11/30 (36.7%) | 26/30 (86.7%) | **+50.0 (+25.8 to +66.8)** |
-| PlantCLEF 2024 `test` (`05e2dc32…`) | Target recall (`v6_high_precision` vs `pilot_cue`) | 16/30 (53.3%) | 26/30 (86.7%) | **+33.3 (+10.2 to +52.3)** |
-| PlantCLEF 2024 `test` (`05e2dc32…`) | *Cortaderia selloana* recall (`v6_high_precision` vs `local_cue`) | 1/10 (10.0%) | 8/10 (80.0%) | **+70.0 (+26.6 to +86.5)** |
-| Danish roadside `held-out` (`test`) | *Cytisus scoparius* recall (`v6_balanced` vs `tiles_top5`) | 2/161 (1.2%) | 147/161 (91.3%) | **+90.1 (+83.8 to +93.6)** |
-| Danish roadside `held-out` (`test`) | *Lupinus polyphyllus* recall (`v6_balanced` vs `tiles_top5`) | 0/66 (0.0%) | 42/66 (63.6%) | **+63.6 (+50.4 to +74.2)** |
+| PlantCLEF 2024 `test` (`05e2dc32…`) | Target recall (`v6_high_precision` vs `local_cue`) | 11/30 (36.7%) | 24/30 (80.0%) | **+43.3 (+18.5 to +61.5)** |
+| PlantCLEF 2024 `test` (`05e2dc32…`) | Target recall (`v6b_balanced` vs `local_cue`) | 11/30 (36.7%) | 27/30 (90.0%) | **+53.3 (+29.6 to +69.5)** |
+| PlantCLEF 2024 `test` (`05e2dc32…`) | Target recall (`v6_high_precision` vs `pilot_cue`) | 16/30 (53.3%) | 24/30 (80.0%) | **+26.7 (+2.8 to +46.8)** |
+| PlantCLEF 2024 `test` (`05e2dc32…`) | *Cortaderia selloana* recall (`v6_high_precision` vs `local_cue`) | 1/10 (10.0%) | 6/10 (60.0%) | **+50.0 (+8.2 to +74.6)** |
+| PlantCLEF 2024 `test` (`05e2dc32…`) | *Cortaderia selloana* recall (`v6b_balanced` vs `local_cue`) | 1/10 (10.0%) | 8/10 (80.0%) | **+70.0 (+26.6 to +86.5)** |
+| Danish roadside `held-out` (`test`) | *Cytisus scoparius* recall (`v6_balanced` vs `tiles_top5`) | 2/161 (1.2%) | 146/161 (90.7%) | **+89.4 (+83.1 to +93.1)** |
+| Danish roadside `held-out` (`test`) | *Lupinus polyphyllus* recall (`v6_balanced` vs `tiles_top5`) | 0/66 (0.0%) | 41/66 (62.1%) | **+62.1 (+48.9 to +72.9)** |
 | ImageWeeds `held-out` (`e194b52f…`) | `conditional_top1` | 17/166 (10.2%) | 38/47 (80.9%) | **+70.6 (+56.1 to +80.1)** |
 | ImageWeeds `held-out` (`e194b52f…`) | `localized_and_identified` | 17/327 (5.2%) | 38/327 (11.6%) | **+6.4 (+2.2 to +10.8)** |
 | ImageWeeds `held-out` (`e194b52f…`) | Image-species recall (`v6_high_precision` vs 5-slot `max_score`) | 8/153 (5.2%) | 59/153 (38.6%) | **+33.3 (+24.6 to +41.6)** |
@@ -724,27 +726,30 @@ against the frozen baseline cohorts ([#190](https://github.com/gardner/weedz/iss
 Key findings from the `v6` checks:
 
 - **PlantCLEF 2024 targets and non-targets:** `plantclef2024-v6-target-species`
-  passes both `val`-derived gates on `test` (`26/30` at balanced and
-  high-precision; `27/30` on `v6b`), with `0/20` lookalike confusion on
-  *Cytisus scoparius*. On `plantclef2024-v6-target-false-alarms` (`1,234`
-  non-target subjects deliberately enriched with all `214` same-genus subjects),
-  high-precision wrong-subject alarms are `0/20` (`0.0%`) on lookalikes and
-  `1/240` (`0.42%`, `3/500 = 0.60%` pooled) on unrelated `other_plants`, while
-  non-NZ European congenerics absent from `NZ_65_CLASSES` (*Ulex minor*,
-  *Ulex parviflorus*, *Ulex gallii*, *Clematis flammula* and *Clematis cirrhosa*)
-  account for `168/184` pooled alarms (`78.5%`). Deployments outside New Zealand
-  must add regional congeneric negative classes.
+  passes both `val`-derived gates on `test` (`24/30` = `80.0%` at balanced and
+  high-precision; `27/30` = `90.0%` and `8/10` pampas on `v6b`, while two pampas
+  photos in the ensemble rank sibling watchlist species *Cortaderia jubata* first
+  by exceedance ratio), with `0/20` lookalike confusion on *Cytisus scoparius*.
+  On `plantclef2024-v6-target-false-alarms` (`1,234` non-target subjects
+  deliberately enriched with all `214` same-genus subjects), high-precision
+  wrong-subject alarms are `0/20` (`0.0%`) on lookalikes and `1/240` (`0.42%`,
+  `3/500 = 0.60%` pooled) on unrelated `other_plants`, while non-NZ European
+  congenerics absent from `NZ_65_CLASSES` (*Ulex minor*, *Ulex parviflorus*,
+  *Ulex gallii*, *Clematis flammula* and *Clematis cirrhosa*) account for
+  `155/169` pooled alarms (`72.4%`). Deployments outside New Zealand must add
+  regional congeneric negative classes.
   [Species results](../benchmarks/validation/plantclef2024-v6-target-species.json),
   [false-alarm results](../benchmarks/validation/plantclef2024-v6-target-false-alarms.json)
 - **Danish roadside zero-shot transfer:** Trained only on New Zealand data,
-  `danish-roadside-v6-watchlist` recovers `189/227` (`83.3%`) balanced and
+  `danish-roadside-v6-watchlist` recovers `187/227` (`82.4%`) balanced and
   `172/227` (`75.8%`) high-precision `held-out` *Cytisus* and *Lupinus*
-  positives (up from `2/227` = `0.9%`). Route differences between `val` (`89.8%`)
-  and `test` (`83.3%`) put the `test` Wilson lower bound `0.9` points below the
-  `val`-derived floor (`77.9%` vs `78.8%`). On `7_no_species` (`483` verified
-  negative `test` frames), `v6b` (`Pl@ntDINO 768px`) triggers on `15/483`
-  (`3.1%`), whereas `v6a` (`PlantCLEF ViT-B/14`) triggers on `99/483` (`20.5%`),
-  lifting the ensemble above the `2%`/`5%` ceilings (`6.6%`/`16.6%`).
+  positives (`79/97` = `81.4%` on `multilabel`), up from `2/227` (`0.9%`). Route
+  differences between `val` (`89.8%`) and `test` (`82.4%`) put the `test` Wilson
+  lower bound `1.9` points below the `val`-derived floor (`76.9%` vs `78.8%`). On
+  `7_no_species` (`483` verified negative `test` frames), `v6b` (`Pl@ntDINO
+  768px`) triggers on `15/483` (`3.1%`), whereas `v6a` (`PlantCLEF ViT-B/14`)
+  triggers on `89/483` (`18.4%`), lifting the ensemble above the `2%`/`5%`
+  ceilings (`6.6%`/`15.9%`).
   [Roadside v6 results](../benchmarks/validation/danish-roadside-v6-watchlist.json)
 - **ImageWeeds weak Patch-MIL and point-seeded SAM 2.1:** Fitted strictly on the
   `71` `development` photos using weak image-level species labels only (`0`
