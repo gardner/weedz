@@ -60,10 +60,12 @@ def evidence_identity(context: RunContext) -> str:
 
 def _eligible_item(item: Item) -> bool:
     if item.source_split == "multilabel":
-        return any(g in NZ_ROADSIDE_WATCHLIST for g in item.positives)
+        return item.split == "held-out" and any(g in NZ_ROADSIDE_WATCHLIST for g in item.positives)
     if item.file_name.split("/")[1] == "7_no_species":
-        return item.source_split in {"val", "test"}
-    return any(g in NZ_ROADSIDE_WATCHLIST for g in item.positives)
+        return item.source_split == "test" and item.split == "held-out"
+    return item.source_split in {"val", "test"} and any(
+        g in NZ_ROADSIDE_WATCHLIST for g in item.positives
+    )
 
 
 def select_roadside_v6_items(items: list[Item], limit: int | None) -> list[Item]:
@@ -158,7 +160,6 @@ def _score_positives(pairs: list[tuple[Item, V6Evidence]]) -> list[Rate]:
 def _score_negatives(pairs: list[tuple[Item, V6Evidence]]) -> list[Rate]:
     negatives = [(i, ev) for i, ev in pairs if not i.positives]
     cohorts = {
-        "val": [p for p in negatives if p[0].source_split == "val"],
         "test": [p for p in negatives if p[0].source_split == "test"],
         "test/distance-filtered": [
             p for p in negatives if p[0].source_split == "test" and p[0].distance_filtered

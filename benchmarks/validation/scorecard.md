@@ -5,10 +5,10 @@
 | Stage | Checks | Gated passing | Gated failing | Gated unmeasured |
 | --- | ---: | ---: | ---: | ---: |
 | plant-presence | 2 | 6 | 28 | 6 |
-| region-proposals | 5 | 7 | 0 | 0 |
-| species-identification | 3 | 8 | 0 | 0 |
+| region-proposals | 6 | 9 | 0 | 0 |
+| species-identification | 5 | 12 | 1 | 0 |
 | target-false-alarms | 2 | 5 | 3 | 0 |
-| whole-photo-species | 2 | 1 | 0 | 0 |
+| whole-photo-species | 3 | 1 | 4 | 0 |
 
 ## Headline gates
 
@@ -32,22 +32,31 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | region-proposals | cocostuff-vegetation-proposals | component_iou_recall | all | 280/4638 | 6.0% (5.4–6.8%) | pass (≥ 5%) |
 | region-proposals | cwfid-mask-coverage | foreground_90pct_covered | all | 20/20 | 100.0% (83.9–100.0%) | pass (≥ 58%) |
 | region-proposals | imageweeds-region-recovery | box_recall | held-out | 166/327 | 50.8% (45.4–56.1%) | pass (≥ 44%) |
+| region-proposals | imageweeds-v6-region-recovery | peak_in_box_recall | held-out | 69/327 | 21.1% (17.0–25.8%) | pass (≥ 14%) |
+| region-proposals | imageweeds-v6-region-recovery | sam2_box_recall | held-out | 47/327 | 14.4% (11.0–18.6%) | pass (≥ 7%) |
 | region-proposals | openimages-plant-boxes | sam3_box_recall | all | 1155/2949 | 39.2% (37.4–40.9%) | pass (≥ 37%) |
 | region-proposals | phenobench-instance-recovery | foreground_half_covered | held-out | 34/34 | 100.0% (89.8–100.0%) | pass (≥ 73%) |
 | region-proposals | phenobench-instance-recovery | instance_recall | held-out | 318/463 | 68.7% (64.3–72.7%) | pass (≥ 45%) |
 | species-identification | imageweeds-species | conditional_top1 | held-out | 17/166 | 10.2% (6.5–15.8%) | pass (≥ 6%) |
 | species-identification | imageweeds-species | image_species_max_score_at5 | held-out | 8/153 | 5.2% (2.7–10.0%) | pass (≥ 2%) |
+| species-identification | imageweeds-v6-species | conditional_top1 | held-out | 38/47 | 80.9% (67.5–89.6%) | pass (≥ 45%) |
+| species-identification | imageweeds-v6-species | image_species_balanced_recall | held-out | 134/153 | 87.6% (81.4–91.9%) | fail (≥ 87%) |
+| species-identification | imageweeds-v6-species | image_species_max_score_at5 | held-out | 153/153 | 100.0% (97.6–100.0%) | pass (≥ 93%) |
 | species-identification | inat2021-target-species | plantclef_top1_recall | held-out | 9/16 | 56.2% (33.2–76.9%) | pass (≥ 7%) |
 | species-identification | inat2021-target-species | pilot_cue_recall | held-out | 10/16 | 62.5% (38.6–81.5%) | pass (≥ 23%) |
 | species-identification | inat2021-target-species | local_cue_recall | held-out | 10/16 | 62.5% (38.6–81.5%) | pass (≥ 18%) |
 | species-identification | plantclef2024-target-species | plantclef_top1_recall | test | 25/30 | 83.3% (66.4–92.7%) | pass (≥ 33%) |
 | species-identification | plantclef2024-target-species | pilot_cue_recall | test | 16/30 | 53.3% (36.1–69.8%) | pass (≥ 22%) |
 | species-identification | plantclef2024-target-species | local_cue_recall | test | 11/30 | 36.7% (21.9–54.5%) | pass (≥ 12%) |
+| species-identification | plantclef2024-v6-target-species | v6_balanced_recall | test | 26/30 | 86.7% (70.3–94.7%) | pass (≥ 52%) |
+| species-identification | plantclef2024-v6-target-species | v6_high_precision_recall | test | 26/30 | 86.7% (70.3–94.7%) | pass (≥ 39%) |
 | target-false-alarms | inat2021-target-false-alarms | pilot_cue_wrong_subject | all | 15/42680 | 0.0% (0.0–0.1%) | pass (≤ 1%) |
 | target-false-alarms | inat2021-target-false-alarms | local_cue_wrong_subject | all | 107/42680 | 0.3% (0.2–0.3%) | pass (≤ 1%) |
 | target-false-alarms | plantclef2024-target-false-alarms | pilot_cue_wrong_subject | all | 49/20503 | 0.2% (0.2–0.3%) | pass (≤ 1%) |
 | target-false-alarms | plantclef2024-target-false-alarms | local_cue_wrong_subject | all | 223/20503 | 1.1% (1.0–1.2%) | fail (≤ 1%) |
 | whole-photo-species | danish-roadside-species | tiles_top5_recall | held-out | 133/1145 | 11.6% (9.9–13.6%) | pass (≥ 5%) |
+| whole-photo-species | danish-roadside-v6-watchlist | v6_balanced_recall | held-out | 189/227 | 83.3% (77.9–87.6%) | fail (≥ 79%) |
+| whole-photo-species | danish-roadside-v6-watchlist | v6_high_precision_recall | held-out | 172/227 | 75.8% (69.8–80.9%) | fail (≥ 73%) |
 
 ## Full results
 
@@ -193,6 +202,54 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | region-proposals | imageweeds-region-recovery | ImageWeeds v2 primary138 | validation | box_recall | held-out/taxon:Ambrosia artemisiifolia | 49/81 | 60.5% (49.6–70.4%) | — |
 | region-proposals | imageweeds-region-recovery | ImageWeeds v2 primary138 | validation | box_recall | held-out/taxon:Bassia scoparia | 39/76 | 51.3% (40.3–62.2%) | — |
 | region-proposals | imageweeds-region-recovery | ImageWeeds v2 primary138 | validation | box_recall | held-out/taxon:Erigeron canadensis | 30/57 | 52.6% (39.9–65.0%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | all | 146/645 | 22.6% (19.6–26.0%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | crop:maize | 95/417 | 22.8% (19.0–27.0%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | crop:soybean | 51/228 | 22.4% (17.4–28.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | taxon:Amaranthus retroflexus | 29/101 | 28.7% (20.8–38.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | taxon:Amaranthus tuberculatus | 22/118 | 18.6% (12.6–26.6%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | taxon:Ambrosia artemisiifolia | 53/176 | 30.1% (23.8–37.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | taxon:Bassia scoparia | 34/142 | 23.9% (17.7–31.6%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | taxon:Erigeron canadensis | 8/108 | 7.4% (3.8–13.9%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | all | 92/645 | 14.3% (11.8–17.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | crop:maize | 59/417 | 14.1% (11.1–17.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | crop:soybean | 33/228 | 14.5% (10.5–19.6%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | taxon:Amaranthus retroflexus | 20/101 | 19.8% (13.2–28.6%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | taxon:Amaranthus tuberculatus | 11/118 | 9.3% (5.3–15.9%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | taxon:Ambrosia artemisiifolia | 38/176 | 21.6% (16.2–28.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | taxon:Bassia scoparia | 20/142 | 14.1% (9.3–20.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | taxon:Erigeron canadensis | 3/108 | 2.8% (0.9–7.9%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development | 77/318 | 24.2% (19.8–29.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development/crop:maize | 63/237 | 26.6% (21.4–32.5%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development/crop:soybean | 14/81 | 17.3% (10.6–26.9%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development/taxon:Amaranthus retroflexus | 15/55 | 27.3% (17.3–40.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development/taxon:Amaranthus tuberculatus | 12/51 | 23.5% (14.0–36.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development/taxon:Ambrosia artemisiifolia | 29/95 | 30.5% (22.2–40.4%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development/taxon:Bassia scoparia | 15/66 | 22.7% (14.3–34.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | development/taxon:Erigeron canadensis | 6/51 | 11.8% (5.5–23.4%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development | 45/318 | 14.2% (10.7–18.4%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/crop:maize | 38/237 | 16.0% (11.9–21.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/crop:soybean | 7/81 | 8.6% (4.2–16.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/taxon:Amaranthus retroflexus | 10/55 | 18.2% (10.2–30.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/taxon:Amaranthus tuberculatus | 6/51 | 11.8% (5.5–23.4%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/taxon:Ambrosia artemisiifolia | 20/95 | 21.1% (14.1–30.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/taxon:Bassia scoparia | 7/66 | 10.6% (5.2–20.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | development/taxon:Erigeron canadensis | 2/51 | 3.9% (1.1–13.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out | 69/327 | 21.1% (17.0–25.8%) | pass (≥ 14%) |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/crop:maize | 32/180 | 17.8% (12.9–24.0%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/crop:soybean | 37/147 | 25.2% (18.8–32.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/taxon:Amaranthus retroflexus | 14/46 | 30.4% (19.1–44.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/taxon:Amaranthus tuberculatus | 10/67 | 14.9% (8.3–25.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/taxon:Ambrosia artemisiifolia | 24/81 | 29.6% (20.8–40.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/taxon:Bassia scoparia | 19/76 | 25.0% (16.6–35.8%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | peak_in_box_recall | held-out/taxon:Erigeron canadensis | 2/57 | 3.5% (1.0–11.9%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out | 47/327 | 14.4% (11.0–18.6%) | pass (≥ 7%) |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/crop:maize | 21/180 | 11.7% (7.8–17.2%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/crop:soybean | 26/147 | 17.7% (12.4–24.7%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/taxon:Amaranthus retroflexus | 10/46 | 21.7% (12.3–35.6%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/taxon:Amaranthus tuberculatus | 5/67 | 7.5% (3.2–16.3%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/taxon:Ambrosia artemisiifolia | 18/81 | 22.2% (14.5–32.4%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/taxon:Bassia scoparia | 13/76 | 17.1% (10.3–27.1%) | — |
+| region-proposals | imageweeds-v6-region-recovery | ImageWeeds v2 primary138 | held-out | sam2_box_recall | held-out/taxon:Erigeron canadensis | 1/57 | 1.8% (0.3–9.3%) | — |
 | region-proposals | openimages-plant-boxes | Open Images V7 validation | held-out | sam3_box_recall | all | 1155/2949 | 39.2% (37.4–40.9%) | pass (≥ 37%) |
 | region-proposals | openimages-plant-boxes | Open Images V7 validation | held-out | sam3_box_recall | small | 500/1468 | 34.1% (31.7–36.5%) | — |
 | region-proposals | openimages-plant-boxes | Open Images V7 validation | held-out | sam3_box_recall | medium | 374/824 | 45.4% (42.0–48.8%) | — |
@@ -438,6 +495,150 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | imageweeds-species | ImageWeeds v2 primary138 | validation | source_box_top5 | held-out/taxon:Ambrosia artemisiifolia | 50/81 | 61.7% (50.8–71.6%) | — |
 | species-identification | imageweeds-species | ImageWeeds v2 primary138 | validation | source_box_top5 | held-out/taxon:Bassia scoparia | 18/76 | 23.7% (15.5–34.4%) | — |
 | species-identification | imageweeds-species | ImageWeeds v2 primary138 | validation | source_box_top5 | held-out/taxon:Erigeron canadensis | 14/57 | 24.6% (15.2–37.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | all | 73/92 | 79.3% (70.0–86.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | crop:maize | 45/59 | 76.3% (64.0–85.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | crop:soybean | 28/33 | 84.8% (69.1–93.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | taxon:Amaranthus retroflexus | 16/20 | 80.0% (58.4–91.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | taxon:Amaranthus tuberculatus | 5/11 | 45.5% (21.3–72.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | taxon:Ambrosia artemisiifolia | 37/38 | 97.4% (86.5–99.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | taxon:Bassia scoparia | 13/20 | 65.0% (43.3–81.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | taxon:Erigeron canadensis | 2/3 | 66.7% (20.8–93.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | all | 92/92 | 100.0% (96.0–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | crop:maize | 59/59 | 100.0% (93.9–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | crop:soybean | 33/33 | 100.0% (89.6–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | taxon:Amaranthus retroflexus | 20/20 | 100.0% (83.9–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | taxon:Amaranthus tuberculatus | 11/11 | 100.0% (74.1–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | taxon:Ambrosia artemisiifolia | 38/38 | 100.0% (90.8–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | taxon:Bassia scoparia | 20/20 | 100.0% (83.9–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | taxon:Erigeron canadensis | 3/3 | 100.0% (43.9–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | all | 144/387 | 37.2% (32.5–42.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | crop:maize | 91/211 | 43.1% (36.6–49.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | crop:soybean | 53/176 | 30.1% (23.8–37.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | taxon:Amaranthus retroflexus | 33/90 | 36.7% (27.4–47.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | taxon:Amaranthus tuberculatus | 2/88 | 2.3% (0.6–7.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | taxon:Ambrosia artemisiifolia | 22/66 | 33.3% (23.2–45.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | taxon:Bassia scoparia | 60/70 | 85.7% (75.7–92.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | taxon:Erigeron canadensis | 27/73 | 37.0% (26.8–48.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | all | 280/303 | 92.4% (88.9–94.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | crop:maize | 185/194 | 95.4% (91.4–97.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | crop:soybean | 95/109 | 87.2% (79.6–92.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | taxon:Amaranthus retroflexus | 43/48 | 89.6% (77.8–95.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | taxon:Amaranthus tuberculatus | 37/50 | 74.0% (60.4–84.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | taxon:Ambrosia artemisiifolia | 69/72 | 95.8% (88.5–98.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | taxon:Bassia scoparia | 67/68 | 98.5% (92.1–99.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | taxon:Erigeron canadensis | 64/65 | 98.5% (91.8–99.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | all | 303/303 | 100.0% (98.7–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | crop:maize | 194/194 | 100.0% (98.1–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | crop:soybean | 109/109 | 100.0% (96.6–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | taxon:Amaranthus retroflexus | 48/48 | 100.0% (92.6–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | taxon:Amaranthus tuberculatus | 50/50 | 100.0% (92.9–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | taxon:Ambrosia artemisiifolia | 72/72 | 100.0% (94.9–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | taxon:Bassia scoparia | 68/68 | 100.0% (94.7–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | taxon:Erigeron canadensis | 65/65 | 100.0% (94.4–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | all | 73/645 | 11.3% (9.1–14.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | crop:maize | 45/417 | 10.8% (8.2–14.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | crop:soybean | 28/228 | 12.3% (8.6–17.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | taxon:Amaranthus retroflexus | 16/101 | 15.8% (10.0–24.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | taxon:Amaranthus tuberculatus | 5/118 | 4.2% (1.8–9.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | taxon:Ambrosia artemisiifolia | 37/176 | 21.0% (15.7–27.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | taxon:Bassia scoparia | 13/142 | 9.2% (5.4–15.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | taxon:Erigeron canadensis | 2/108 | 1.9% (0.5–6.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development | 35/45 | 77.8% (63.7–87.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/crop:maize | 29/38 | 76.3% (60.8–87.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/crop:soybean | 6/7 | 85.7% (48.7–97.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/taxon:Amaranthus retroflexus | 8/10 | 80.0% (49.0–94.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/taxon:Amaranthus tuberculatus | 2/6 | 33.3% (9.7–70.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/taxon:Ambrosia artemisiifolia | 20/20 | 100.0% (83.9–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/taxon:Bassia scoparia | 3/7 | 42.9% (15.8–75.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | development/taxon:Erigeron canadensis | 2/2 | 100.0% (34.2–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development | 45/45 | 100.0% (92.1–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development/crop:maize | 38/38 | 100.0% (90.8–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development/crop:soybean | 7/7 | 100.0% (64.6–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development/taxon:Amaranthus retroflexus | 10/10 | 100.0% (72.2–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development/taxon:Amaranthus tuberculatus | 6/6 | 100.0% (61.0–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development/taxon:Ambrosia artemisiifolia | 20/20 | 100.0% (83.9–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development/taxon:Bassia scoparia | 7/7 | 100.0% (64.6–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | development/taxon:Erigeron canadensis | 2/2 | 100.0% (34.2–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development | 67/205 | 32.7% (26.6–39.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/crop:maize | 52/138 | 37.7% (30.0–46.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/crop:soybean | 15/67 | 22.4% (14.1–33.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/taxon:Amaranthus retroflexus | 15/47 | 31.9% (20.4–46.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/taxon:Amaranthus tuberculatus | 0/47 | 0.0% (0.0–7.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/taxon:Ambrosia artemisiifolia | 9/32 | 28.1% (15.6–45.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/taxon:Bassia scoparia | 33/40 | 82.5% (68.1–91.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | development/taxon:Erigeron canadensis | 10/39 | 25.6% (14.6–41.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development | 146/150 | 97.3% (93.3–99.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/crop:maize | 110/112 | 98.2% (93.7–99.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/crop:soybean | 36/38 | 94.7% (82.7–98.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/taxon:Amaranthus retroflexus | 23/24 | 95.8% (79.8–99.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/taxon:Amaranthus tuberculatus | 21/24 | 87.5% (69.0–95.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/taxon:Ambrosia artemisiifolia | 39/39 | 100.0% (91.0–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/taxon:Bassia scoparia | 31/31 | 100.0% (89.0–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | development/taxon:Erigeron canadensis | 32/32 | 100.0% (89.3–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development | 150/150 | 100.0% (97.5–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development/crop:maize | 112/112 | 100.0% (96.7–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development/crop:soybean | 38/38 | 100.0% (90.8–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development/taxon:Amaranthus retroflexus | 24/24 | 100.0% (86.2–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development/taxon:Amaranthus tuberculatus | 24/24 | 100.0% (86.2–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development/taxon:Ambrosia artemisiifolia | 39/39 | 100.0% (91.0–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development/taxon:Bassia scoparia | 31/31 | 100.0% (89.0–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | development/taxon:Erigeron canadensis | 32/32 | 100.0% (89.3–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development | 35/318 | 11.0% (8.0–14.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/crop:maize | 29/237 | 12.2% (8.7–17.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/crop:soybean | 6/81 | 7.4% (3.4–15.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/taxon:Amaranthus retroflexus | 8/55 | 14.5% (7.6–26.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/taxon:Amaranthus tuberculatus | 2/51 | 3.9% (1.1–13.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/taxon:Ambrosia artemisiifolia | 20/95 | 21.1% (14.1–30.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/taxon:Bassia scoparia | 3/66 | 4.5% (1.6–12.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | development/taxon:Erigeron canadensis | 2/51 | 3.9% (1.1–13.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out | 38/47 | 80.9% (67.5–89.6%) | pass (≥ 45%) |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/crop:maize | 16/21 | 76.2% (54.9–89.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/crop:soybean | 22/26 | 84.6% (66.5–93.8%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/taxon:Amaranthus retroflexus | 8/10 | 80.0% (49.0–94.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/taxon:Amaranthus tuberculatus | 3/5 | 60.0% (23.1–88.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/taxon:Ambrosia artemisiifolia | 17/18 | 94.4% (74.2–99.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/taxon:Bassia scoparia | 10/13 | 76.9% (49.7–91.8%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top1 | held-out/taxon:Erigeron canadensis | 0/1 | 0.0% (0.0–79.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out | 47/47 | 100.0% (92.4–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out/crop:maize | 21/21 | 100.0% (84.5–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out/crop:soybean | 26/26 | 100.0% (87.1–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out/taxon:Amaranthus retroflexus | 10/10 | 100.0% (72.2–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out/taxon:Amaranthus tuberculatus | 5/5 | 100.0% (56.6–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out/taxon:Ambrosia artemisiifolia | 18/18 | 100.0% (82.4–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out/taxon:Bassia scoparia | 13/13 | 100.0% (77.2–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | conditional_top5 | held-out/taxon:Erigeron canadensis | 1/1 | 100.0% (20.7–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out | 77/182 | 42.3% (35.4–49.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/crop:maize | 39/73 | 53.4% (42.1–64.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/crop:soybean | 38/109 | 34.9% (26.6–44.2%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/taxon:Amaranthus retroflexus | 18/43 | 41.9% (28.4–56.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/taxon:Amaranthus tuberculatus | 2/41 | 4.9% (1.3–16.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/taxon:Ambrosia artemisiifolia | 13/34 | 38.2% (23.9–55.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/taxon:Bassia scoparia | 27/30 | 90.0% (74.4–96.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_false_alarm_rate | held-out/taxon:Erigeron canadensis | 17/34 | 50.0% (34.1–65.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out | 134/153 | 87.6% (81.4–91.9%) | fail (≥ 87%) |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/crop:maize | 75/82 | 91.5% (83.4–95.8%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/crop:soybean | 59/71 | 83.1% (72.7–90.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/taxon:Amaranthus retroflexus | 20/24 | 83.3% (64.1–93.3%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/taxon:Amaranthus tuberculatus | 16/26 | 61.5% (42.5–77.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/taxon:Ambrosia artemisiifolia | 30/33 | 90.9% (76.4–96.9%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/taxon:Bassia scoparia | 36/37 | 97.3% (86.2–99.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_balanced_recall | held-out/taxon:Erigeron canadensis | 32/33 | 97.0% (84.7–99.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out | 153/153 | 100.0% (97.6–100.0%) | pass (≥ 93%) |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out/crop:maize | 82/82 | 100.0% (95.5–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out/crop:soybean | 71/71 | 100.0% (94.9–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out/taxon:Amaranthus retroflexus | 24/24 | 100.0% (86.2–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out/taxon:Amaranthus tuberculatus | 26/26 | 100.0% (87.1–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out/taxon:Ambrosia artemisiifolia | 33/33 | 100.0% (89.6–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out/taxon:Bassia scoparia | 37/37 | 100.0% (90.6–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | image_species_max_score_at5 | held-out/taxon:Erigeron canadensis | 33/33 | 100.0% (89.6–100.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out | 38/327 | 11.6% (8.6–15.5%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/crop:maize | 16/180 | 8.9% (5.5–14.0%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/crop:soybean | 22/147 | 15.0% (10.1–21.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/taxon:Amaranthus retroflexus | 8/46 | 17.4% (9.1–30.7%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/taxon:Amaranthus tuberculatus | 3/67 | 4.5% (1.5–12.4%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/taxon:Ambrosia artemisiifolia | 17/81 | 21.0% (13.5–31.1%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/taxon:Bassia scoparia | 10/76 | 13.2% (7.3–22.6%) | — |
+| species-identification | imageweeds-v6-species | ImageWeeds v2 primary138 | held-out | localized_and_identified | held-out/taxon:Erigeron canadensis | 0/57 | 0.0% (0.0–6.3%) | — |
 | species-identification | inat2021-target-species | iNat2021 validation | validation | plantclef_top1_recall | all | 16/30 | 53.3% (36.1–69.8%) | — |
 | species-identification | inat2021-target-species | iNat2021 validation | validation | plantclef_top5_recall | all | 26/30 | 86.7% (70.3–94.7%) | — |
 | species-identification | inat2021-target-species | iNat2021 validation | validation | bioclip_top1_recall | all | 28/30 | 93.3% (78.7–98.2%) | — |
@@ -666,6 +867,96 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | species-identification | plantclef2024-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | pilot_cue_confusion | test/Cytisus scoparius | 0/10 | 0.0% (0.0–27.8%) | — |
 | species-identification | plantclef2024-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | local_cue_confusion | test | 1/10 | 10.0% (1.8–40.4%) | — |
 | species-identification | plantclef2024-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | local_cue_confusion | test/Cytisus scoparius | 1/10 | 10.0% (1.8–40.4%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | all | 54/60 | 90.0% (79.9–95.3%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | all | 53/60 | 88.3% (77.8–94.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | all | 50/60 | 83.3% (72.0–90.7%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | all | 49/60 | 81.7% (70.1–89.4%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | all | 55/60 | 91.7% (81.9–96.4%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | Clematis vitalba | 18/20 | 90.0% (69.9–97.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | Clematis vitalba | 18/20 | 90.0% (69.9–97.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | Clematis vitalba | 18/20 | 90.0% (69.9–97.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | Clematis vitalba | 18/20 | 90.0% (69.9–97.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | Clematis vitalba | 18/20 | 90.0% (69.9–97.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | Cortaderia selloana | 17/20 | 85.0% (64.0–94.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | Cortaderia selloana | 17/20 | 85.0% (64.0–94.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | Cortaderia selloana | 16/20 | 80.0% (58.4–91.9%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | Cortaderia selloana | 16/20 | 80.0% (58.4–91.9%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | Cortaderia selloana | 18/20 | 90.0% (69.9–97.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | Ulex europaeus | 19/20 | 95.0% (76.4–99.1%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | Ulex europaeus | 18/20 | 90.0% (69.9–97.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | Ulex europaeus | 16/20 | 80.0% (58.4–91.9%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | Ulex europaeus | 15/20 | 75.0% (53.1–88.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | Ulex europaeus | 19/20 | 95.0% (76.4–99.1%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_confusion | all | 0/20 | 0.0% (0.0–16.1%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_confusion | Cytisus scoparius | 0/20 | 0.0% (0.0–16.1%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_confusion | all | 0/20 | 0.0% (0.0–16.1%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_confusion | Cytisus scoparius | 0/20 | 0.0% (0.0–16.1%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_confusion | all | 0/20 | 0.0% (0.0–16.1%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_confusion | Cytisus scoparius | 0/20 | 0.0% (0.0–16.1%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_confusion | all | 0/20 | 0.0% (0.0–16.1%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_confusion | Cytisus scoparius | 0/20 | 0.0% (0.0–16.1%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_confusion | all | 0/20 | 0.0% (0.0–16.1%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_confusion | Cytisus scoparius | 0/20 | 0.0% (0.0–16.1%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | val | 28/30 | 93.3% (78.7–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | val | 27/30 | 90.0% (74.4–96.5%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | val | 24/30 | 80.0% (62.7–90.5%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | val | 25/30 | 83.3% (66.4–92.7%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | val | 28/30 | 93.3% (78.7–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | val/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | val/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | val/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | val/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | val/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | val/Cortaderia selloana | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | val/Cortaderia selloana | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | val/Cortaderia selloana | 8/10 | 80.0% (49.0–94.3%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | val/Cortaderia selloana | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | val/Cortaderia selloana | 10/10 | 100.0% (72.2–100.0%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | val/Ulex europaeus | 10/10 | 100.0% (72.2–100.0%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | val/Ulex europaeus | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | val/Ulex europaeus | 7/10 | 70.0% (39.7–89.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | val/Ulex europaeus | 7/10 | 70.0% (39.7–89.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | val/Ulex europaeus | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_confusion | val | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_confusion | val/Cytisus scoparius | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_confusion | val | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_confusion | val/Cytisus scoparius | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_confusion | val | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_confusion | val/Cytisus scoparius | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_confusion | val | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_confusion | val/Cytisus scoparius | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_confusion | val | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_confusion | val/Cytisus scoparius | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | test | 26/30 | 86.7% (70.3–94.7%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | test | 26/30 | 86.7% (70.3–94.7%) | pass (≥ 52%) |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | test | 26/30 | 86.7% (70.3–94.7%) | pass (≥ 39%) |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | test | 24/30 | 80.0% (62.7–90.5%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | test | 27/30 | 90.0% (74.4–96.5%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | test/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | test/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | test/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | test/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | test/Clematis vitalba | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | test/Cortaderia selloana | 8/10 | 80.0% (49.0–94.3%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | test/Cortaderia selloana | 8/10 | 80.0% (49.0–94.3%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | test/Cortaderia selloana | 8/10 | 80.0% (49.0–94.3%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | test/Cortaderia selloana | 7/10 | 70.0% (39.7–89.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | test/Cortaderia selloana | 8/10 | 80.0% (49.0–94.3%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_recall | test/Ulex europaeus | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_recall | test/Ulex europaeus | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_recall | test/Ulex europaeus | 9/10 | 90.0% (59.6–98.2%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_recall | test/Ulex europaeus | 8/10 | 80.0% (49.0–94.3%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_recall | test/Ulex europaeus | 10/10 | 100.0% (72.2–100.0%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_confusion | test | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_ensemble_top1_confusion | test/Cytisus scoparius | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_confusion | test | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_balanced_confusion | test/Cytisus scoparius | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_confusion | test | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6_high_precision_confusion | test/Cytisus scoparius | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_confusion | test | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6a_balanced_confusion | test/Cytisus scoparius | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_confusion | test | 0/10 | 0.0% (0.0–27.8%) | — |
+| species-identification | plantclef2024-v6-target-species | PlantCLEF 2024 single-plant publisher val/test | validation | v6b_balanced_confusion | test/Cytisus scoparius | 0/10 | 0.0% (0.0–27.8%) | — |
 | target-false-alarms | inat2021-target-false-alarms | iNat2021 validation | validation | plantclef_top1_wrong_subject | all | 19/42680 | 0.0% (0.0–0.1%) | — |
 | target-false-alarms | inat2021-target-false-alarms | iNat2021 validation | validation | plantclef_top1_wrong_subject | lookalike | 3/40 | 7.5% (2.6–19.9%) | — |
 | target-false-alarms | inat2021-target-false-alarms | iNat2021 validation | validation | plantclef_top1_wrong_subject | same_genus | 11/110 | 10.0% (5.7–17.0%) | — |
@@ -1567,3 +1858,116 @@ Gated `all` metrics and development-derived held-out headlines. Counts above inc
 | whole-photo-species | danish-roadside-species | danish-roadside | held-out | six_group_grid_top3_recall | held-out/Reynoutria | 109/118 | 92.4% (86.1–95.9%) | — |
 | whole-photo-species | danish-roadside-species | danish-roadside | held-out | six_group_grid_top3_recall | held-out/watchlist | 0/0 | unmeasured | — |
 | whole-photo-species | danish-roadside-species | danish-roadside | held-out | six_group_grid_top3_recall | held-out/lookalikes | 140/161 | 87.0% (80.9–91.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | development | 237/264 | 89.8% (85.5–92.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | development/Cytisus scoparius | 179/199 | 89.9% (85.0–93.4%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | development/Lupinus polyphyllus | 58/65 | 89.2% (79.4–94.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | held-out | 189/227 | 83.3% (77.9–87.6%) | fail (≥ 79%) |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | held-out/Cytisus scoparius | 147/161 | 91.3% (85.9–94.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | held-out/Lupinus polyphyllus | 42/66 | 63.6% (51.6–74.2%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | all | 177/208 | 85.1% (79.6–89.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | all/Cytisus scoparius | 111/125 | 88.8% (82.1–93.2%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | all/Lupinus polyphyllus | 66/83 | 79.5% (69.6–86.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test | 189/227 | 83.3% (77.9–87.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/Cytisus scoparius | 147/161 | 91.3% (85.9–94.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/Lupinus polyphyllus | 42/66 | 63.6% (51.6–74.2%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/distance-filtered | 159/186 | 85.5% (79.7–89.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/distance-filtered/Cytisus scoparius | 119/131 | 90.8% (84.7–94.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | test/distance-filtered/Lupinus polyphyllus | 40/55 | 72.7% (59.8–82.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel | 81/97 | 83.5% (74.9–89.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel/Cytisus scoparius | 38/46 | 82.6% (69.3–90.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel/Lupinus polyphyllus | 43/51 | 84.3% (72.0–91.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel/distance-filtered | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel/distance-filtered/Cytisus scoparius | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_recall | multilabel/distance-filtered/Lupinus polyphyllus | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | development | 226/264 | 85.6% (80.9–89.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | development/Cytisus scoparius | 171/199 | 85.9% (80.4–90.1%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | development/Lupinus polyphyllus | 55/65 | 84.6% (73.9–91.4%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | held-out | 172/227 | 75.8% (69.8–80.9%) | fail (≥ 73%) |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | held-out/Cytisus scoparius | 136/161 | 84.5% (78.1–89.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | held-out/Lupinus polyphyllus | 36/66 | 54.5% (42.6–66.0%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | all | 160/208 | 76.9% (70.7–82.1%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | all/Cytisus scoparius | 103/125 | 82.4% (74.8–88.1%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | all/Lupinus polyphyllus | 57/83 | 68.7% (58.1–77.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | test | 172/227 | 75.8% (69.8–80.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | test/Cytisus scoparius | 136/161 | 84.5% (78.1–89.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | test/Lupinus polyphyllus | 36/66 | 54.5% (42.6–66.0%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | test/distance-filtered | 145/186 | 78.0% (71.5–83.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | test/distance-filtered/Cytisus scoparius | 109/131 | 83.2% (75.9–88.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | test/distance-filtered/Lupinus polyphyllus | 36/55 | 65.5% (52.3–76.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel | 71/97 | 73.2% (63.6–81.0%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel/Cytisus scoparius | 34/46 | 73.9% (59.7–84.4%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel/Lupinus polyphyllus | 37/51 | 72.5% (59.1–82.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel/distance-filtered | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel/distance-filtered/Cytisus scoparius | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_recall | multilabel/distance-filtered/Lupinus polyphyllus | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | development | 250/264 | 94.7% (91.3–96.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | development/Cytisus scoparius | 193/199 | 97.0% (93.6–98.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | development/Lupinus polyphyllus | 57/65 | 87.7% (77.5–93.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | held-out | 198/227 | 87.2% (82.3–91.0%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | held-out/Cytisus scoparius | 155/161 | 96.3% (92.1–98.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | held-out/Lupinus polyphyllus | 43/66 | 65.2% (53.1–75.5%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | all | 188/208 | 90.4% (85.6–93.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | all/Cytisus scoparius | 122/125 | 97.6% (93.2–99.2%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | all/Lupinus polyphyllus | 66/83 | 79.5% (69.6–86.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test | 198/227 | 87.2% (82.3–91.0%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test/Cytisus scoparius | 155/161 | 96.3% (92.1–98.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test/Lupinus polyphyllus | 43/66 | 65.2% (53.1–75.5%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test/distance-filtered | 167/186 | 89.8% (84.6–93.4%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test/distance-filtered/Cytisus scoparius | 126/131 | 96.2% (91.4–98.4%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | test/distance-filtered/Lupinus polyphyllus | 41/55 | 74.5% (61.7–84.2%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | multilabel | 87/97 | 89.7% (82.1–94.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | multilabel/Cytisus scoparius | 44/46 | 95.7% (85.5–98.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | multilabel/Lupinus polyphyllus | 43/51 | 84.3% (72.0–91.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | multilabel/distance-filtered | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | multilabel/distance-filtered/Cytisus scoparius | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_top5_recall | multilabel/distance-filtered/Lupinus polyphyllus | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | development | 235/264 | 89.0% (84.7–92.2%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | development/Cytisus scoparius | 175/199 | 87.9% (82.7–91.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | development/Lupinus polyphyllus | 60/65 | 92.3% (83.2–96.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | held-out | 195/227 | 85.9% (80.8–89.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | held-out/Cytisus scoparius | 145/161 | 90.1% (84.5–93.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | held-out/Lupinus polyphyllus | 50/66 | 75.8% (64.2–84.5%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | all | 177/208 | 85.1% (79.6–89.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | all/Cytisus scoparius | 109/125 | 87.2% (80.2–92.0%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | all/Lupinus polyphyllus | 68/83 | 81.9% (72.3–88.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test | 195/227 | 85.9% (80.8–89.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/Cytisus scoparius | 145/161 | 90.1% (84.5–93.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/Lupinus polyphyllus | 50/66 | 75.8% (64.2–84.5%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/distance-filtered | 161/186 | 86.6% (80.9–90.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/distance-filtered/Cytisus scoparius | 117/131 | 89.3% (82.9–93.5%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | test/distance-filtered/Lupinus polyphyllus | 44/55 | 80.0% (67.6–88.4%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel | 79/97 | 81.4% (72.6–87.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel/Cytisus scoparius | 36/46 | 78.3% (64.4–87.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel/Lupinus polyphyllus | 43/51 | 84.3% (72.0–91.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel/distance-filtered | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel/distance-filtered/Cytisus scoparius | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_recall | multilabel/distance-filtered/Lupinus polyphyllus | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | development | 170/264 | 64.4% (58.4–69.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | development/Cytisus scoparius | 158/199 | 79.4% (73.2–84.4%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | development/Lupinus polyphyllus | 12/65 | 18.5% (10.9–29.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | held-out | 124/227 | 54.6% (48.1–61.0%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | held-out/Cytisus scoparius | 111/161 | 68.9% (61.4–75.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | held-out/Lupinus polyphyllus | 13/66 | 19.7% (11.9–30.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | all | 103/208 | 49.5% (42.8–56.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | all/Cytisus scoparius | 80/125 | 64.0% (55.3–71.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | all/Lupinus polyphyllus | 23/83 | 27.7% (19.2–38.2%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | test | 124/227 | 54.6% (48.1–61.0%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | test/Cytisus scoparius | 111/161 | 68.9% (61.4–75.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | test/Lupinus polyphyllus | 13/66 | 19.7% (11.9–30.8%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | test/distance-filtered | 99/186 | 53.2% (46.1–60.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | test/distance-filtered/Cytisus scoparius | 87/131 | 66.4% (58.0–73.9%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | test/distance-filtered/Lupinus polyphyllus | 12/55 | 21.8% (12.9–34.4%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | multilabel | 42/97 | 43.3% (33.9–53.2%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | multilabel/Cytisus scoparius | 27/46 | 58.7% (44.3–71.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | multilabel/Lupinus polyphyllus | 15/51 | 29.4% (18.7–43.0%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | multilabel/distance-filtered | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | multilabel/distance-filtered/Cytisus scoparius | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_recall | multilabel/distance-filtered/Lupinus polyphyllus | 0/0 | unmeasured | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_false_alarm_rate | test | 32/483 | 6.6% (4.7–9.2%) | fail (≤ 2%) |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_high_precision_false_alarm_rate | test/distance-filtered | 28/409 | 6.8% (4.8–9.7%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_false_alarm_rate | test | 80/483 | 16.6% (13.5–20.1%) | fail (≤ 5%) |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6_balanced_false_alarm_rate | test/distance-filtered | 72/409 | 17.6% (14.2–21.6%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_false_alarm_rate | test | 99/483 | 20.5% (17.1–24.3%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6a_balanced_false_alarm_rate | test/distance-filtered | 89/409 | 21.8% (18.0–26.0%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_false_alarm_rate | test | 15/483 | 3.1% (1.9–5.1%) | — |
+| whole-photo-species | danish-roadside-v6-watchlist | danish-roadside | held-out | v6b_balanced_false_alarm_rate | test/distance-filtered | 15/409 | 3.7% (2.2–6.0%) | — |

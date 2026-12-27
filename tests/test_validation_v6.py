@@ -270,10 +270,38 @@ def test_roadside_v6_scores_watchlist_and_verified_no_species_negatives(
                     f"{split_name}/7_no_species/{neg_id}",
                     split_name,
                     (),
-                    split_of(neg_id),
+                    "held-out" if k % 2 == 0 else "development",
                     True,
                 )
             )
+    ml_held = "GT_2020-08-17T09_03_01.000Z_CT_3.0_10.01_56.11_ml_h.jpg"
+    ml_dev = "GT_2020-08-17T09_03_02.000Z_CT_3.0_10.02_56.12_ml_d.jpg"
+    items.append(
+        RoadsideItem(
+            ml_held,
+            f"multilabel/dummy_class/{ml_held}",
+            "multilabel",
+            ("Cytisus scoparius",),
+            "held-out",
+            True,
+        )
+    )
+    items.append(
+        RoadsideItem(
+            ml_dev,
+            f"multilabel/dummy_class/{ml_dev}",
+            "multilabel",
+            ("Cytisus scoparius",),
+            "development",
+            True,
+        )
+    )
+    chosen_ids = {i.source_id for i in roadside_v6.select_roadside_v6_items(items, None)}
+    assert ml_held in chosen_ids
+    assert ml_dev not in chosen_ids
+    assert not any(
+        i.source_split == "val" and not i.positives and i.source_id in chosen_ids for i in items
+    )
 
     def fake_pred(selected: list[RoadsideItem]) -> list[V6Evidence]:
         out = []
