@@ -718,7 +718,8 @@ against the frozen baseline cohorts ([#190](https://github.com/gardner/weedz/iss
 | PlantCLEF 2024 `test` (`05e2dc32…`) | *Cortaderia selloana* recall (`v6b_balanced` vs `local_cue`) | 1/10 (10.0%) | 8/10 (80.0%) | **+70.0 (+26.6 to +86.5)** |
 | Danish roadside `held-out` (`test`) | *Cytisus scoparius* recall (`v6_balanced` vs `tiles_top5`) | 2/161 (1.2%) | 146/161 (90.7%) | **+89.4 (+83.1 to +93.1)** |
 | Danish roadside `held-out` (`test`) | *Lupinus polyphyllus* recall (`v6_balanced` vs `tiles_top5`) | 0/66 (0.0%) | 41/66 (62.1%) | **+62.1 (+48.9 to +72.9)** |
-| ImageWeeds `held-out` (`e194b52f…`) | `conditional_top1` | 17/166 (10.2%) | 38/47 (80.9%) | **+70.6 (+56.1 to +80.1)** |
+| ImageWeeds `held-out` (`e194b52f…`) | Box recall (`sam2_box_recall` vs `box_recall`) | 166/327 (50.8%) | 47/327 (14.4%) | **−36.4 (−42.7 to −29.5)** |
+| ImageWeeds `held-out` (`e194b52f…`) | `conditional_top1` (matched boxes only) | 17/166 (10.2%) | 38/47 (80.9%) | not comparable (different matched-box denominators) |
 | ImageWeeds `held-out` (`e194b52f…`) | `localized_and_identified` | 17/327 (5.2%) | 38/327 (11.6%) | **+6.4 (+2.2 to +10.8)** |
 | ImageWeeds `held-out` (`e194b52f…`) | Image-species recall (`v6_high_precision` vs 5-slot `max_score`) | 8/153 (5.2%) | 59/153 (38.6%) | **+33.3 (+24.6 to +41.6)** |
 | ImageWeeds `held-out` (`e194b52f…`) | Image-species recall (`v6_balanced` vs 5-slot `max_score`) | 8/153 (5.2%) | 134/153 (87.6%) | **+82.4 (+74.6 to +87.4)** |
@@ -763,11 +764,14 @@ Key findings from the `v6` checks:
   [Roadside v6 results](../benchmarks/validation/danish-roadside-v6-watchlist.json)
 - **ImageWeeds weak Patch-MIL and point-seeded SAM 2.1:** Fitted only on the
   `71` `development` photos with weak image-level species labels (`0` human
-  boxes and `0` `held-out` photos), `imageweeds-v6-species` raises `held-out`
-  `conditional_top1` to `38/47` (`80.9%`) and increases end-to-end
-  `localized_and_identified` to `38/327` (`11.6%`) with at most `48`
-  point-seeded `SAM 2.1` proposals per photo (`0` text prompts). Both
-  ImageWeeds `v6` checks stay ungated comparisons because `development` is
+  boxes and `0` `held-out` photos), point-seeded `SAM 2.1` box recall drops from
+  `166/327` (`50.8%`) to `47/327` (`14.4%`) without text prompts (`0` text
+  prompts, at most `48` proposals per photo). Because `conditional_top1`
+  (`38/47` = `80.9%` vs `17/166` = `10.2%`) uses each localizer's own matched
+  boxes as its denominator, compare end-to-end `localized_and_identified` on the
+  shared `327`-box `held-out` denominator instead, which increases from `17/327`
+  (`5.2%`) to `38/327` (`11.6%`). Both ImageWeeds `v6` checks use
+  `split="validation"` and stay ungated comparisons because `development` is
   in-sample for `v6-patch-mil-dev`.
   [ImageWeeds v6 regions](../benchmarks/validation/imageweeds-v6-region-recovery.json),
   [ImageWeeds v6 species](../benchmarks/validation/imageweeds-v6-species.json)

@@ -167,7 +167,7 @@ def _build_result(
         check=name,
         stage="species-identification" if is_species else "region-proposals",
         dataset="ImageWeeds v2 primary138",
-        split="held-out",
+        split="validation",
         metrics=metrics,
         inputs=inputs | verify_models(context.data_root),
         configuration=config,

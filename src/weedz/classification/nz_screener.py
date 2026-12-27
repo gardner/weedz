@@ -355,6 +355,7 @@ class CascadeScreener:
         metadata: dict[str, Any] | None = None,
         force_deep: bool = False,
         top_k: int = 3,
+        verify_all_alerts: bool = False,
     ) -> dict[str, Any]:
         sid = sample_id or path.stem
         upright, model_img = self._prepare(path)
@@ -380,7 +381,7 @@ class CascadeScreener:
 
         deep = self.detector.predict_image(model_img, device=self.device, multiscale=True)
         ranked_wl, winner, nonplant_p = self._verify_watchlist(
-            upright, list(deep["watchlist"]), verify_all_alerts=(top_k > 3)
+            upright, list(deep["watchlist"]), verify_all_alerts=verify_all_alerts
         )
         _assign_winner(deep, ranked_wl, winner)
         has_stage2 = self.siglip_encoder is not None and self.siglip_head is not None

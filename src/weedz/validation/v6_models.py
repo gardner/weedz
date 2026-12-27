@@ -198,8 +198,12 @@ def load_v6_predictor(
 
     def predict(path: Path) -> V6Evidence:
         t0 = time.monotonic()
-        res_a = scr_a.screen_file(path, force_deep=force_deep, top_k=len(NZ_15_WATCHLIST))
-        res_b = scr_b.screen_file(path, force_deep=force_deep, top_k=len(NZ_15_WATCHLIST))
+        res_a = scr_a.screen_file(
+            path, force_deep=force_deep, top_k=len(NZ_15_WATCHLIST), verify_all_alerts=True
+        )
+        res_b = scr_b.screen_file(
+            path, force_deep=force_deep, top_k=len(NZ_15_WATCHLIST), verify_all_alerts=True
+        )
         pa, ta, ea = _extract_probs_tiers_exc(res_a, scr_a)
         pb, tb, eb = _extract_probs_tiers_exc(res_b, scr_b)
         pe: dict[str, float] = {}

@@ -296,3 +296,19 @@ def test_validation_suite_docs_match_v6_receipt_gates_and_congeneric_rates() -> 
     assert f"`{sg.successes}/{sg.total}` (`{sg.value * 100:.1f}%`)" in doc
     share = sg.successes / pooled.successes * 100
     assert f"`{sg.successes}/{pooled.successes}` (`{share:.1f}%`)" in doc
+
+
+def test_validation_suite_docs_report_imageweeds_box_drop_and_conditional_caveat() -> None:
+    repo = Path(__file__).parents[1]
+    doc = (repo / "docs/validation-suite.md").read_text(encoding="utf-8")
+    assert "166/327 (50.8%)" in doc
+    assert "47/327 (14.4%)" in doc
+    assert "−36.4 (−42.7 to −29.5)" in doc
+    cond_lines = [
+        line
+        for line in doc.splitlines()
+        if line.startswith("| ImageWeeds") and "conditional_top1" in line
+    ]
+    assert len(cond_lines) == 1
+    assert "not comparable" in cond_lines[0]
+    assert "+70.6" not in cond_lines[0]

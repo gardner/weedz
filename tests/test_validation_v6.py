@@ -18,41 +18,6 @@ from weedz.validation.roadside_data import Item as RoadsideItem
 from weedz.validation.splits import split_of
 
 
-class _TinyVit:
-    def __init__(self) -> None:
-        import torch
-        import torch.nn as nn
-
-        self.num_prefix_tokens = 1
-        self.grid = 4
-        self.patch_embed = nn.Conv2d(3, 16, kernel_size=14, stride=14)
-        self.blocks = nn.ModuleList([nn.Identity()])
-        self.norm_pre = nn.Identity()
-        self.norm = nn.LayerNorm(16)
-        self._cls = nn.Parameter(torch.zeros(1, 1, 16))
-
-    def parameters(self):
-        yield from self.patch_embed.parameters()
-        yield from self.norm.parameters()
-        yield self._cls
-
-    def _pos_embed(self, x):
-        import torch
-
-        b, c, h, w = x.shape
-        patches = x.flatten(2).transpose(1, 2)
-        return torch.cat([self._cls.expand(b, -1, -1), patches], dim=1)
-
-    def forward_features(self, x):
-        return self.norm(self._pos_embed(self.patch_embed(x)))
-
-    def to(self, *_args, **_kwargs):
-        return self
-
-    def eval(self):
-        return self
-
-
 def test_cascade_screener_top_k_returns_full_watchlist(tmp_path: Path) -> None:
     import torch.nn as nn
 
@@ -132,11 +97,19 @@ def test_cascade_screener_top_k_verifies_all_above_threshold_entries(tmp_path: P
     with torch.no_grad():
         det.head.prior_bias.fill_(2.0)
     head = ContextVerifierHead(embed_dim=1152, num_classes=20, hidden_dim=32)
+    with torch.no_grad():
+        head.nonplant_head.weight.zero_()
+        head.nonplant_head.bias.fill_(-5.0)
     screener = CascadeScreener(det, siglip_encoder=_FakeSiglip(), siglip_head=head, device="cpu")
     img_path = tmp_path / "multi.jpg"
     Image.new("RGB", (64, 64), (80, 120, 60)).save(img_path)
 
-    full_res = screener.screen_file(img_path, force_deep=True, top_k=15)
+    res_k3 = screener.screen_file(img_path, force_deep=True, top_k=3)
+    res_k4 = screener.screen_file(img_path, force_deep=True, top_k=4)
+    assert res_k3["top_watchlist"] == res_k4["top_watchlist"][:3]
+    assert "nonplant_probability" not in res_k4["top_watchlist"][1]
+
+    full_res = screener.screen_file(img_path, force_deep=True, top_k=15, verify_all_alerts=True)
     above = [e for e in full_res["top_watchlist"] if float(e["probability"]) > 0.01]
     assert len(above) >= 2
     assert all("nonplant_probability" in e for e in above)
@@ -474,6 +447,8 @@ def test_imageweeds_v6_matches_cohort_and_gates_regions_and_species(
 
     v6_reg = imageweeds_v6.run_regions(ctx)
     v6_sp = imageweeds_v6.run_species(ctx)
+    assert v6_reg.split == base_reg.split == "validation"
+    assert v6_sp.split == "validation"
     assert v6_reg.configuration["cohort_sha256"] == base_reg.configuration["cohort_sha256"]
     assert v6_sp.configuration["cohort_sha256"] == base_reg.configuration["cohort_sha256"]
 
