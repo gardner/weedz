@@ -312,3 +312,15 @@ def test_validation_suite_docs_report_imageweeds_box_drop_and_conditional_caveat
     assert len(cond_lines) == 1
     assert "not comparable" in cond_lines[0]
     assert "+70.6" not in cond_lines[0]
+    assert "54/153 (35.3%)" in doc
+    assert "12/182 = 6.6%" in doc
+    assert "77/182 = 42.3%" in doc
+    sp_lines = [
+        line
+        for line in doc.splitlines()
+        if line.startswith("| ImageWeeds") and "Image-species recall" in line
+    ]
+    assert len(sp_lines) == 2
+    for line in sp_lines:
+        assert "not comparable" in line
+        assert "+33.3" not in line and "+82.4" not in line

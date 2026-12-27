@@ -169,7 +169,7 @@ and gate from the latest full runs.
 | Target false alarms, v6 Cascade | `plantclef2024-v6-target-false-alarms` | PlantCLEF 2024 validation/test non-target cohort | Measured · **fail** (1/5 gates) · high-precision misses the 1% ceiling (169/1,234 = 13.7% pooled, 81/579 = 14.0% test; `other_plants` 3/500 = 0.60% and `test/other_plants` 1/240 = 0.42% have Wilson upper bounds above 1%); balanced `test` passes its `val`-learned ceiling (100/579 = 17.3% ≤ 24.0%) |
 | Whole-photo species list, v6 zero-shot | `danish-roadside-v6-watchlist` | Danish roadside | Measured · **fail** (0/4 gates) · held-out recall 187/227 (82.4% balanced, CI 76.9–86.8% vs 78.8% floor) and 172/227 (75.8% high-precision, CI 69.8–80.9% vs 73.1% floor); `test` `7_no_species` false alarms 32/483 (6.6% > 2%) and 77/483 (15.9% > 5%; `v6b` alone 15/483 = 3.1%) |
 | Region proposals, v6 Patch-MIL + SAM 2.1 | `imageweeds-v6-region-recovery` | ImageWeeds v2 primary138 | Measured · comparison, ungated (dev-fitted Patch-MIL) · held-out peak-in-box 69/327 (21.1%), SAM 2.1 box recall 47/327 (14.4%) with 0 training boxes |
-| Species identification, v6 Patch-MIL | `imageweeds-v6-species` | ImageWeeds v2 primary138 | Measured · comparison, ungated (dev-fitted Patch-MIL) · held-out conditional top-1 38/47 (80.9%), localized ID 38/327 (11.6%), balanced species recall 134/153 (87.6%) |
+| Species identification, v6 Patch-MIL | `imageweeds-v6-species` | ImageWeeds v2 primary138 | Measured · comparison, ungated (dev-fitted 5-class Patch-MIL) · held-out localized ID 38/327 (11.6%), conditional top-1 38/47 (80.9%), image top-1 54/153 (35.3%), high-precision 59/153 (38.6% at 12/182 = 6.6% false alarms), balanced 134/153 (87.6% at 77/182 = 42.3% false alarms) |
 
 ### What this showed
 
@@ -721,8 +721,8 @@ against the frozen baseline cohorts ([#190](https://github.com/gardner/weedz/iss
 | ImageWeeds `held-out` (`e194b52f…`) | Box recall (`sam2_box_recall` vs `box_recall`) | 166/327 (50.8%) | 47/327 (14.4%) | **−36.4 (−42.7 to −29.5)** |
 | ImageWeeds `held-out` (`e194b52f…`) | `conditional_top1` (matched boxes only) | 17/166 (10.2%) | 38/47 (80.9%) | not comparable (different matched-box denominators) |
 | ImageWeeds `held-out` (`e194b52f…`) | `localized_and_identified` | 17/327 (5.2%) | 38/327 (11.6%) | **+6.4 (+2.2 to +10.8)** |
-| ImageWeeds `held-out` (`e194b52f…`) | Image-species recall (`v6_high_precision` vs 5-slot `max_score`) | 8/153 (5.2%) | 59/153 (38.6%) | **+33.3 (+24.6 to +41.6)** |
-| ImageWeeds `held-out` (`e194b52f…`) | Image-species recall (`v6_balanced` vs 5-slot `max_score`) | 8/153 (5.2%) | 134/153 (87.6%) | **+82.4 (+74.6 to +87.4)** |
+| ImageWeeds `held-out` (`e194b52f…`) | Image-species recall (`v6_high_precision` vs 5-slot `max_score`) | 8/153 (5.2%) | 59/153 (38.6%; 12/182 = 6.6% false alarms) | not comparable (closed 5-class head vs open-vocabulary 5-slot list) |
+| ImageWeeds `held-out` (`e194b52f…`) | Image-species recall (`v6_balanced` vs 5-slot `max_score`) | 8/153 (5.2%) | 134/153 (87.6%; 77/182 = 42.3% false alarms) | not comparable (closed 5-class head vs open-vocabulary 5-slot list) |
 
 Key findings from the `v6` checks:
 
@@ -770,9 +770,14 @@ Key findings from the `v6` checks:
   (`38/47` = `80.9%` vs `17/166` = `10.2%`) uses each localizer's own matched
   boxes as its denominator, compare end-to-end `localized_and_identified` on the
   shared `327`-box `held-out` denominator instead, which increases from `17/327`
-  (`5.2%`) to `38/327` (`11.6%`). Both ImageWeeds `v6` checks use
-  `split="validation"` and stay ungated comparisons because `development` is
-  in-sample for `v6-patch-mil-dev`.
+  (`5.2%`) to `38/327` (`11.6%`). For whole-image species presence on `held-out`,
+  the closed 5-class head reaches `54/153` (`35.3%`) `image_species_top1_recall`,
+  `59/153` (`38.6%`) high-precision recall at `12/182 = 6.6%` false alarms, and
+  `134/153` (`87.6%`) balanced recall at `77/182 = 42.3%` false alarms; these
+  closed-set operating points are not comparable to the baseline's 5-slot
+  `max_score` list (`8/153` = `5.2%`) over the full 7,806-class PlantCLEF
+  vocabulary. Both ImageWeeds `v6` checks use `split="validation"` and stay
+  ungated comparisons because `development` is in-sample for `v6-patch-mil-dev`.
   [ImageWeeds v6 regions](../benchmarks/validation/imageweeds-v6-region-recovery.json),
   [ImageWeeds v6 species](../benchmarks/validation/imageweeds-v6-species.json)
 

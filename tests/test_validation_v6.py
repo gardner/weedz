@@ -151,7 +151,12 @@ def test_v6_evidence_ranks_same_tier_by_exceedance_and_alphabetical_tiebreak() -
     assert ev.top_alert("ensemble", min_tier="high_precision") == "Cortaderia selloana"
 
 
-def test_false_alarm_checks_record_cohort_sha256(tmp_path: Path, monkeypatch) -> None:
+def test_unrerun_false_alarm_baselines_match_committed_receipt_cohort_keys(
+    tmp_path: Path, monkeypatch
+) -> None:
+    from weedz.validation.scorecard import CheckResult
+
+    repo = Path(__file__).parents[1]
     monkeypatch.setattr(inat2021, "runtime", lambda _device: {})
     monkeypatch.setattr(plantclef2024, "evidence_identity", lambda _device: "fixture")
     items = [
@@ -165,7 +170,12 @@ def test_false_alarm_checks_record_cohort_sha256(tmp_path: Path, monkeypatch) ->
         items,
         lambda sel: [InatPrediction((), (), None, None) for _ in sel],
     )
-    assert len(str(inat_res.configuration.get("cohort_sha256", ""))) == 64
+    inat_committed = CheckResult.model_validate_json(
+        (repo / "benchmarks/validation/inat2021-target-false-alarms.json").read_text()
+    )
+    assert ("cohort_sha256" in inat_res.configuration) == (
+        "cohort_sha256" in inat_committed.configuration
+    )
 
     photos = [
         Photo(
@@ -185,7 +195,12 @@ def test_false_alarm_checks_record_cohort_sha256(tmp_path: Path, monkeypatch) ->
         photos,
         lambda sel: [InatPrediction((), (), None, None) for _ in sel],
     )
-    assert len(str(pc_res.configuration.get("cohort_sha256", ""))) == 64
+    pc_committed = CheckResult.model_validate_json(
+        (repo / "benchmarks/validation/plantclef2024-target-false-alarms.json").read_text()
+    )
+    assert ("cohort_sha256" in pc_res.configuration) == (
+        "cohort_sha256" in pc_committed.configuration
+    )
 
 
 def test_v6_checks_are_registered_in_validation_suite() -> None:

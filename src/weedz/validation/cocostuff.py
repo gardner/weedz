@@ -266,9 +266,6 @@ def run_presence(context: RunContext) -> CheckResult:
             inputs=data.inputs | model_inputs(context.data_root, presence=True),
             configuration={
                 **_configuration(context),
-                "cohort_sha256": cohort_sha256(
-                    (item.source_id, f"{item.split}/{item.stratum}") for item in items
-                ),
                 "selected_images": len(items),
                 "held_out_images": sum(item.split == "held-out" for item in items),
                 "held_out_unassessable": excluded["held-out"],
