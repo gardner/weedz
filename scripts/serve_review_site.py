@@ -26,16 +26,24 @@ def main() -> None:
         default=Path.home() / ".local/share/weedz/site/workflows/worker-health.json",
     )
     parser.add_argument("--segmentation-default", choices=["off", "sam2.1-tiny-v1"], default="off")
+    parser.add_argument("--access", choices=["tokens", "public"], default="tokens")
     args = parser.parse_args()
     root = args.data.resolve()
-    if not (root / "discovery.sqlite3").is_file():
+    if args.access == "tokens" and not (root / "discovery.sqlite3").is_file():
         raise SystemExit("Seed the isolated review data before starting the service")
     if not 1024 <= args.port <= 65535:
         raise SystemExit("Choose an unprivileged TCP port")
-    connection = TemporalConnection(args.temporal_url, args.namespace, args.task_queue, args.tls)
-    hosted = HostedWorkflows(connection, args.worker_health, args.segmentation_default)
+    hosted = (
+        None
+        if args.access == "public"
+        else HostedWorkflows(
+            TemporalConnection(args.temporal_url, args.namespace, args.task_queue, args.tls),
+            args.worker_health,
+            args.segmentation_default,
+        )
+    )
     uvicorn.run(
-        create_app(root, access="tokens", hosted_workflows=hosted),
+        create_app(root, access=args.access, hosted_workflows=hosted),
         host="127.0.0.1",
         port=args.port,
         access_log=False,
