@@ -138,6 +138,7 @@ export default function PublicLabeller({
 
   function handleBoxChange(nextBox: PixelBox | null) {
     setBox(nextBox);
+    setSubmissionId(newSubmissionId());
     if (nextBox && verdict !== "weed") {
       setVerdict("weed");
     }
@@ -145,6 +146,7 @@ export default function PublicLabeller({
 
   function handleVerdictSelect(next: PublicVerdict) {
     setVerdict(next);
+    setSubmissionId(newSubmissionId());
     onClearSaveError();
     if (next !== "weed") {
       setSpecies(null);
@@ -216,7 +218,10 @@ export default function PublicLabeller({
                   type="button"
                   className={`public-species-btn${species === entry.species ? " selected" : ""}`}
                   aria-pressed={species === entry.species}
-                  onClick={() => setSpecies(entry.species)}
+                  onClick={() => {
+                    setSpecies(entry.species);
+                    setSubmissionId(newSubmissionId());
+                  }}
                 >
                   {entry.common_name}
                   <em>{entry.species}</em>
@@ -226,7 +231,10 @@ export default function PublicLabeller({
                 type="button"
                 className={`public-species-btn${species === "other" ? " selected" : ""}`}
                 aria-pressed={species === "other"}
-                onClick={() => setSpecies("other")}
+                onClick={() => {
+                  setSpecies("other");
+                  setSubmissionId(newSubmissionId());
+                }}
               >
                 Other invasive weed
                 <em>Enter name below</em>
@@ -240,7 +248,10 @@ export default function PublicLabeller({
                   type="text"
                   maxLength={80}
                   value={otherSpecies}
-                  onChange={(event) => setOtherSpecies(event.target.value)}
+                  onChange={(event) => {
+                    setOtherSpecies(event.target.value);
+                    setSubmissionId(newSubmissionId());
+                  }}
                   placeholder="e.g. Banana passionfruit"
                 />
               </label>
@@ -259,6 +270,7 @@ export default function PublicLabeller({
               onChange={(event) => {
                 setNickname(event.target.value);
                 saveNickname(event.target.value);
+                setSubmissionId(newSubmissionId());
               }}
               placeholder="Browser-only name"
             />
@@ -271,7 +283,10 @@ export default function PublicLabeller({
               type="text"
               maxLength={240}
               value={note}
-              onChange={(event) => setNote(event.target.value)}
+              onChange={(event) => {
+                setNote(event.target.value);
+                setSubmissionId(newSubmissionId());
+              }}
               placeholder="e.g. Along fence line"
             />
           </label>

@@ -53,8 +53,6 @@ CREATE TABLE IF NOT EXISTS public_labels (
 );
 CREATE INDEX IF NOT EXISTS idx_public_labels_photo ON public_labels(photo_id);
 CREATE INDEX IF NOT EXISTS idx_public_labels_contrib ON public_labels(contributor_id);
-CREATE UNIQUE INDEX IF NOT EXISTS idx_public_labels_submission
-    ON public_labels(client_submission_id) WHERE client_submission_id IS NOT NULL;
 """
 
 
@@ -187,6 +185,8 @@ class PublicLabelStore:
     def _current_inode(self) -> tuple[int, int] | None:
         try:
             st = self.db_path.stat()
+            if st.st_size == 0:
+                return None
             return (st.st_dev, st.st_ino)
         except FileNotFoundError:
             return None
@@ -225,17 +225,22 @@ class PublicLabelStore:
         manifest = self.queue_dir / "manifest.json"
         if not manifest.is_file():
             return []
+        images_root = (self.queue_dir / "images").resolve()
         raw = json.loads(manifest.read_text(encoding="utf-8"))
         out: list[dict[str, object]] = []
         for item in raw.get("photos", []):
             lic = str(item.get("license", ""))
             if not is_open_public_licence(lic):
                 continue
+            image_file = str(item["image_file"])
+            candidate = (self.queue_dir / image_file).resolve()
+            if not candidate.is_relative_to(images_root) or not candidate.is_file():
+                continue
             sp_hint = item.get("ai_hint_species")
             out.append(
                 {
                     "id": str(item["id"]),
-                    "image_file": str(item["image_file"]),
+                    "image_file": image_file,
                     "width": int(item["width"]),
                     "height": int(item["height"]),
                     "source_label": str(item.get("source_label", "Open Field Photo")),
@@ -251,32 +256,39 @@ class PublicLabelStore:
     def _counts_on(
         self, db: sqlite3.Connection, contributor_id: str | None
     ) -> tuple[dict[str, int], set[str], int, int, int]:
-        per_photo = {
-            str(r["photo_id"]): int(r["c"])
-            for r in db.execute(
-                "SELECT photo_id, COUNT(*) AS c FROM public_labels GROUP BY photo_id"
-            ).fetchall()
-        }
-        seen: set[str] = set()
-        your_labels = 0
-        if contributor_id:
-            seen = {
-                str(r["photo_id"])
+        started_tx = not db.in_transaction
+        if started_tx:
+            db.execute("BEGIN")
+        try:
+            per_photo = {
+                str(r["photo_id"]): int(r["c"])
                 for r in db.execute(
-                    "SELECT DISTINCT photo_id FROM public_labels WHERE contributor_id = ?",
-                    (contributor_id,),
+                    "SELECT photo_id, COUNT(*) AS c FROM public_labels GROUP BY photo_id"
                 ).fetchall()
             }
-            row = db.execute(
-                "SELECT COUNT(*) AS c FROM public_labels WHERE contributor_id = ?",
-                (contributor_id,),
+            seen: set[str] = set()
+            your_labels = 0
+            if contributor_id:
+                seen = {
+                    str(r["photo_id"])
+                    for r in db.execute(
+                        "SELECT DISTINCT photo_id FROM public_labels WHERE contributor_id = ?",
+                        (contributor_id,),
+                    ).fetchall()
+                }
+                row = db.execute(
+                    "SELECT COUNT(*) AS c FROM public_labels WHERE contributor_id = ?",
+                    (contributor_id,),
+                ).fetchone()
+                your_labels = int(row["c"]) if row else 0
+            totals = db.execute(
+                "SELECT COUNT(*) AS n, COUNT(DISTINCT contributor_id) AS u FROM public_labels"
             ).fetchone()
-            your_labels = int(row["c"]) if row else 0
-        totals = db.execute(
-            "SELECT COUNT(*) AS n, COUNT(DISTINCT contributor_id) AS u FROM public_labels"
-        ).fetchone()
-        total_labels = int(totals["n"]) if totals else 0
-        contributors = int(totals["u"]) if totals else 0
+            total_labels = int(totals["n"]) if totals else 0
+            contributors = int(totals["u"]) if totals else 0
+        finally:
+            if started_tx and db.in_transaction:
+                db.execute("COMMIT")
         return per_photo, seen, total_labels, contributors, your_labels
 
     def _build_stats(
@@ -360,60 +372,108 @@ class PublicLabelStore:
             )
         return self._build_stats(items, per_photo, total_labels, contributors, your_labels)
 
+    def _match_existing_submission(
+        self,
+        db: sqlite3.Connection,
+        label: PublicLabelIn,
+        box_json: str | None,
+    ) -> int | None:
+        if label.client_submission_id is None:
+            return None
+        row = db.execute(
+            "SELECT id, photo_id, contributor_id, contributor_name, verdict, "
+            "species, other_species, box_json, note "
+            "FROM public_labels WHERE client_submission_id = ?",
+            (label.client_submission_id,),
+        ).fetchone()
+        if row is None:
+            return None
+        stored = (
+            row["photo_id"],
+            row["contributor_id"],
+            row["contributor_name"],
+            row["verdict"],
+            row["species"],
+            row["other_species"],
+            row["box_json"],
+            row["note"],
+        )
+        incoming = (
+            label.photo_id,
+            label.contributor_id,
+            label.contributor_name,
+            label.verdict,
+            label.species,
+            label.other_species,
+            box_json,
+            label.note,
+        )
+        if stored != incoming:
+            raise ValueError("Submission ID already used for a different label")
+        return int(row["id"])
+
     def record(self, label: PublicLabelIn) -> dict[str, object]:
         items = self._load_manifest_photos()
-        rec = next((item for item in items if item["id"] == label.photo_id), None)
-        if rec is None or self.image_path(label.photo_id) is None:
-            raise KeyError("Photo not found")
-        if label.box is not None:
-            width = int(rec["width"])  # type: ignore[arg-type]
-            height = int(rec["height"])  # type: ignore[arg-type]
-            if label.box[2] > width or label.box[3] > height:
-                raise ValueError("Box extends beyond photo boundaries")
-        created = datetime.now(UTC).isoformat()
         box_json = json.dumps(list(label.box)) if label.box is not None else None
+        created = datetime.now(UTC).isoformat()
         with closing(self._connect()) as db:
-            with db:
-                row_id = self._insert_or_existing_id(db, label, box_json, created)
+            existing_id = self._match_existing_submission(db, label, box_json)
+            if existing_id is not None:
+                per_photo, _, total_labels, contributors, your_labels = self._counts_on(
+                    db, label.contributor_id
+                )
+                stats_out = self._build_stats(
+                    items, per_photo, total_labels, contributors, your_labels
+                )
+                return {"saved": True, "id": existing_id, "stats": stats_out}
+            rec = next((item for item in items if item["id"] == label.photo_id), None)
+            if rec is None:
+                raise KeyError("Photo not found")
+            if label.box is not None:
+                width = int(rec["width"])  # type: ignore[arg-type]
+                height = int(rec["height"])  # type: ignore[arg-type]
+                if label.box[2] > width or label.box[3] > height:
+                    raise ValueError("Box extends beyond photo boundaries")
+            row_id = self._insert_idempotent(db, label, box_json, created)
             per_photo, _, total_labels, contributors, your_labels = self._counts_on(
                 db, label.contributor_id
             )
         stats_out = self._build_stats(items, per_photo, total_labels, contributors, your_labels)
         return {"saved": True, "id": row_id, "stats": stats_out}
 
-    def _insert_or_existing_id(
+    def _insert_idempotent(
         self,
         db: sqlite3.Connection,
         label: PublicLabelIn,
         box_json: str | None,
         created: str,
     ) -> int:
-        if label.client_submission_id is not None:
-            existing = db.execute(
-                "SELECT id FROM public_labels WHERE client_submission_id = ?",
-                (label.client_submission_id,),
-            ).fetchone()
-            if existing is not None:
-                return int(existing["id"])
-        cur = db.execute(
-            "INSERT INTO public_labels("
-            "photo_id, contributor_id, contributor_name, verdict, species, "
-            "other_species, box_json, note, client_submission_id, created_at"
-            ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (
-                label.photo_id,
-                label.contributor_id,
-                label.contributor_name,
-                label.verdict,
-                label.species,
-                label.other_species,
-                box_json,
-                label.note,
-                label.client_submission_id,
-                created,
-            ),
-        )
-        return int(cur.lastrowid or 0)
+        try:
+            with db:
+                cur = db.execute(
+                    "INSERT INTO public_labels("
+                    "photo_id, contributor_id, contributor_name, verdict, species, "
+                    "other_species, box_json, note, client_submission_id, created_at"
+                    ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (
+                        label.photo_id,
+                        label.contributor_id,
+                        label.contributor_name,
+                        label.verdict,
+                        label.species,
+                        label.other_species,
+                        box_json,
+                        label.note,
+                        label.client_submission_id,
+                        created,
+                    ),
+                )
+                return int(cur.lastrowid or 0)
+        except sqlite3.IntegrityError:
+            matched = self._match_existing_submission(db, label, box_json)
+            if matched is not None:
+                return matched
+            raise
 
     def export_labels(self) -> list[dict[str, object]]:
         """Export all community labels for downstream dataset curation and CVAT import."""

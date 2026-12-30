@@ -97,6 +97,9 @@ def _resolved_row_licence(row: dict[str, Any], default: str | None) -> str | Non
         return default
     if not all(is_open_public_licence(val) for val in declared):
         return None
+    canonical = {format_public_licence(val) for val in declared}
+    if len(canonical) > 1:
+        return None
     return declared[0]
 
 

@@ -577,11 +577,59 @@ def test_idempotent_submission_fail_closed_limiter_and_local_mode_isolation(
     assert first.json()["id"] == second.json()["id"]
     assert second.json()["stats"]["total_labels"] == 1
 
-    # Missing image file on disk refuses submission with 404.
+    # Missing image file on disk is excluded from queue and refuses new submissions with 404,
+    # while an idempotent retry for an already-committed submission still succeeds.
     for img_file in (tmp_path / "public-queue" / "images").iterdir():
         img_file.unlink()
+    assert pub_client.get("/public/queue").json()["photos"] == []
+    retry_after_prune = pub_client.post("/public/labels", json=payload)
+    assert retry_after_prune.status_code == 201
+    assert retry_after_prune.json()["id"] == first.json()["id"]
+
+    # Reusing a submission ID with a different payload is rejected with 422.
+    mismatched = pub_client.post(
+        "/public/labels",
+        json={**payload, "verdict": "unsure"},
+    )
+    assert mismatched.status_code == 422
+
     missing_img = pub_client.post(
         "/public/labels",
         json={"photo_id": "nz-photo-1", "contributor_id": "kiwi-7777", "verdict": "no_weed"},
     )
     assert missing_img.status_code == 404
+
+
+def test_legacy_sqlite_migration_and_conflicting_open_licences(tmp_path: Path) -> None:
+    import sqlite3
+
+    from weedz.discovery import public_queue_seed
+    from weedz.discovery.public_labels import PublicLabelStore
+
+    # Simulate a pre-migration DB created before client_submission_id existed.
+    legacy_db = tmp_path / "public_labels.sqlite3"
+    conn = sqlite3.connect(legacy_db)
+    conn.execute(
+        "CREATE TABLE public_labels ("
+        "id INTEGER PRIMARY KEY AUTOINCREMENT, photo_id TEXT NOT NULL, "
+        "contributor_id TEXT NOT NULL, contributor_name TEXT NOT NULL DEFAULT '', "
+        "verdict TEXT NOT NULL, species TEXT, other_species TEXT NOT NULL DEFAULT '', "
+        "box_json TEXT, note TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL)"
+    )
+    conn.commit()
+    conn.close()
+
+    _seed_queue(tmp_path, count=1)
+    store = PublicLabelStore(tmp_path)
+    assert store.stats()["total_labels"] == 0
+
+    # Conflicting open licences (cc0 vs cc-by-4.0) are rejected as ambiguous.
+    src = tmp_path / "src"
+    src.mkdir()
+    Image.new("RGB", (64, 48), (10, 80, 30)).save(src / "ambig.jpg", format="JPEG")
+    manifest = src / "lila.json"
+    manifest.write_text(
+        json.dumps([{"image_path": "ambig.jpg", "license": "cc0", "photo_license": "cc-by-4.0"}]),
+        encoding="utf-8",
+    )
+    assert public_queue_seed.collect_lila_items(manifest, limit=5) == []
