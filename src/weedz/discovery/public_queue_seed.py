@@ -48,6 +48,19 @@ def _interleave_buckets(buckets: list[list[dict[str, Any]]], limit: int) -> list
     return picked
 
 
+def _inat_attribution(row: dict[str, Any]) -> str:
+    raw_attr = row.get("attribution")
+    if isinstance(raw_attr, str) and raw_attr.strip():
+        return raw_attr.strip()
+    raw_observer = row.get("observer")
+    observer = (
+        raw_observer.strip()
+        if isinstance(raw_observer, str) and raw_observer.strip()
+        else "iNaturalist contributor"
+    )
+    return f"Photo by {observer} via iNaturalist NZ"
+
+
 def collect_inat_items(manifest_path: Path, *, limit: int) -> list[dict[str, Any]]:
     """Collect CC0 and CC BY New Zealand observations (refusing CC BY-NC / ARR)."""
     root = manifest_path.parent
@@ -60,13 +73,12 @@ def collect_inat_items(manifest_path: Path, *, limit: int) -> list[dict[str, Any
         img_path = root / str(row.get("image_path", ""))
         if not img_path.is_file():
             continue
-        observer = str(row.get("observer") or "iNaturalist contributor")
         obs_id = row.get("observation_id")
         by_species.setdefault(str(row.get("class_key", "")), []).append(
             {
                 "src": img_path,
                 "source_label": "New Zealand Field Observation",
-                "attribution": f"Photo by {observer} via iNaturalist NZ",
+                "attribution": _inat_attribution(row),
                 "license": lic.upper().replace("-", " "),
                 "source_url": f"https://www.inaturalist.org/observations/{obs_id}"
                 if obs_id

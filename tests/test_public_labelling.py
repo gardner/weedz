@@ -249,3 +249,54 @@ def test_seed_public_queue_enforces_open_licences_and_strips_exif(tmp_path: Path
     exported = out_dir / "public-queue" / written[0]["image_file"]
     with Image.open(exported) as checked:
         assert len(checked.getexif()) == 0
+
+
+def test_collect_inat_items_preserves_photo_attribution_with_observer_fallback(
+    tmp_path: Path,
+) -> None:
+    from weedz.discovery import public_queue_seed
+
+    src_dir = tmp_path / "src"
+    src_dir.mkdir()
+    for name in ("credited.jpg", "blank.jpg", "missing.jpg"):
+        Image.new("RGB", (64, 48), (30, 80, 45)).save(src_dir / name, format="JPEG")
+
+    manifest = src_dir / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            [
+                {
+                    "class_key": "Cytisus scoparius",
+                    "photo_license": "cc-by",
+                    "observer": "uploader_alice",
+                    "attribution": "  (c) Jane Photographer, some rights reserved (CC BY)  ",
+                    "observation_id": 101,
+                    "image_path": "credited.jpg",
+                },
+                {
+                    "class_key": "Lupinus polyphyllus",
+                    "photo_license": "cc-by",
+                    "observer": "bob",
+                    "attribution": "   ",
+                    "observation_id": 102,
+                    "image_path": "blank.jpg",
+                },
+                {
+                    "class_key": "Clematis vitalba",
+                    "photo_license": "cc0",
+                    "observer": "carol",
+                    "observation_id": 103,
+                    "image_path": "missing.jpg",
+                },
+            ]
+        ),
+        encoding="utf-8",
+    )
+
+    items = public_queue_seed.collect_inat_items(manifest, limit=10)
+    by_src = {Path(item["src"]).name: item["attribution"] for item in items}
+    assert by_src == {
+        "credited.jpg": "(c) Jane Photographer, some rights reserved (CC BY)",
+        "blank.jpg": "Photo by bob via iNaturalist NZ",
+        "missing.jpg": "Photo by carol via iNaturalist NZ",
+    }
