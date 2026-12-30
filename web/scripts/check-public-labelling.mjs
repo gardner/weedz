@@ -2,6 +2,31 @@
 import assert from "node:assert/strict";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "@playwright/test";
+import { getContributorId, getSavedNickname, saveNickname } from "../lib/public-labelling.ts";
+
+// Restricted browsing fallback: throwing localStorage must still keep one stable ID & nickname.
+{
+  const prevWindow = globalThis.window;
+  globalThis.window = /** @type {any} */ ({
+    localStorage: {
+      getItem() {
+        throw new Error("QuotaExceededError");
+      },
+      setItem() {
+        throw new Error("QuotaExceededError");
+      },
+    },
+  });
+  try {
+    const id1 = getContributorId();
+    const id2 = getContributorId();
+    assert.equal(id1, id2, "Restricted storage fallback must reuse one stable contributor ID");
+    saveNickname("Tane");
+    assert.equal(getSavedNickname(), "Tane", "Restricted storage fallback must retain nickname");
+  } finally {
+    globalThis.window = prevWindow;
+  }
+}
 
 const browser = await chromium.launch({
   headless: true,
@@ -18,6 +43,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
   const posted = [];
+  let failQueueOnce = true;
   let releaseFirstSave = null;
   let firstSaveStartedResolve = null;
   const firstSaveStarted = new Promise((resolve) => {
@@ -66,6 +92,10 @@ try {
       return route.fulfill({ json: { mode: "public", can_start_runs: false } });
     }
     if (path === "/api/public/queue") {
+      if (failQueueOnce) {
+        failQueueOnce = false;
+        return route.fulfill({ status: 503, json: { detail: "Temporary outage" } });
+      }
       return route.fulfill({
         json: {
           photos,
@@ -119,9 +149,15 @@ try {
   });
 
   await page.goto(process.env.WEEDZ_WEB_URL ?? "http://127.0.0.1:3001");
-  // Landing page loads cleanly with no token wall and passes WCAG 2.2 AA
+  // Transient initial queue failure offers a working "Try again" recovery path
+  await page.getByRole("button", { name: "Try again" }).click();
+
+  // Landing page loads cleanly with no token wall, omits video caption when has_video=false,
+  // links CC BY sample source URL, and passes WCAG 2.2 AA
   await page.getByRole("heading", { name: /Help spot invasive weeds early/i }).waitFor();
   assert.equal(await page.getByLabel("Reviewer token").count(), 0);
+  assert.equal(await page.getByText(/Two-minute field briefing/i).count(), 0);
+  await page.locator(".public-photo-preview").getByRole("link", { name: "Source" }).waitFor();
   const landingAxe = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze();
@@ -198,18 +234,21 @@ try {
   await page.getByText("Photo 2 of 2").waitFor();
   await page.getByText(/NZ DOC Trail Camera/).waitFor();
 
-  // Second photo: drawing a box then switching to "No invasive weed" must clear the box and send box: null
+  // Second photo: single-pointer two-click box (WCAG 2.5.7) then switch to "No invasive weed"
+  // must clear the box and send box: null
   const secondSvg = page.locator(".public-canvas svg");
   const secondRect = await secondSvg.boundingBox();
   assert(secondRect, "Expected second photo SVG canvas");
-  await page.mouse.move(secondRect.x + 50, secondRect.y + 40);
-  await page.mouse.down();
-  await page.mouse.move(secondRect.x + 170, secondRect.y + 150);
-  await page.mouse.up();
+  await page.mouse.click(secondRect.x + 50, secondRect.y + 40);
+  await page.getByText(/Click opposite corner/i).waitFor();
+  await page.mouse.click(secondRect.x + 170, secondRect.y + 150);
   await page.getByRole("button", { name: "Clear box" }).waitFor();
 
   await page.getByRole("button", { name: "No invasive weed" }).click();
   assert.equal(await page.getByRole("button", { name: "Clear box" }).count(), 0);
+  await page.getByRole("button", { name: "Mark centre box" }).click();
+  await page.getByRole("button", { name: "Clear box" }).waitFor();
+  await page.getByRole("button", { name: "No invasive weed" }).click();
   await page.getByRole("button", { name: "Save & next photo" }).click();
   await page.getByText(/You labelled all 2 photos/i).waitFor();
   assert.equal(posted.length, 2);

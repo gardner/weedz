@@ -92,6 +92,14 @@ export function sessionCanStartRuns(
   backend: unknown,
   env: ReviewEnvironment = process.env,
 ): boolean {
+  if (
+    backend !== null &&
+    typeof backend === "object" &&
+    "mode" in backend &&
+    backend.mode === "public"
+  ) {
+    return false;
+  }
   return (
     runCreationEnabled(env) &&
     (env.WEEDZ_DEPLOYMENT !== "beast" ||

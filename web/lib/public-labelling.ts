@@ -50,6 +50,9 @@ export interface PublicLabelSubmission {
 const CONTRIB_ID_KEY = "weedz-public-contributor-id";
 const CONTRIB_NAME_KEY = "weedz-public-contributor-name";
 
+let memoryContributorId: string | null = null;
+let memoryNickname = "";
+
 function randomSuffix(): string {
   const bytes = new Uint8Array(4);
   if (typeof crypto !== "undefined" && crypto.getRandomValues) {
@@ -59,35 +62,57 @@ function randomSuffix(): string {
   return Math.random().toString(16).slice(2, 10);
 }
 
-/** Stable browser-local contributor ID so one volunteer's labels stay grouped together. */
+/** Stable browser-local contributor ID, with in-tab memory fallback if localStorage is blocked. */
 export function getContributorId(): string {
   if (typeof window === "undefined") return "volunteer-ssr";
   try {
     const existing = window.localStorage.getItem(CONTRIB_ID_KEY);
-    if (existing && /^[a-zA-Z0-9_-]{3,40}$/.test(existing)) return existing;
-    const fresh = `kiwi-${randomSuffix()}`;
+    if (existing && /^[a-zA-Z0-9_-]{3,40}$/.test(existing)) {
+      memoryContributorId = existing;
+      return existing;
+    }
+    const fresh = memoryContributorId ?? `kiwi-${randomSuffix()}`;
+    memoryContributorId = fresh;
     window.localStorage.setItem(CONTRIB_ID_KEY, fresh);
     return fresh;
   } catch {
-    return `kiwi-${randomSuffix()}`;
+    if (!memoryContributorId) memoryContributorId = `kiwi-${randomSuffix()}`;
+    return memoryContributorId;
   }
 }
 
 export function getSavedNickname(): string {
   if (typeof window === "undefined") return "";
   try {
-    return window.localStorage.getItem(CONTRIB_NAME_KEY) ?? "";
+    const stored = window.localStorage.getItem(CONTRIB_NAME_KEY);
+    if (stored !== null) {
+      memoryNickname = stored;
+      return stored;
+    }
+    return memoryNickname;
   } catch {
-    return "";
+    return memoryNickname;
   }
 }
 
 export function saveNickname(name: string): void {
+  const clipped = name.slice(0, 60);
+  memoryNickname = clipped;
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(CONTRIB_NAME_KEY, name.slice(0, 60));
+    window.localStorage.setItem(CONTRIB_NAME_KEY, clipped);
   } catch {
-    // Ignore storage failures in restricted browsing modes.
+    // Keep in-memory fallback for restricted browsing modes.
+  }
+}
+
+export function safeHttpsUrl(url: string | null): string | null {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" ? parsed.toString() : null;
+  } catch {
+    return null;
   }
 }
 

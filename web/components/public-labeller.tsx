@@ -77,7 +77,7 @@ export default function PublicLabeller({
 
   if (photos.length === 0) {
     return (
-      <section className="public-done-box" aria-live="polite">
+      <main className="public-done-box" aria-live="polite">
         <p className="public-kicker">Queue empty</p>
         <h1 className="public-headline">No photos are queued right now.</h1>
         <p className="public-lead">
@@ -86,13 +86,13 @@ export default function PublicLabeller({
         <button type="button" className="public-link-btn" onClick={onBackToIntro}>
           Back to overview
         </button>
-      </section>
+      </main>
     );
   }
 
   if (done || index >= photos.length) {
     return (
-      <section className="public-done-box" aria-live="polite">
+      <main className="public-done-box" aria-live="polite">
         <p className="public-kicker">Thank you</p>
         <h1 className="public-headline">You labelled all {photos.length} photos in this batch.</h1>
         <p className="public-lead">
@@ -107,7 +107,7 @@ export default function PublicLabeller({
             Back to overview
           </button>
         </div>
-      </section>
+      </main>
     );
   }
 

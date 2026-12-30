@@ -25,7 +25,8 @@ volunteers can label open-licensed New Zealand field photos without invite token
 ## Boundaries and active data
 
 - Next production server: loopback 3058; `/api` is its same-origin authenticated proxy.
-- Python API: loopback 8058, mandatory reviewer-token mode, no public API bind.
+- Python API: loopback 8058, `tokens` mode by default or `--access public` for
+  token-free public labelling; no public API bind.
 - Cloudflare ingress: `weedz.llm.nz` → `http://127.0.0.1:3058`, then terminal 404.
 - Reviewer cookies are HttpOnly, Secure behind HTTPS and SameSite=Strict. Session,
   evidence, image and error responses carry `Cache-Control: private, no-store`.

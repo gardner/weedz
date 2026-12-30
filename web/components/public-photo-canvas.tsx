@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { type PublicPhoto, publicPhotoImageUrl } from "../lib/public-labelling";
+import { type PublicPhoto, publicPhotoImageUrl, safeHttpsUrl } from "../lib/public-labelling";
 
 export type PixelBox = [number, number, number, number];
 
@@ -9,16 +9,6 @@ interface PublicPhotoCanvasProps {
   photo: PublicPhoto;
   box: PixelBox | null;
   onBoxChange: (box: PixelBox | null) => void;
-}
-
-function safeHttpsUrl(url: string | null): string | null {
-  if (!url) return null;
-  try {
-    const parsed = new URL(url);
-    return parsed.protocol === "https:" ? parsed.toString() : null;
-  } catch {
-    return null;
-  }
 }
 
 /** Convert a pointer event into clamped image-pixel coordinates on a letterboxed SVG. */
@@ -55,10 +45,19 @@ function normalizeBox(
   return [x1, y1, x2, y2];
 }
 
+function defaultCentreBox(width: number, height: number): PixelBox {
+  const x1 = Math.round(width * 0.25);
+  const y1 = Math.round(height * 0.25);
+  const x2 = Math.max(x1 + 6, Math.round(width * 0.75));
+  const y2 = Math.max(y1 + 6, Math.round(height * 0.75));
+  return [x1, y1, Math.min(width, x2), Math.min(height, y2)];
+}
+
 export default function PublicPhotoCanvas({ photo, box, onBoxChange }: PublicPhotoCanvasProps) {
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [dragStart, setDragStart] = useState<[number, number] | null>(null);
   const [dragCurrent, setDragCurrent] = useState<[number, number] | null>(null);
+  const [firstCorner, setFirstCorner] = useState<[number, number] | null>(null);
 
   const activeBox =
     dragStart && dragCurrent
@@ -66,6 +65,7 @@ export default function PublicPhotoCanvas({ photo, box, onBoxChange }: PublicPho
       : box;
   const sourceHref = safeHttpsUrl(photo.source_url);
   const strokeWidth = Math.max(2, Math.round(Math.max(photo.width, photo.height) / 220));
+  const markerRadius = Math.max(4, strokeWidth * 2);
 
   function handlePointerDown(event: React.PointerEvent<SVGSVGElement>) {
     if (event.button !== 0 && event.pointerType === "mouse") return;
@@ -96,10 +96,22 @@ export default function PublicPhotoCanvas({ photo, box, onBoxChange }: PublicPho
       photo.width,
       photo.height,
     );
-    const finished = normalizeBox(dragStart, end, photo.width, photo.height);
+    const dragged = normalizeBox(dragStart, end, photo.width, photo.height);
     setDragStart(null);
     setDragCurrent(null);
-    if (finished) onBoxChange(finished);
+    if (dragged) {
+      setFirstCorner(null);
+      onBoxChange(dragged);
+      return;
+    }
+    // Single-pointer two-click alternative to dragging (WCAG 2.2 SC 2.5.7).
+    if (!firstCorner) {
+      setFirstCorner(end);
+      return;
+    }
+    const clickedBox = normalizeBox(firstCorner, end, photo.width, photo.height);
+    setFirstCorner(null);
+    if (clickedBox) onBoxChange(clickedBox);
   }
 
   return (
@@ -110,7 +122,7 @@ export default function PublicPhotoCanvas({ photo, box, onBoxChange }: PublicPho
           viewBox={`0 0 ${photo.width} ${photo.height}`}
           preserveAspectRatio="xMidYMid meet"
           role="img"
-          aria-label={`Field photo from ${photo.source_label}. Drag across the photo to draw a box around an invasive weed.`}
+          aria-label={`Field photo from ${photo.source_label}. Drag or click two corners to mark an invasive weed, or use the Mark centre box button below.`}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={finishDrag}
@@ -126,6 +138,17 @@ export default function PublicPhotoCanvas({ photo, box, onBoxChange }: PublicPho
             width={photo.width}
             height={photo.height}
           />
+          {firstCorner ? (
+            <circle
+              cx={firstCorner[0]}
+              cy={firstCorner[1]}
+              r={markerRadius}
+              fill="#b84a27"
+              stroke="#f4f1ea"
+              strokeWidth={strokeWidth}
+              pointerEvents="none"
+            />
+          ) : null}
           {activeBox ? (
             <g pointerEvents="none">
               <rect
@@ -153,15 +176,35 @@ export default function PublicPhotoCanvas({ photo, box, onBoxChange }: PublicPho
       <div className="public-canvas-bar">
         <div className="public-inline-actions">
           <span>
-            {box
-              ? `Marked area: ${box[2] - box[0]} × ${box[3] - box[1]} px`
-              : "Drag on the photo to box a weed (optional)."}
+            {firstCorner
+              ? "Click opposite corner to finish box."
+              : box
+                ? `Marked area: ${box[2] - box[0]} × ${box[3] - box[1]} px`
+                : "Drag or click two corners on the photo to box a weed (optional)."}
           </span>
           {box ? (
-            <button type="button" className="public-link-btn" onClick={() => onBoxChange(null)}>
+            <button
+              type="button"
+              className="public-link-btn"
+              onClick={() => {
+                setFirstCorner(null);
+                onBoxChange(null);
+              }}
+            >
               Clear box
             </button>
-          ) : null}
+          ) : (
+            <button
+              type="button"
+              className="public-link-btn"
+              onClick={() => {
+                setFirstCorner(null);
+                onBoxChange(defaultCentreBox(photo.width, photo.height));
+              }}
+            >
+              Mark centre box
+            </button>
+          )}
         </div>
         <span>
           {photo.source_label} · {photo.attribution} ({photo.license})

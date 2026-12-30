@@ -300,3 +300,189 @@ def test_collect_inat_items_preserves_photo_attribution_with_observer_fallback(
         "blank.jpg": "Photo by bob via iNaturalist NZ",
         "missing.jpg": "Photo by carol via iNaturalist NZ",
     }
+
+
+def test_public_store_handles_concurrent_cold_start_and_db_recreate(tmp_path: Path) -> None:
+    import threading
+
+    from weedz.discovery.public_labels import PublicLabelStore
+
+    _seed_queue(tmp_path, count=2)
+    store = PublicLabelStore(tmp_path)
+    barrier = threading.Barrier(12)
+    errors: list[Exception] = []
+
+    def worker() -> None:
+        try:
+            barrier.wait()
+            store.stats()
+        except Exception as exc:  # pragma: no cover - regression assertion
+            errors.append(exc)
+
+    threads = [threading.Thread(target=worker) for _ in range(12)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert errors == []
+
+    # Removing the SQLite file while the store lives must cleanly re-create schema.
+    store.db_path.unlink()
+    assert store.stats()["total_labels"] == 0
+
+
+def test_public_queue_preserves_interleaved_manifest_order(tmp_path: Path) -> None:
+    from weedz.discovery.public_labels import PublicLabelStore
+
+    qdir = tmp_path / "public-queue"
+    (qdir / "images").mkdir(parents=True)
+    order = ["nz-inat-aaa", "nz-doc-bbb", "road-ccc", "nz-inat-ddd", "nz-doc-eee"]
+    photos = []
+    for pid in order:
+        Image.new("RGB", (80, 60), (40, 90, 50)).save(qdir / "images" / f"{pid}.jpg")
+        photos.append(
+            {
+                "id": pid,
+                "image_file": f"images/{pid}.jpg",
+                "width": 80,
+                "height": 60,
+                "source_label": "Mixed",
+                "attribution": "Test",
+                "license": "CC BY 4.0",
+            }
+        )
+    (qdir / "manifest.json").write_text(json.dumps({"photos": photos}), encoding="utf-8")
+
+    ids = [str(p["id"]) for p in PublicLabelStore(tmp_path).photos()]
+    assert ids == order
+
+
+def test_public_rate_limiter_is_thread_safe_and_strictly_bounded() -> None:
+    import threading
+
+    from weedz.discovery.public_labels import WriteRateLimiter
+
+    limiter = WriteRateLimiter(max_requests=5, window_seconds=60.0, max_keys=16)
+    errors: list[Exception] = []
+
+    def worker(offset: int) -> None:
+        try:
+            for i in range(60):
+                limiter.allow(f"ip-{offset}-{i}", now_ts=100.0)
+        except Exception as exc:  # pragma: no cover - regression assertion
+            errors.append(exc)
+
+    threads = [threading.Thread(target=worker, args=(t,)) for t in range(8)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert errors == []
+    assert len(limiter._hits) <= 16
+
+
+def test_public_mode_blocks_all_http_methods_on_specialist_routes(tmp_path: Path) -> None:
+    _seed_queue(tmp_path, count=1)
+    client = TestClient(create_app(tmp_path, access="public"))
+    for method in ("GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"):
+        for route in ("/runs", "/runs/demo", "/studies", "/studies/terms"):
+            res = client.request(method, route)
+            assert res.status_code == 403, f"{method} {route} returned {res.status_code}"
+
+    missing = client.post(
+        "/public/labels",
+        json={"photo_id": "missing", "contributor_id": "kiwi-1234", "verdict": "no_weed"},
+    )
+    assert missing.status_code == 404
+    assert missing.json()["detail"] == "Photo not found"
+
+
+def test_seeder_spdx_licences_lila_edge_cases_and_atomic_rollback(tmp_path: Path) -> None:
+    import subprocess
+    import sys
+
+    from weedz.discovery import public_queue_seed
+
+    src = tmp_path / "src"
+    src.mkdir()
+    for idx, name in enumerate(("a.jpg", "b.jpg", "c.jpg", "d.jpg")):
+        Image.new("RGB", (100, 80), (50 + idx * 30, 100, 60)).save(src / name, format="JPEG")
+    corrupt = src / "corrupt.jpg"
+    corrupt.write_bytes(b"not-a-valid-jpeg")
+
+    inat_manifest = src / "inat.json"
+    inat_manifest.write_text(
+        json.dumps(
+            [
+                {
+                    "class_key": "Cytisus scoparius",
+                    "photo_license": "cc-by-4.0",
+                    "observer": "alice",
+                    "image_path": "a.jpg",
+                },
+                {
+                    "class_key": "Ulex europaeus",
+                    "photo_license": "cc0-1.0",
+                    "observer": "bob",
+                    "image_path": "b.jpg",
+                },
+                {
+                    "class_key": "Clematis vitalba",
+                    "photo_license": "cdla-permissive-1.0",
+                    "observer": "carol",
+                    "image_path": "c.jpg",
+                },
+            ]
+        ),
+        encoding="utf-8",
+    )
+    inat_items = public_queue_seed.collect_inat_items(inat_manifest, limit=10)
+    assert len(inat_items) == 3
+
+    lila_manifest = src / "lila.json"
+    lila_manifest.write_text(
+        json.dumps(
+            [
+                {"image_path": "a.jpg"},  # omitted is_color & location -> allowed
+                {"image_path": "b.jpg"},  # second omitted location -> must not be dropped
+                {"image_path": "c.jpg", "license": "cc-by-nc"},  # non-open -> skipped
+                {"image_path": "d.jpg", "is_color": False},  # monochrome -> skipped
+            ]
+        ),
+        encoding="utf-8",
+    )
+    lila_items = public_queue_seed.collect_lila_items(lila_manifest, limit=10)
+    assert len(lila_items) == 2
+
+    out = tmp_path / "site-data"
+    written = public_queue_seed.build_public_queue(inat_items, out)
+    assert len(written) == 3
+    before_images = sorted(p.name for p in (out / "public-queue" / "images").glob("*.jpg"))
+    before_manifest = (out / "public-queue" / "manifest.json").read_text(encoding="utf-8")
+
+    # Failed build (corrupt second image) leaves live directory untouched.
+    bad_items = [
+        {**inat_items[0], "prefix": "should-not-leak", "src": src / "d.jpg"},
+        {**inat_items[1], "src": corrupt},
+    ]
+    with pytest.raises(OSError):
+        public_queue_seed.build_public_queue(bad_items, out)
+    after_images = sorted(p.name for p in (out / "public-queue" / "images").glob("*.jpg"))
+    assert after_images == before_images
+    assert (out / "public-queue" / "manifest.json").read_text(encoding="utf-8") == before_manifest
+
+    # CLI refuses missing input paths and never wipes the existing manifest.
+    cli = subprocess.run(
+        [
+            sys.executable,
+            "scripts/seed_public_queue.py",
+            "--output",
+            str(out),
+            "--inat-manifest",
+            str(tmp_path / "missing.json"),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert cli.returncode != 0
+    assert (out / "public-queue" / "manifest.json").read_text(encoding="utf-8") == before_manifest

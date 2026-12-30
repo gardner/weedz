@@ -74,6 +74,11 @@ assert.equal(
   false,
 );
 assert.equal(sessionCanStartRuns({}, {}), true, "Local dev retains its existing worker contract");
+assert.equal(
+  sessionCanStartRuns({ mode: "public", can_start_runs: false }, {}),
+  false,
+  "Public mode must never advertise run creation even outside beast",
+);
 
 // Streaming video requests must clear their header timeout once headers arrive,
 // while still timing out before headers arrive and forwarding client disconnects.

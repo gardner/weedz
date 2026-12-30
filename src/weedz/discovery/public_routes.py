@@ -74,7 +74,8 @@ class PublicAPI:
         try:
             return self.store.record(label)
         except KeyError as error:
-            raise HTTPException(404, str(error)) from error
+            detail = str(error.args[0]) if error.args else "Photo not found"
+            raise HTTPException(404, detail) from error
         except ValueError as error:
             raise HTTPException(422, str(error)) from error
 
@@ -92,10 +93,11 @@ def register_public_routes(app: FastAPI, root: Path) -> PublicLabelStore:
 
 def block_specialist_routes(app: FastAPI) -> None:
     """Refuse specialist desk endpoints when serving the public labelling site."""
+    all_methods = ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]
 
-    @app.api_route("/runs", methods=["GET", "POST"])
-    @app.api_route("/runs/{rest:path}", methods=["GET", "POST"])
-    @app.api_route("/studies", methods=["GET", "POST"])
-    @app.api_route("/studies/{rest:path}", methods=["GET", "POST"])
+    @app.api_route("/runs", methods=all_methods)
+    @app.api_route("/runs/{rest:path}", methods=all_methods)
+    @app.api_route("/studies", methods=all_methods)
+    @app.api_route("/studies/{rest:path}", methods=all_methods)
     def _refuse_specialist(rest: str = "") -> None:
         raise HTTPException(403, "Specialist desk endpoints are disabled in public mode")

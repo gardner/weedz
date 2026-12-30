@@ -365,7 +365,7 @@ a.public-primary-btn {
 
 .public-species-btn {
   text-align: left;
-  border: 1px solid #ccc8bc;
+  border: 1px solid #726f64;
   background: #faf8f3;
   color: #181a18;
   padding: 8px 10px;
@@ -403,7 +403,7 @@ a.public-primary-btn {
 }
 
 .public-field input {
-  border: 1px solid #9e9b90;
+  border: 1px solid #726f64;
   background: #fff;
   color: #181a18;
   padding: 8px 10px;

@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import shutil
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +17,25 @@ from weedz.classification.nz_screener import mask_trailcam_bars
 from weedz.discovery.public_labels import is_open_public_licence
 
 MAX_EDGE = 1600
+_LICENCE_DISPLAY = {
+    "cc0": "CC0",
+    "cc0-1.0": "CC0 1.0",
+    "cc0 1.0": "CC0 1.0",
+    "cc by": "CC BY",
+    "cc-by": "CC BY",
+    "cc by 4.0": "CC BY 4.0",
+    "cc-by-4.0": "CC BY 4.0",
+    "cc by 3.0": "CC BY 3.0",
+    "cc-by-3.0": "CC BY 3.0",
+    "cdla-permissive-1.0": "CDLA-Permissive-1.0",
+    "cdla permissive 1.0": "CDLA-Permissive-1.0",
+}
+
+
+def format_public_licence(value: str) -> str:
+    """Return a canonical display label for a verified open licence."""
+    key = value.strip().casefold()
+    return _LICENCE_DISPLAY.get(key, value.strip())
 
 
 def export_clean_jpeg(
@@ -49,15 +71,10 @@ def _interleave_buckets(buckets: list[list[dict[str, Any]]], limit: int) -> list
 
 
 def _inat_attribution(row: dict[str, Any]) -> str:
-    raw_attr = row.get("attribution")
-    if isinstance(raw_attr, str) and raw_attr.strip():
-        return raw_attr.strip()
-    raw_observer = row.get("observer")
-    observer = (
-        raw_observer.strip()
-        if isinstance(raw_observer, str) and raw_observer.strip()
-        else "iNaturalist contributor"
-    )
+    raw = row.get("attribution")
+    if isinstance(raw, str) and raw.strip():
+        return raw.strip()
+    observer = str(row.get("observer") or "iNaturalist contributor")
     return f"Photo by {observer} via iNaturalist NZ"
 
 
@@ -79,7 +96,7 @@ def collect_inat_items(manifest_path: Path, *, limit: int) -> list[dict[str, Any
                 "src": img_path,
                 "source_label": "New Zealand Field Observation",
                 "attribution": _inat_attribution(row),
-                "license": lic.upper().replace("-", " "),
+                "license": format_public_licence(lic),
                 "source_url": f"https://www.inaturalist.org/observations/{obs_id}"
                 if obs_id
                 else None,
@@ -98,17 +115,21 @@ def collect_lila_items(manifest_path: Path, *, limit: int) -> list[dict[str, Any
     seen_sites: set[str] = set()
     picked: list[dict[str, Any]] = []
     for row in rows:
-        loc = str(row.get("location", ""))
-        img_path = root / str(row.get("image_path", ""))
-        if not row.get("is_color") or loc in seen_sites or not img_path.is_file():
+        lic = str(row.get("license") or row.get("photo_license") or "CDLA-Permissive-1.0")
+        if not is_open_public_licence(lic):
             continue
-        seen_sites.add(loc)
+        loc = str(row.get("location") or "").strip()
+        img_path = root / str(row.get("image_path", ""))
+        if not row.get("is_color", True) or (loc and loc in seen_sites) or not img_path.is_file():
+            continue
+        if loc:
+            seen_sites.add(loc)
         picked.append(
             {
                 "src": img_path,
                 "source_label": "NZ DOC Trail Camera",
                 "attribution": "New Zealand Department of Conservation via LILA BC",
-                "license": "CDLA-Permissive-1.0",
+                "license": format_public_licence(lic),
                 "source_url": "https://lila.science/datasets/nz-trailcams/",
                 "ai_hint_species": None,
                 "mask_bars": True,
@@ -149,40 +170,75 @@ def collect_roadside_items(roadside_test_dir: Path, *, limit: int) -> list[dict[
     return _interleave_buckets(pools, limit)
 
 
+def _atomic_write_text(dst: Path, content: str) -> None:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{dst.name}.", dir=dst.parent)
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(content)
+        tmp_path.replace(dst)
+    except Exception:
+        tmp_path.unlink(missing_ok=True)
+        raise
+
+
+def _publish_staged_images(staged_images: Path, live_images: Path, keep_names: set[str]) -> None:
+    live_images.mkdir(parents=True, exist_ok=True)
+    for src in sorted(staged_images.glob("*.jpg")):
+        fd, tmp_name = tempfile.mkstemp(prefix=f".{src.name}.", dir=live_images)
+        os.close(fd)
+        tmp_path = Path(tmp_name)
+        try:
+            shutil.copyfile(src, tmp_path)
+            tmp_path.replace(live_images / src.name)
+        except Exception:
+            tmp_path.unlink(missing_ok=True)
+            raise
+    for existing in live_images.glob("*.jpg"):
+        if existing.name not in keep_names:
+            existing.unlink(missing_ok=True)
+
+
 def build_public_queue(items: list[dict[str, Any]], output_data_dir: Path) -> list[dict[str, Any]]:
-    """Export all admissible photos to <output>/public-queue/ with clean metadata."""
-    qdir = output_data_dir / "public-queue"
-    manifest_photos: list[dict[str, Any]] = []
-    seen_hashes: set[str] = set()
+    """Atomically stage and publish admissible photos to <output>/public-queue/."""
     for item in items:
         if not is_open_public_licence(str(item["license"])):
             raise ValueError(f"Unsupported public licence: {item['license']}")
-        src = Path(item["src"])
-        digest = hashlib.sha256(src.read_bytes()).hexdigest()[:12]
-        if digest in seen_hashes:
-            continue
-        seen_hashes.add(digest)
-        pid = f"{item['prefix']}-{digest}"
-        rel = f"images/{pid}.jpg"
-        w, h = export_clean_jpeg(src, qdir / rel, mask_bars=bool(item.get("mask_bars")))
-        manifest_photos.append(
-            {
-                "id": pid,
-                "image_file": rel,
-                "width": w,
-                "height": h,
-                "source_label": str(item["source_label"]),
-                "attribution": str(item["attribution"]),
-                "license": str(item["license"]),
-                "source_url": item.get("source_url"),
-                "ai_hint_species": item.get("ai_hint_species"),
-            }
-        )
-    qdir.mkdir(parents=True, exist_ok=True)
-    tmp_manifest = qdir / "manifest.json.tmp"
-    tmp_manifest.write_text(
-        json.dumps({"photos": manifest_photos}, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-    tmp_manifest.replace(qdir / "manifest.json")
+    output_data_dir.mkdir(parents=True, exist_ok=True)
+    qdir = output_data_dir / "public-queue"
+    manifest_photos: list[dict[str, Any]] = []
+    seen_hashes: set[str] = set()
+    keep_names: set[str] = set()
+
+    with tempfile.TemporaryDirectory(prefix=".public-queue-stage-", dir=output_data_dir) as tmp:
+        stage_images = Path(tmp) / "images"
+        for item in items:
+            src = Path(item["src"])
+            digest = hashlib.sha256(src.read_bytes()).hexdigest()[:12]
+            if digest in seen_hashes:
+                continue
+            seen_hashes.add(digest)
+            pid = f"{item['prefix']}-{digest}"
+            filename = f"{pid}.jpg"
+            w, h = export_clean_jpeg(
+                src, stage_images / filename, mask_bars=bool(item.get("mask_bars"))
+            )
+            keep_names.add(filename)
+            manifest_photos.append(
+                {
+                    "id": pid,
+                    "image_file": f"images/{filename}",
+                    "width": w,
+                    "height": h,
+                    "source_label": str(item["source_label"]),
+                    "attribution": str(item["attribution"]),
+                    "license": format_public_licence(str(item["license"])),
+                    "source_url": item.get("source_url"),
+                    "ai_hint_species": item.get("ai_hint_species"),
+                }
+            )
+        _publish_staged_images(stage_images, qdir / "images", keep_names)
+        payload = json.dumps({"photos": manifest_photos}, indent=2, ensure_ascii=False) + "\n"
+        _atomic_write_text(qdir / "manifest.json", payload)
     return manifest_photos

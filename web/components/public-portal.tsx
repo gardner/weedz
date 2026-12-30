@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   getContributorId,
   type PublicLabelSubmission,
   type PublicQueueResponse,
   type PublicStats,
   publicPhotoImageUrl,
+  safeHttpsUrl,
 } from "../lib/public-labelling";
 import PublicLabeller, { type SubmitLabelResult } from "./public-labeller";
 
@@ -20,35 +21,42 @@ export default function PublicPortal() {
   const [saveError, setSaveError] = useState<string | null>(null);
   const savingRef = useRef(false);
 
-  useEffect(() => {
-    let active = true;
+  const [reloadTick, setReloadTick] = useState(0);
+
+  const loadQueue = useCallback(async (signal: AbortSignal, _attempt: number) => {
     const contributorId = getContributorId();
-    async function loadQueue() {
-      try {
-        const response = await fetch(
-          `/api/public/queue?contributor_id=${encodeURIComponent(contributorId)}`,
-          { cache: "no-store" },
-        );
-        if (!response.ok) {
-          if (active) setError("Could not load the public photo queue right now.");
-          return;
-        }
-        const data = (await response.json()) as PublicQueueResponse;
-        if (!active) return;
-        setQueue(data);
-        setStats(data.stats);
-      } catch {
-        if (active) setError("Could not reach the labelling service. Please refresh.");
+    setError(null);
+    try {
+      const response = await fetch(
+        `/api/public/queue?contributor_id=${encodeURIComponent(contributorId)}`,
+        { cache: "no-store", signal },
+      );
+      if (signal.aborted) return;
+      if (!response.ok) {
+        setError("Could not load the public photo queue right now.");
+        return;
       }
+      const data = (await response.json()) as PublicQueueResponse;
+      if (signal.aborted) return;
+      setQueue(data);
+      setStats(data.stats);
+    } catch (caught) {
+      if (signal.aborted || (caught instanceof DOMException && caught.name === "AbortError")) {
+        return;
+      }
+      setError("Could not reach the labelling service. Please try again.");
     }
-    void loadQueue();
-    return () => {
-      active = false;
-    };
   }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadQueue(controller.signal, reloadTick);
+    return () => controller.abort();
+  }, [loadQueue, reloadTick]);
 
   const currentStats = stats ?? queue?.stats;
   const previewPhoto = queue?.photos[0] ?? null;
+  const previewHref = safeHttpsUrl(previewPhoto?.source_url ?? null);
 
   async function handleSubmitLabel(payload: PublicLabelSubmission): Promise<SubmitLabelResult> {
     if (savingRef.current) {
@@ -150,6 +158,13 @@ export default function PublicPortal() {
       {error ? (
         <main className="public-done-box" role="alert">
           <p className="public-error-note">{error}</p>
+          <button
+            type="button"
+            className="public-link-btn"
+            onClick={() => setReloadTick((tick) => tick + 1)}
+          >
+            Try again
+          </button>
         </main>
       ) : !queue || !currentStats ? (
         <main className="public-done-box">
@@ -175,16 +190,22 @@ export default function PublicPortal() {
         <main className="public-landing">
           <div>
             {queue.has_video ? (
-              <figure className="public-video-frame">
-                {/* biome-ignore lint/a11y/useMediaCaption: Captions are burned into the editorial documentary stream. */}
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  src="/api/public/video"
-                  aria-label="Short documentary explaining invasive weeds in New Zealand and how volunteer labels help"
-                />
-              </figure>
+              <>
+                <figure className="public-video-frame">
+                  {/* biome-ignore lint/a11y/useMediaCaption: Captions are burned into the editorial documentary stream. */}
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    src="/api/public/video"
+                    aria-label="Short documentary explaining invasive weeds in New Zealand and how volunteer labels help"
+                  />
+                </figure>
+                <p className="public-caption">
+                  Two-minute field briefing: why spotting pest plants early matters, and how your
+                  labels teach open conservation AI.
+                </p>
+              </>
             ) : previewPhoto ? (
               <figure className="public-photo-preview">
                 {/* biome-ignore lint/performance/noImgElement: Local API stream cannot use next/image static optimization. */}
@@ -195,13 +216,22 @@ export default function PublicPortal() {
                 <figcaption className="public-caption">
                   Sample from queue: {previewPhoto.source_label} · {previewPhoto.attribution} (
                   {previewPhoto.license})
+                  {previewHref ? (
+                    <>
+                      {" · "}
+                      <a
+                        className="public-subtle-link"
+                        href={previewHref}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                      >
+                        Source
+                      </a>
+                    </>
+                  ) : null}
                 </figcaption>
               </figure>
             ) : null}
-            <p className="public-caption">
-              Two-minute field briefing: why spotting pest plants early matters, and how your labels
-              teach open conservation AI.
-            </p>
           </div>
 
           <div>

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+import threading
 import time
 from collections import deque
 from contextlib import closing
@@ -16,7 +17,21 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from weedz.classification.nz_screener import COMMON_NAMES, NZ_15_WATCHLIST
 
-PUBLIC_LICENCES = frozenset({"cc0", "cc by", "cc by 4.0", "cc-by", "cdla-permissive-1.0"})
+PUBLIC_LICENCES = frozenset(
+    {
+        "cc0",
+        "cc0-1.0",
+        "cc0 1.0",
+        "cc by",
+        "cc-by",
+        "cc by 4.0",
+        "cc-by-4.0",
+        "cc by 3.0",
+        "cc-by-3.0",
+        "cdla-permissive-1.0",
+        "cdla permissive 1.0",
+    }
+)
 _ID_RE = re.compile(r"^[a-zA-Z0-9_.:-]{1,120}$")
 _CONTRIB_RE = re.compile(r"^[a-zA-Z0-9_-]{3,40}$")
 _ALLOWED_SPECIES = frozenset((*NZ_15_WATCHLIST, "other"))
@@ -100,27 +115,43 @@ class PublicLabelIn(BaseModel):
 
 
 class WriteRateLimiter:
-    """Bounded in-memory sliding-window rate limiter for public label writes."""
+    """Thread-safe bounded in-memory sliding-window rate limiter for public label writes."""
 
-    def __init__(self, *, max_requests: int = 60, window_seconds: float = 60.0) -> None:
+    def __init__(
+        self,
+        *,
+        max_requests: int = 60,
+        window_seconds: float = 60.0,
+        max_keys: int = 4096,
+    ) -> None:
         self.max_requests = max_requests
         self.window_seconds = window_seconds
+        self.max_keys = max(1, max_keys)
         self._hits: dict[str, deque[float]] = {}
+        self._lock = threading.Lock()
+
+    def _evict_if_full(self, key: str, cutoff: float) -> None:
+        if key in self._hits or len(self._hits) < self.max_keys:
+            return
+        stale = [k for k, q in self._hits.items() if not q or q[-1] <= cutoff]
+        for k in stale:
+            del self._hits[k]
+        while len(self._hits) >= self.max_keys:
+            oldest_key = next(iter(self._hits))
+            del self._hits[oldest_key]
 
     def allow(self, key: str, *, now_ts: float | None = None) -> bool:
         ts = time.monotonic() if now_ts is None else now_ts
         cutoff = ts - self.window_seconds
-        if len(self._hits) > 4096:
-            stale = [k for k, q in self._hits.items() if not q or q[-1] <= cutoff]
-            for k in stale:
-                del self._hits[k]
-        bucket = self._hits.setdefault(key, deque())
-        while bucket and bucket[0] <= cutoff:
-            bucket.popleft()
-        if len(bucket) >= self.max_requests:
-            return False
-        bucket.append(ts)
-        return True
+        with self._lock:
+            self._evict_if_full(key, cutoff)
+            bucket = self._hits.setdefault(key, deque())
+            while bucket and bucket[0] <= cutoff:
+                bucket.popleft()
+            if len(bucket) >= self.max_requests:
+                return False
+            bucket.append(ts)
+            return True
 
 
 class PublicLabelStore:
@@ -131,16 +162,33 @@ class PublicLabelStore:
         self.queue_dir = self.root / "public-queue"
         self.db_path = self.root / "public_labels.sqlite3"
         self._schema_ready = False
+        self._init_lock = threading.Lock()
+
+    def _ensure_initialized(self) -> None:
+        if self._schema_ready and self.db_path.exists():
+            return
+        with self._init_lock:
+            if self._schema_ready and self.db_path.exists():
+                return
+            self.root.mkdir(parents=True, exist_ok=True)
+            conn = sqlite3.connect(self.db_path, timeout=30)
+            try:
+                conn.execute("PRAGMA busy_timeout=5000")
+                conn.execute("PRAGMA journal_mode=WAL")
+                conn.executescript(SCHEMA)
+                self._schema_ready = True
+            finally:
+                conn.close()
 
     def _connect(self) -> sqlite3.Connection:
-        self.root.mkdir(parents=True, exist_ok=True)
+        self._ensure_initialized()
         conn = sqlite3.connect(self.db_path, timeout=30)
-        conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA busy_timeout=5000")
-        if not self._schema_ready or not self.db_path.exists():
-            conn.execute("PRAGMA journal_mode=WAL")
-            conn.executescript(SCHEMA)
-            self._schema_ready = True
+        try:
+            conn.row_factory = sqlite3.Row
+            conn.execute("PRAGMA busy_timeout=5000")
+        except Exception:
+            conn.close()
+            raise
         return conn
 
     def _load_manifest_photos(self) -> list[dict[str, object]]:
@@ -205,21 +253,21 @@ class PublicLabelStore:
     ) -> list[dict[str, object]]:
         items = self._load_manifest_photos()
         per_photo, seen, _, _, _ = self._counts(contributor_id)
-        enriched: list[dict[str, object]] = []
-        for item in items:
+        enriched: list[tuple[int, dict[str, object]]] = []
+        for order_idx, item in enumerate(items):
             pid = str(item["id"])
             public_item = {k: v for k, v in item.items() if k != "image_file"}
             public_item["label_count"] = per_photo.get(pid, 0)
             public_item["already_labelled_by_you"] = pid in seen
-            enriched.append(public_item)
+            enriched.append((order_idx, public_item))
         enriched.sort(
-            key=lambda p: (
-                bool(p["already_labelled_by_you"]),
-                int(p["label_count"]),  # type: ignore[arg-type]
-                str(p["id"]),
+            key=lambda pair: (
+                bool(pair[1]["already_labelled_by_you"]),
+                int(pair[1]["label_count"]),  # type: ignore[arg-type]
+                pair[0],
             )
         )
-        return enriched[: max(1, min(limit, 500))]
+        return [pair[1] for pair in enriched[: max(1, min(limit, 500))]]
 
     def photo_record(self, photo_id: str) -> dict[str, object] | None:
         for item in self._load_manifest_photos():
