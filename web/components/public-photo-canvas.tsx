@@ -1,0 +1,185 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { type PublicPhoto, publicPhotoImageUrl } from "../lib/public-labelling";
+
+export type PixelBox = [number, number, number, number];
+
+interface PublicPhotoCanvasProps {
+  photo: PublicPhoto;
+  box: PixelBox | null;
+  onBoxChange: (box: PixelBox | null) => void;
+}
+
+function safeHttpsUrl(url: string | null): string | null {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === "https:" ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Convert a pointer event into clamped image-pixel coordinates on a letterboxed SVG. */
+function clientToImagePoint(
+  svg: SVGSVGElement,
+  clientX: number,
+  clientY: number,
+  imgWidth: number,
+  imgHeight: number,
+): [number, number] {
+  const rect = svg.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return [0, 0];
+  const scale = Math.min(rect.width / imgWidth, rect.height / imgHeight);
+  const renderedWidth = imgWidth * scale;
+  const renderedHeight = imgHeight * scale;
+  const offsetX = rect.left + (rect.width - renderedWidth) / 2;
+  const offsetY = rect.top + (rect.height - renderedHeight) / 2;
+  const x = Math.max(0, Math.min(imgWidth, (clientX - offsetX) / scale));
+  const y = Math.max(0, Math.min(imgHeight, (clientY - offsetY) / scale));
+  return [x, y];
+}
+
+function normalizeBox(
+  start: [number, number],
+  end: [number, number],
+  imgWidth: number,
+  imgHeight: number,
+): PixelBox | null {
+  const x1 = Math.max(0, Math.round(Math.min(start[0], end[0])));
+  const y1 = Math.max(0, Math.round(Math.min(start[1], end[1])));
+  const x2 = Math.min(imgWidth, Math.round(Math.max(start[0], end[0])));
+  const y2 = Math.min(imgHeight, Math.round(Math.max(start[1], end[1])));
+  if (x2 - x1 < 6 || y2 - y1 < 6) return null;
+  return [x1, y1, x2, y2];
+}
+
+export default function PublicPhotoCanvas({ photo, box, onBoxChange }: PublicPhotoCanvasProps) {
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const [dragStart, setDragStart] = useState<[number, number] | null>(null);
+  const [dragCurrent, setDragCurrent] = useState<[number, number] | null>(null);
+
+  const activeBox =
+    dragStart && dragCurrent
+      ? normalizeBox(dragStart, dragCurrent, photo.width, photo.height)
+      : box;
+  const sourceHref = safeHttpsUrl(photo.source_url);
+  const strokeWidth = Math.max(2, Math.round(Math.max(photo.width, photo.height) / 220));
+
+  function handlePointerDown(event: React.PointerEvent<SVGSVGElement>) {
+    if (event.button !== 0 && event.pointerType === "mouse") return;
+    const svg = svgRef.current;
+    if (!svg) return;
+    svg.setPointerCapture(event.pointerId);
+    const point = clientToImagePoint(svg, event.clientX, event.clientY, photo.width, photo.height);
+    setDragStart(point);
+    setDragCurrent(point);
+  }
+
+  function handlePointerMove(event: React.PointerEvent<SVGSVGElement>) {
+    if (!dragStart || !svgRef.current) return;
+    setDragCurrent(
+      clientToImagePoint(svgRef.current, event.clientX, event.clientY, photo.width, photo.height),
+    );
+  }
+
+  function finishDrag(event: React.PointerEvent<SVGSVGElement>) {
+    if (!dragStart || !svgRef.current) return;
+    if (svgRef.current.hasPointerCapture(event.pointerId)) {
+      svgRef.current.releasePointerCapture(event.pointerId);
+    }
+    const end = clientToImagePoint(
+      svgRef.current,
+      event.clientX,
+      event.clientY,
+      photo.width,
+      photo.height,
+    );
+    const finished = normalizeBox(dragStart, end, photo.width, photo.height);
+    setDragStart(null);
+    setDragCurrent(null);
+    if (finished) onBoxChange(finished);
+  }
+
+  return (
+    <div className="public-canvas-col">
+      <div className="public-canvas">
+        <svg
+          ref={svgRef}
+          viewBox={`0 0 ${photo.width} ${photo.height}`}
+          preserveAspectRatio="xMidYMid meet"
+          role="img"
+          aria-label={`Field photo from ${photo.source_label}. Drag across the photo to draw a box around an invasive weed.`}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishDrag}
+          onPointerCancel={() => {
+            setDragStart(null);
+            setDragCurrent(null);
+          }}
+        >
+          <image
+            href={publicPhotoImageUrl(photo.id)}
+            x="0"
+            y="0"
+            width={photo.width}
+            height={photo.height}
+          />
+          {activeBox ? (
+            <g pointerEvents="none">
+              <rect
+                x={activeBox[0]}
+                y={activeBox[1]}
+                width={activeBox[2] - activeBox[0]}
+                height={activeBox[3] - activeBox[1]}
+                fill="rgba(33, 77, 56, 0.16)"
+                stroke="#f4f1ea"
+                strokeWidth={strokeWidth * 2}
+              />
+              <rect
+                x={activeBox[0]}
+                y={activeBox[1]}
+                width={activeBox[2] - activeBox[0]}
+                height={activeBox[3] - activeBox[1]}
+                fill="none"
+                stroke="#b84a27"
+                strokeWidth={strokeWidth}
+              />
+            </g>
+          ) : null}
+        </svg>
+      </div>
+      <div className="public-canvas-bar">
+        <div className="public-inline-actions">
+          <span>
+            {box
+              ? `Marked area: ${box[2] - box[0]} × ${box[3] - box[1]} px`
+              : "Drag on the photo to box a weed (optional)."}
+          </span>
+          {box ? (
+            <button type="button" className="public-link-btn" onClick={() => onBoxChange(null)}>
+              Clear box
+            </button>
+          ) : null}
+        </div>
+        <span>
+          {photo.source_label} · {photo.attribution} ({photo.license})
+          {sourceHref ? (
+            <>
+              {" · "}
+              <a
+                className="public-subtle-link"
+                href={sourceHref}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Source
+              </a>
+            </>
+          ) : null}
+        </span>
+      </div>
+    </div>
+  );
+}

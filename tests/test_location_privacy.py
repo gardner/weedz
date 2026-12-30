@@ -44,6 +44,8 @@ CHECKED = {
     "/runs/{run_id}/photos/{photo_id}/findings",
     "/runs/{run_id}/photos/{photo_id}/judgements",
     "/runs/{run_id}/photos/{photo_id}/referrals",
+    "/public/queue",
+    "/public/stats",
 }
 # Every other GET route, with why it cannot carry a photo's location as text.
 EXEMPT = {
@@ -54,6 +56,8 @@ EXEMPT = {
     "/runs/{run_id}/package/archive": "unpacked and checked by archive_text",
     "/runs/{run_id}/photos/{photo_id}/image": "image bytes: iNaturalist strips hosted "
     "photos' metadata (docs/datasets.md), and device crops are re-encoded (#57)",
+    "/public/photos/{photo_id}/image": "re-encoded metadata-free public queue image bytes (#207)",
+    "/public/video": "static explainer MP4 video; no observation coordinates (#207)",
     "/openapi.json": "the API schema",
     "/docs": "the API docs page",
     "/docs/oauth2-redirect": "the API docs page",
