@@ -1,22 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   getContributorId,
+  type PublicLabelSubmission,
   type PublicQueueResponse,
   type PublicStats,
   publicPhotoImageUrl,
 } from "../lib/public-labelling";
-import PublicLabeller from "./public-labeller";
+import PublicLabeller, { type SubmitLabelResult } from "./public-labeller";
 
 export default function PublicPortal() {
   const [queue, setQueue] = useState<PublicQueueResponse | null>(null);
   const [stats, setStats] = useState<PublicStats | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<"intro" | "label">("intro");
-  const [index, setIndex] = useState(0);
-  const [done, setDone] = useState(false);
-  const [savedCount, setSavedCount] = useState(0);
+  const [progress, setProgress] = useState({ index: 0, done: false, savedCount: 0 });
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const savingRef = useRef(false);
 
   useEffect(() => {
     let active = true;
@@ -48,33 +50,64 @@ export default function PublicPortal() {
   const currentStats = stats ?? queue?.stats;
   const previewPhoto = queue?.photos[0] ?? null;
 
-  function handleLabelSaved(photoId: string, nextStats?: PublicStats) {
-    if (nextStats) setStats(nextStats);
-    setSavedCount((count) => count + 1);
-    setQueue((current) =>
-      current
-        ? {
-            ...current,
-            stats: nextStats ?? current.stats,
-            photos: current.photos.map((item) =>
-              item.id === photoId
-                ? { ...item, already_labelled_by_you: true, label_count: item.label_count + 1 }
-                : item,
-            ),
-          }
-        : current,
-    );
+  async function handleSubmitLabel(payload: PublicLabelSubmission): Promise<SubmitLabelResult> {
+    if (savingRef.current) {
+      return { ok: false, error: "A label is already being saved." };
+    }
+    savingRef.current = true;
+    setSaving(true);
+    setSaveError(null);
     const total = queue?.photos.length ?? 0;
-    if (index + 1 >= total) {
-      setDone(true);
-    } else {
-      setIndex((current) => current + 1);
+    try {
+      const response = await fetch("/api/public/labels", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const message =
+          typeof body?.detail === "string" ? body.detail : "Could not save your label.";
+        setSaveError(message);
+        return { ok: false, error: message };
+      }
+      const nextStats = body?.stats as PublicStats | undefined;
+      if (nextStats) setStats(nextStats);
+      setQueue((current) =>
+        current
+          ? {
+              ...current,
+              stats: nextStats ?? current.stats,
+              photos: current.photos.map((item) =>
+                item.id === payload.photo_id
+                  ? { ...item, already_labelled_by_you: true, label_count: item.label_count + 1 }
+                  : item,
+              ),
+            }
+          : current,
+      );
+      setProgress((current) => {
+        const nextIndex = current.index + 1;
+        return {
+          index: nextIndex >= total ? current.index : nextIndex,
+          done: nextIndex >= total,
+          savedCount: current.savedCount + 1,
+        };
+      });
+      return { ok: true };
+    } catch {
+      const message = "Network error while saving. Please try again.";
+      setSaveError(message);
+      return { ok: false, error: message };
+    } finally {
+      savingRef.current = false;
+      setSaving(false);
     }
   }
 
   function handleRestart() {
-    setIndex(0);
-    setDone(false);
+    setSaveError(null);
+    setProgress((current) => ({ ...current, index: 0, done: false }));
   }
 
   return (
@@ -128,10 +161,13 @@ export default function PublicPortal() {
           photos={queue.photos}
           watchlist={queue.watchlist}
           stats={currentStats}
-          index={index}
-          done={done}
-          savedCount={savedCount}
-          onLabelSaved={handleLabelSaved}
+          index={progress.index}
+          done={progress.done}
+          savedCount={progress.savedCount}
+          saving={saving}
+          saveError={saveError}
+          onClearSaveError={() => setSaveError(null)}
+          onSubmitLabel={handleSubmitLabel}
           onRestart={handleRestart}
           onBackToIntro={() => setView("intro")}
         />

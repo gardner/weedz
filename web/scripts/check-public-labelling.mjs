@@ -18,6 +18,12 @@ try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
   const posted = [];
+  let releaseFirstSave = null;
+  let firstSaveStartedResolve = null;
+  const firstSaveStarted = new Promise((resolve) => {
+    firstSaveStartedResolve = resolve;
+  });
+  let holdFirstSave = true;
   const photos = [
     {
       id: "nz-photo-1",
@@ -86,6 +92,13 @@ try {
           json: { detail: "Species and box are only valid when verdict is 'weed'" },
         });
       }
+      if (holdFirstSave) {
+        holdFirstSave = false;
+        firstSaveStartedResolve?.();
+        await new Promise((resolve) => {
+          releaseFirstSave = resolve;
+        });
+      }
       posted.push(payload);
       return route.fulfill({
         status: 201,
@@ -142,9 +155,35 @@ try {
     "Public labeller must meet WCAG 2.2 AA",
   );
   await page.getByRole("button", { name: "Save & next photo" }).click();
+  await firstSaveStarted;
 
+  // Navigating to Overview while a save is pending and returning must preserve the saving guard
+  await page.getByRole("button", { name: "Overview" }).click();
+  await page.getByRole("heading", { name: /Help spot invasive weeds early/i }).waitFor();
+  await page.getByRole("button", { name: "Label photos" }).click();
+  await page.getByText("Photo 1 of 2").waitFor();
+  const savingButton = page.getByRole("button", { name: "Saving..." });
+  await savingButton.waitFor();
+  assert.equal(
+    await savingButton.isDisabled(),
+    true,
+    "Save button must stay disabled while in flight",
+  );
+  await page.getByRole("button", { name: "No invasive weed" }).click();
+  assert.equal(
+    await savingButton.isDisabled(),
+    true,
+    "Selecting a verdict while saving must not bypass the submission guard",
+  );
+
+  releaseFirstSave?.();
   await page.getByText("Photo 2 of 2").waitFor();
+  await page.getByText(/NZ DOC Trail Camera/).waitFor();
   assert.equal(posted.length, 1);
+  assert.equal(
+    await page.getByRole("button", { name: "No invasive weed" }).getAttribute("aria-pressed"),
+    "false",
+  );
   assert.equal(posted[0].photo_id, "nz-photo-1");
   assert.equal(posted[0].contributor_name, "Aroha");
   assert.match(posted[0].contributor_id, /^[a-z0-9_-]{3,40}$/i);

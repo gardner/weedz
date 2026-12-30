@@ -13,6 +13,8 @@ import {
 } from "../lib/public-labelling";
 import PublicPhotoCanvas, { type PixelBox } from "./public-photo-canvas";
 
+export type SubmitLabelResult = { ok: true } | { ok: false; error: string };
+
 interface PublicLabellerProps {
   photos: PublicPhoto[];
   watchlist: WatchlistEntry[];
@@ -20,7 +22,10 @@ interface PublicLabellerProps {
   index: number;
   done: boolean;
   savedCount: number;
-  onLabelSaved: (photoId: string, stats?: PublicStats) => void;
+  saving: boolean;
+  saveError: string | null;
+  onClearSaveError: () => void;
+  onSubmitLabel: (payload: PublicLabelSubmission) => Promise<SubmitLabelResult>;
   onRestart: () => void;
   onBackToIntro: () => void;
 }
@@ -39,7 +44,10 @@ export default function PublicLabeller({
   index,
   done,
   savedCount,
-  onLabelSaved,
+  saving,
+  saveError,
+  onClearSaveError,
+  onSubmitLabel,
   onRestart,
   onBackToIntro,
 }: PublicLabellerProps) {
@@ -50,8 +58,17 @@ export default function PublicLabeller({
   const [otherSpecies, setOtherSpecies] = useState("");
   const [box, setBox] = useState<PixelBox | null>(null);
   const [note, setNote] = useState("");
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const currentPhotoId = !done && index < photos.length ? photos[index].id : null;
+  const [draftPhotoId, setDraftPhotoId] = useState<string | null>(currentPhotoId);
+
+  if (draftPhotoId !== currentPhotoId) {
+    setDraftPhotoId(currentPhotoId);
+    setVerdict(null);
+    setSpecies(null);
+    setOtherSpecies("");
+    setBox(null);
+    setNote("");
+  }
 
   useEffect(() => {
     setContributorId(getContributorId());
@@ -108,7 +125,7 @@ export default function PublicLabeller({
     setOtherSpecies("");
     setBox(null);
     setNote("");
-    setError(null);
+    onClearSaveError();
   }
 
   function handleBoxChange(nextBox: PixelBox | null) {
@@ -120,7 +137,7 @@ export default function PublicLabeller({
 
   function handleVerdictSelect(next: PublicVerdict) {
     setVerdict(next);
-    setError(null);
+    onClearSaveError();
     if (next !== "weed") {
       setSpecies(null);
       setOtherSpecies("");
@@ -144,25 +161,9 @@ export default function PublicLabeller({
       note: note.trim(),
     };
 
-    setSaving(true);
-    setError(null);
-    try {
-      const response = await fetch("/api/public/labels", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const body = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        setError(typeof body?.detail === "string" ? body.detail : "Could not save your label.");
-        return;
-      }
+    const result = await onSubmitLabel(payload);
+    if (result.ok) {
       resetDraft();
-      onLabelSaved(photo.id, body?.stats as PublicStats | undefined);
-    } catch {
-      setError("Network error while saving. Please try again.");
-    } finally {
-      setSaving(false);
     }
   }
 
@@ -267,9 +268,9 @@ export default function PublicLabeller({
           </label>
         </div>
 
-        {error ? (
+        {saveError ? (
           <p className="public-error-note" role="alert">
-            {error}
+            {saveError}
           </p>
         ) : null}
 
