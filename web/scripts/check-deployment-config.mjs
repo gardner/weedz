@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {
   backendOrigin,
+  fetchWithHeaderTimeout,
   privateHeaders,
   reviewJson,
   sessionCanStartRuns,
@@ -73,3 +74,83 @@ assert.equal(
   false,
 );
 assert.equal(sessionCanStartRuns({}, {}), true, "Local dev retains its existing worker contract");
+assert.equal(
+  sessionCanStartRuns({ mode: "public", can_start_runs: false }, {}),
+  false,
+  "Public mode must never advertise run creation even outside beast",
+);
+
+// Streaming video requests must clear their header timeout once headers arrive,
+// while still timing out before headers arrive and forwarding client disconnects.
+{
+  let streamSignal;
+  const client = new AbortController();
+  const res = await fetchWithHeaderTimeout(
+    "http://127.0.0.1:8000/public/video",
+    { method: "GET" },
+    {
+      headerTimeoutMs: 25,
+      clientSignal: client.signal,
+      fetchImpl: async (_url, init) => {
+        streamSignal = init?.signal;
+        return new Response("video-bytes", { status: 200 });
+      },
+    },
+  );
+  assert.equal(res.status, 200);
+  await new Promise((resolve) => setTimeout(resolve, 75));
+  assert.equal(
+    streamSignal?.aborted,
+    false,
+    "Header timeout must not abort an active video stream after headers arrive",
+  );
+  client.abort();
+  assert.equal(
+    streamSignal?.aborted,
+    true,
+    "Client disconnect must abort the upstream video stream",
+  );
+}
+
+{
+  let stalledSignal;
+  await assert.rejects(
+    () =>
+      fetchWithHeaderTimeout(
+        "http://127.0.0.1:8000/public/video",
+        { method: "GET" },
+        {
+          headerTimeoutMs: 25,
+          fetchImpl: (_url, init) =>
+            new Promise((_resolve, reject) => {
+              stalledSignal = init?.signal;
+              init?.signal?.addEventListener("abort", () => reject(init.signal?.reason), {
+                once: true,
+              });
+            }),
+        },
+      ),
+    (error) => error?.name === "TimeoutError",
+    "Stalled upstream must time out before headers arrive",
+  );
+  assert.equal(stalledSignal?.aborted, true);
+}
+
+{
+  const abortedClient = new AbortController();
+  abortedClient.abort(new Error("client-gone"));
+  let immediateSignal;
+  await fetchWithHeaderTimeout(
+    "http://127.0.0.1:8000/public/video",
+    { method: "GET" },
+    {
+      headerTimeoutMs: 500,
+      clientSignal: abortedClient.signal,
+      fetchImpl: async (_url, init) => {
+        immediateSignal = init?.signal;
+        return new Response(null, { status: 200 });
+      },
+    },
+  );
+  assert.equal(immediateSignal?.aborted, true);
+}

@@ -5,10 +5,28 @@ Cloudflare Tunnel. Next.js and the Python API run on beast, not Workers. This is
 the user's 15 November deployment decision; the earlier vinext migration is deferred.
 No paid-plan upgrade or existing tunnel/service change was made.
 
+## Public weed labelling mode
+
+The site can also run in token-free public labelling mode (`--access public`) so
+volunteers can label open-licensed New Zealand field photos without invite tokens.
+
+- Start the API with `scripts/serve_review_site.py --data PATH --port 8058 --access public`.
+- In `public` mode, `/session` returns `{"mode": "public", "can_start_runs": false}`.
+- Specialist routes (`/runs*` and `/studies*`) return HTTP `403`.
+- Public routes (`/public/queue`, `/public/photos/{id}/image`, `/public/video`, and
+  `POST /public/labels`) stay open without login tokens.
+- Submissions append to `public_labels.sqlite3` inside `--data` and group each
+  volunteer's labels by a browser-local `contributor_id` plus an optional nickname.
+- A per-IP sliding-window rate limiter limits write abuse.
+- Seed coordinate-free, open-licensed photos (`CC0`, `CC BY`, or `CDLA-Permissive-1.0`)
+  into `<data>/public-queue/` with `uv run python scripts/seed_public_queue.py`.
+- Place the explainer video at `<data>/media/explainer.mp4` to display it on the landing page.
+
 ## Boundaries and active data
 
 - Next production server: loopback 3058; `/api` is its same-origin authenticated proxy.
-- Python API: loopback 8058, mandatory reviewer-token mode, no public API bind.
+- Python API: loopback 8058, `tokens` mode by default or `--access public` for
+  token-free public labelling; no public API bind.
 - Cloudflare ingress: `weedz.llm.nz` → `http://127.0.0.1:3058`, then terminal 404.
 - Reviewer cookies are HttpOnly, Secure behind HTTPS and SameSite=Strict. Session,
   evidence, image and error responses carry `Cache-Control: private, no-store`.

@@ -26,6 +26,7 @@ from weedz.discovery.limits import with_limits
 from weedz.discovery.occurrences import with_references
 from weedz.discovery.outcomes import outcomes
 from weedz.discovery.package_output import archive, package_contents
+from weedz.discovery.public_routes import block_specialist_routes, register_public_routes
 from weedz.discovery.records import SPECIES, TASK_QUEUE, Audit, Finding, Review, RunSpec
 from weedz.discovery.referrals import Referral, ReferralEvent, uncitable
 from weedz.discovery.score_meaning import score_meaning
@@ -433,29 +434,35 @@ class ReviewAPI:
 def create_app(
     root: Path,
     temporal_address: str = "localhost:7234",
-    access: Literal["local", "tokens"] = "local",
+    access: Literal["local", "tokens", "public"] = "local",
     intake_dir: Path | None = None,
     hosted_workflows: HostedWorkflows | None = None,
 ) -> FastAPI:
     """In "local" mode names are self-declared; in "tokens" mode every request needs a
-    reviewer's invite token and records carry that reviewer's name (issue #31). With an
-    ``intake_dir``, approved device reports are reviewed in their own run (issue #58)."""
+    reviewer's invite token (issue #31); in "public" mode only read-only public queue and
+    append-only volunteer label endpoints are open (issue #207)."""
     locked = access == "tokens"
+    public = access == "public"
     app = FastAPI(
         title="Weedz regional review",
         version="0.2.0",
         dependencies=[Depends(require_reviewer(Access(root)))] if locked else [],
-        # The schema and its docs are for local development, not for remote reviewers.
-        openapi_url=None if locked else "/openapi.json",
+        openapi_url=None if (locked or public) else "/openapi.json",
     )
 
     async def current_session(request: Request) -> dict[str, object]:
+        if public:
+            return {"mode": "public", "can_start_runs": False}
         result: dict[str, object] = dict(session(request))
         if hosted_workflows is not None:
             result["can_start_runs"] = await hosted_workflows.ready()
         return result
 
     app.get("/session")(current_session)
+    if public:
+        register_public_routes(app, root)
+        block_specialist_routes(app)
+        return app
     api = ReviewAPI(root, temporal_address, intake_dir, hosted_workflows)
     app.get("/runs")(api.runs)
     app.post("/runs", status_code=202)(api.start)

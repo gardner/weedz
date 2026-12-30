@@ -1,13 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import PublicPortal from "./public-portal";
 import ReviewDesk from "./review-desk";
 import SignIn from "./sign-in";
 
 /** Who is reviewing; worker availability can change without changing this identity. */
-type Session = { signedInAs?: string; canStartRuns?: boolean } | null;
+type Session =
+  | { mode: "public" }
+  | { mode: "desk"; signedInAs?: string; canStartRuns?: boolean }
+  | null;
 
-export default function SessionGate() {
+interface SessionGateProps {
+  forceDesk?: boolean;
+}
+
+export default function SessionGate({ forceDesk = false }: SessionGateProps) {
   const [session, setSession] = useState<Session>();
   const version = useRef(0);
   const refreshing = useRef(true);
@@ -22,7 +30,9 @@ export default function SessionGate() {
       const unavailable = () => {
         if (current())
           setSession((previous) =>
-            previous == null ? previous : { ...previous, canStartRuns: false },
+            previous == null || previous.mode !== "desk"
+              ? previous
+              : { ...previous, canStartRuns: false },
           );
       };
       try {
@@ -36,10 +46,17 @@ export default function SessionGate() {
         if (!response.ok) return unavailable();
         const body = await response.json().catch(() => ({}));
         if (!current()) return;
-        if (body?.mode === "tokens" && typeof body.reviewer === "string") {
-          setSession({ signedInAs: body.reviewer, canStartRuns: body.can_start_runs === true });
+        if (body?.mode === "public") {
+          refreshing.current = false;
+          setSession({ mode: "public" });
+        } else if (body?.mode === "tokens" && typeof body.reviewer === "string") {
+          setSession({
+            mode: "desk",
+            signedInAs: body.reviewer,
+            canStartRuns: body.can_start_runs === true,
+          });
         } else if (body?.mode === "local") {
-          setSession({ canStartRuns: body.can_start_runs === true });
+          setSession({ mode: "desk", canStartRuns: body.can_start_runs === true });
         } else unavailable();
       } catch {
         unavailable();
@@ -70,10 +87,29 @@ export default function SessionGate() {
         onSignedIn={(reviewer, canStartRuns) => {
           version.current++;
           refreshing.current = true;
-          setSession({ signedInAs: reviewer, canStartRuns });
+          setSession({ mode: "desk", signedInAs: reviewer, canStartRuns });
         }}
       />
     );
+  }
+  if (session.mode === "public") {
+    if (forceDesk) {
+      return (
+        <div className="public-shell">
+          <main className="public-done-box">
+            <p className="public-kicker">Public labelling mode</p>
+            <h1 className="public-headline">The specialist review desk is offline here.</h1>
+            <p className="public-lead">
+              This site is open for public weed labelling without reviewer tokens.
+            </p>
+            <a className="public-primary-btn" href="/">
+              Go to public weed labeller
+            </a>
+          </main>
+        </div>
+      );
+    }
+    return <PublicPortal />;
   }
   return session.signedInAs ? (
     <ReviewDesk
