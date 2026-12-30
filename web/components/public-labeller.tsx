@@ -17,7 +17,11 @@ interface PublicLabellerProps {
   photos: PublicPhoto[];
   watchlist: WatchlistEntry[];
   stats: PublicStats;
-  onStatsChange: (stats: PublicStats) => void;
+  index: number;
+  done: boolean;
+  savedCount: number;
+  onLabelSaved: (photoId: string, stats?: PublicStats) => void;
+  onRestart: () => void;
   onBackToIntro: () => void;
 }
 
@@ -32,11 +36,13 @@ export default function PublicLabeller({
   photos,
   watchlist,
   stats,
-  onStatsChange,
+  index,
+  done,
+  savedCount,
+  onLabelSaved,
+  onRestart,
   onBackToIntro,
 }: PublicLabellerProps) {
-  const [index, setIndex] = useState(0);
-  const [done, setDone] = useState(false);
   const [contributorId, setContributorId] = useState("");
   const [nickname, setNickname] = useState("");
   const [verdict, setVerdict] = useState<PublicVerdict | null>(null);
@@ -46,7 +52,6 @@ export default function PublicLabeller({
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [savedCount, setSavedCount] = useState(0);
 
   useEffect(() => {
     setContributorId(getContributorId());
@@ -78,14 +83,7 @@ export default function PublicLabeller({
           Zealand training set ({stats.total_labels} total community labels).
         </p>
         <div className="public-inline-actions">
-          <button
-            type="button"
-            className="public-primary-btn"
-            onClick={() => {
-              setIndex(0);
-              setDone(false);
-            }}
-          >
+          <button type="button" className="public-primary-btn" onClick={onRestart}>
             Review from photo 1
           </button>
           <button type="button" className="public-link-btn" onClick={onBackToIntro}>
@@ -115,7 +113,7 @@ export default function PublicLabeller({
 
   function handleBoxChange(nextBox: PixelBox | null) {
     setBox(nextBox);
-    if (nextBox && verdict === null) {
+    if (nextBox && verdict !== "weed") {
       setVerdict("weed");
     }
   }
@@ -126,6 +124,7 @@ export default function PublicLabeller({
     if (next !== "weed") {
       setSpecies(null);
       setOtherSpecies("");
+      setBox(null);
     }
   }
 
@@ -141,7 +140,7 @@ export default function PublicLabeller({
       verdict,
       species: verdict === "weed" ? species : null,
       other_species: verdict === "weed" && species === "other" ? otherSpecies.trim() : "",
-      box,
+      box: verdict === "weed" ? box : null,
       note: note.trim(),
     };
 
@@ -158,14 +157,8 @@ export default function PublicLabeller({
         setError(typeof body?.detail === "string" ? body.detail : "Could not save your label.");
         return;
       }
-      if (body?.stats) onStatsChange(body.stats);
-      setSavedCount((count) => count + 1);
       resetDraft();
-      if (index + 1 >= photos.length) {
-        setDone(true);
-      } else {
-        setIndex((current) => current + 1);
-      }
+      onLabelSaved(photo.id, body?.stats as PublicStats | undefined);
     } catch {
       setError("Network error while saving. Please try again.");
     } finally {

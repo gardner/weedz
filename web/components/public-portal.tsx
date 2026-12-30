@@ -14,6 +14,9 @@ export default function PublicPortal() {
   const [stats, setStats] = useState<PublicStats | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [view, setView] = useState<"intro" | "label">("intro");
+  const [index, setIndex] = useState(0);
+  const [done, setDone] = useState(false);
+  const [savedCount, setSavedCount] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -44,6 +47,35 @@ export default function PublicPortal() {
 
   const currentStats = stats ?? queue?.stats;
   const previewPhoto = queue?.photos[0] ?? null;
+
+  function handleLabelSaved(photoId: string, nextStats?: PublicStats) {
+    if (nextStats) setStats(nextStats);
+    setSavedCount((count) => count + 1);
+    setQueue((current) =>
+      current
+        ? {
+            ...current,
+            stats: nextStats ?? current.stats,
+            photos: current.photos.map((item) =>
+              item.id === photoId
+                ? { ...item, already_labelled_by_you: true, label_count: item.label_count + 1 }
+                : item,
+            ),
+          }
+        : current,
+    );
+    const total = queue?.photos.length ?? 0;
+    if (index + 1 >= total) {
+      setDone(true);
+    } else {
+      setIndex((current) => current + 1);
+    }
+  }
+
+  function handleRestart() {
+    setIndex(0);
+    setDone(false);
+  }
 
   return (
     <div className="public-shell">
@@ -96,7 +128,11 @@ export default function PublicPortal() {
           photos={queue.photos}
           watchlist={queue.watchlist}
           stats={currentStats}
-          onStatsChange={setStats}
+          index={index}
+          done={done}
+          savedCount={savedCount}
+          onLabelSaved={handleLabelSaved}
+          onRestart={handleRestart}
           onBackToIntro={() => setView("intro")}
         />
       ) : (

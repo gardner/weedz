@@ -80,6 +80,12 @@ try {
     }
     if (path === "/api/public/labels" && request.method() === "POST") {
       const payload = request.postDataJSON();
+      if (payload.verdict !== "weed" && (payload.box !== null || payload.species !== null)) {
+        return route.fulfill({
+          status: 422,
+          json: { detail: "Species and box are only valid when verdict is 'weed'" },
+        });
+      }
       posted.push(payload);
       return route.fulfill({
         status: 201,
@@ -146,13 +152,37 @@ try {
   assert.equal(posted[0].species, "Cytisus scoparius");
   assert(Array.isArray(posted[0].box) && posted[0].box.length === 4, "Expected drawn pixel box");
 
-  // Second photo: one-click No invasive weed
+  // Navigating to Overview and returning via "Label photos" must resume at Photo 2
+  await page.getByRole("button", { name: "Overview" }).click();
+  await page.getByRole("heading", { name: /Help spot invasive weeds early/i }).waitFor();
+  await page.getByRole("button", { name: "Label photos" }).click();
+  await page.getByText("Photo 2 of 2").waitFor();
+  await page.getByText(/NZ DOC Trail Camera/).waitFor();
+
+  // Second photo: drawing a box then switching to "No invasive weed" must clear the box and send box: null
+  const secondSvg = page.locator(".public-canvas svg");
+  const secondRect = await secondSvg.boundingBox();
+  assert(secondRect, "Expected second photo SVG canvas");
+  await page.mouse.move(secondRect.x + 50, secondRect.y + 40);
+  await page.mouse.down();
+  await page.mouse.move(secondRect.x + 170, secondRect.y + 150);
+  await page.mouse.up();
+  await page.getByRole("button", { name: "Clear box" }).waitFor();
+
   await page.getByRole("button", { name: "No invasive weed" }).click();
+  assert.equal(await page.getByRole("button", { name: "Clear box" }).count(), 0);
   await page.getByRole("button", { name: "Save & next photo" }).click();
   await page.getByText(/You labelled all 2 photos/i).waitFor();
   assert.equal(posted.length, 2);
+  assert.equal(posted[1].photo_id, "nz-photo-2");
   assert.equal(posted[1].verdict, "no_weed");
+  assert.equal(posted[1].box, null);
+  assert.equal(posted[1].species, null);
   assert.equal(posted[1].contributor_id, posted[0].contributor_id);
+
+  // Reviewing from photo 1 reflects updated already_labelled_by_you state
+  await page.getByRole("button", { name: "Review from photo 1" }).click();
+  await page.getByText(/Photo 1 of 2 · Previously labelled by you/).waitFor();
 
   console.log("Public visitors label photos without tokens and stay grouped by contributor ID.");
 } finally {
