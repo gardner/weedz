@@ -167,8 +167,10 @@ def build_public_queue(items: list[dict[str, Any]], output_data_dir: Path) -> li
             }
         )
     qdir.mkdir(parents=True, exist_ok=True)
-    (qdir / "manifest.json").write_text(
+    tmp_manifest = qdir / "manifest.json.tmp"
+    tmp_manifest.write_text(
         json.dumps({"photos": manifest_photos}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+    tmp_manifest.replace(qdir / "manifest.json")
     return manifest_photos

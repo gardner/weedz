@@ -151,6 +151,26 @@ def test_public_label_submission_groups_by_contributor_and_prioritizes_unseen(
             },
             422,
         ),
+        (
+            {
+                "photo_id": "nz-photo-1",
+                "contributor_id": "kiwi-42",
+                "verdict": "weed",
+                "species": "other",
+                "other_species": "   ",
+            },
+            422,
+        ),
+        (
+            {
+                "photo_id": "nz-photo-1",
+                "contributor_id": "kiwi-42",
+                "verdict": "weed",
+                "species": "Cytisus scoparius",
+                "other_species": "Not allowed with watchlist species",
+            },
+            422,
+        ),
     ],
 )
 def test_public_label_validation_rejects_bad_inputs(
@@ -160,6 +180,7 @@ def test_public_label_validation_rejects_bad_inputs(
     client = TestClient(create_app(tmp_path, access="public"))
     res = client.post("/public/labels", json=payload)
     assert res.status_code == expected_status
+    assert client.get("/public/queue", params={"contributor_id": "bad id!"}).status_code == 422
 
 
 def test_public_video_endpoint_streams_when_present(tmp_path: Path) -> None:

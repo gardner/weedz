@@ -32,7 +32,9 @@ class PublicAPI:
 
     def queue(
         self,
-        contributor_id: str | None = Query(default=None, min_length=3, max_length=40),
+        contributor_id: str | None = Query(
+            default=None, min_length=3, max_length=40, pattern=r"^[a-zA-Z0-9_-]{3,40}$"
+        ),
         limit: int = Query(default=200, ge=1, le=500),
     ) -> dict[str, object]:
         return {
@@ -44,7 +46,9 @@ class PublicAPI:
 
     def stats(
         self,
-        contributor_id: str | None = Query(default=None, min_length=3, max_length=40),
+        contributor_id: str | None = Query(
+            default=None, min_length=3, max_length=40, pattern=r"^[a-zA-Z0-9_-]{3,40}$"
+        ),
     ) -> dict[str, int]:
         return self.store.stats(contributor_id)
 

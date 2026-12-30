@@ -175,7 +175,7 @@ export default function PublicLabeller({
 
   return (
     <main className="public-workspace">
-      <PublicPhotoCanvas photo={photo} box={box} onBoxChange={handleBoxChange} />
+      <PublicPhotoCanvas key={photo.id} photo={photo} box={box} onBoxChange={handleBoxChange} />
 
       <section className="public-panel" aria-label="Label this photo">
         <div>
@@ -235,7 +235,7 @@ export default function PublicLabeller({
                 <input
                   id="public-other-species"
                   type="text"
-                  maxLength={120}
+                  maxLength={80}
                   value={otherSpecies}
                   onChange={(event) => setOtherSpecies(event.target.value)}
                   placeholder="e.g. Banana passionfruit"
@@ -266,7 +266,7 @@ export default function PublicLabeller({
             <input
               id="public-note"
               type="text"
-              maxLength={300}
+              maxLength={240}
               value={note}
               onChange={(event) => setNote(event.target.value)}
               placeholder="e.g. Along fence line"

@@ -77,20 +77,25 @@ class PublicLabelIn(BaseModel):
             raise ValueError("Contributor ID must use 3-40 letters, digits, underscores, or dashes")
         return value
 
+    def _validate_box(self) -> None:
+        if self.box is None:
+            return
+        x1, y1, x2, y2 = self.box
+        if x1 < 0 or y1 < 0 or x2 <= x1 or y2 <= y1:
+            raise ValueError("Box must have positive width and height inside the photo")
+
     @model_validator(mode="after")
     def _check_consistency(self) -> PublicLabelIn:
         if self.verdict == "weed":
             if self.species is not None and self.species not in _ALLOWED_SPECIES:
                 raise ValueError("Unknown watchlist species")
-        else:
-            if self.species is not None or self.other_species:
-                raise ValueError("Species is only valid when verdict is 'weed'")
-            if self.box is not None:
-                raise ValueError("Box is only valid when verdict is 'weed'")
-        if self.box is not None:
-            x1, y1, x2, y2 = self.box
-            if x1 < 0 or y1 < 0 or x2 <= x1 or y2 <= y1:
-                raise ValueError("Box must have positive width and height inside the photo")
+            if self.species == "other" and not self.other_species:
+                raise ValueError("Enter a weed name when selecting 'other'")
+            if self.species != "other" and self.other_species:
+                raise ValueError("other_species is only valid when species is 'other'")
+        elif self.species is not None or self.other_species or self.box is not None:
+            raise ValueError("Species and box are only valid when verdict is 'weed'")
+        self._validate_box()
         return self
 
 
@@ -125,13 +130,17 @@ class PublicLabelStore:
         self.root = root.resolve()
         self.queue_dir = self.root / "public-queue"
         self.db_path = self.root / "public_labels.sqlite3"
+        self._schema_ready = False
 
     def _connect(self) -> sqlite3.Connection:
         self.root.mkdir(parents=True, exist_ok=True)
         conn = sqlite3.connect(self.db_path, timeout=30)
         conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA journal_mode=WAL")
-        conn.executescript(SCHEMA)
+        conn.execute("PRAGMA busy_timeout=5000")
+        if not self._schema_ready or not self.db_path.exists():
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.executescript(SCHEMA)
+            self._schema_ready = True
         return conn
 
     def _load_manifest_photos(self) -> list[dict[str, object]]:
