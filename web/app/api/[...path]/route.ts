@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 import {
   backendOrigin,
+  fetchWithHeaderTimeout,
   privateHeaders,
   reviewJson,
   runCreationEnabled,
@@ -57,14 +58,22 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
     if (authorization && !isPublic) headersOut.Authorization = authorization;
 
     const query = isPublic ? request.nextUrl.search : "";
-    const response = await fetch(`${backendOrigin()}/${path.join("/")}${query}`, {
-      method: request.method,
-      headers: headersOut,
-      body,
-      cache: "no-store",
-      // A follow-up package archive is built in full before it is sent; give it longer.
-      signal: AbortSignal.timeout(path.at(-1) === "archive" ? 300_000 : 30_000),
-    });
+    const upstreamUrl = `${backendOrigin()}/${path.join("/")}${query}`;
+    const isPublicVideo = isPublic && path.length === 2 && path[1] === "video";
+    const response = isPublicVideo
+      ? await fetchWithHeaderTimeout(
+          upstreamUrl,
+          { method: request.method, headers: headersOut, body, cache: "no-store" },
+          { headerTimeoutMs: 30_000, clientSignal: request.signal },
+        )
+      : await fetch(upstreamUrl, {
+          method: request.method,
+          headers: headersOut,
+          body,
+          cache: "no-store",
+          // A follow-up package archive is built in full before it is sent; give it longer.
+          signal: AbortSignal.timeout(path.at(-1) === "archive" ? 300_000 : 30_000),
+        });
     const contentType = response.headers.get("Content-Type") ?? "application/json";
     const headers = isPublic
       ? new Headers({ "Content-Type": contentType, "Cache-Control": "no-store" })

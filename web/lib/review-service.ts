@@ -101,3 +101,34 @@ export function sessionCanStartRuns(
         backend.can_start_runs === true))
   );
 }
+
+/** Fetch with a response-header timeout that does not abort slow streaming bodies. */
+export async function fetchWithHeaderTimeout(
+  url: string,
+  init: Omit<RequestInit, "signal">,
+  options: {
+    headerTimeoutMs: number;
+    clientSignal?: AbortSignal;
+    fetchImpl?: typeof fetch;
+  },
+): Promise<Response> {
+  const { headerTimeoutMs, clientSignal, fetchImpl = fetch } = options;
+  const controller = new AbortController();
+  const onClientAbort = () => controller.abort(clientSignal?.reason);
+  if (clientSignal?.aborted) {
+    controller.abort(clientSignal.reason);
+  } else {
+    clientSignal?.addEventListener("abort", onClientAbort, { once: true });
+  }
+  const timer = setTimeout(() => {
+    controller.abort(new DOMException("Response header timeout", "TimeoutError"));
+  }, headerTimeoutMs);
+  try {
+    return await fetchImpl(url, { ...init, signal: controller.signal });
+  } catch (error) {
+    clientSignal?.removeEventListener("abort", onClientAbort);
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
