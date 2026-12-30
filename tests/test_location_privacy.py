@@ -44,8 +44,6 @@ CHECKED = {
     "/runs/{run_id}/photos/{photo_id}/findings",
     "/runs/{run_id}/photos/{photo_id}/judgements",
     "/runs/{run_id}/photos/{photo_id}/referrals",
-    "/public/queue",
-    "/public/stats",
 }
 # Every other GET route, with why it cannot carry a photo's location as text.
 EXEMPT = {
@@ -56,8 +54,6 @@ EXEMPT = {
     "/runs/{run_id}/package/archive": "unpacked and checked by archive_text",
     "/runs/{run_id}/photos/{photo_id}/image": "image bytes: iNaturalist strips hosted "
     "photos' metadata (docs/datasets.md), and device crops are re-encoded (#57)",
-    "/public/photos/{photo_id}/image": "re-encoded metadata-free public queue image bytes (#207)",
-    "/public/video": "static explainer MP4 video; no observation coordinates (#207)",
     "/openapi.json": "the API schema",
     "/docs": "the API docs page",
     "/docs/oauth2-redirect": "the API docs page",
@@ -125,3 +121,30 @@ def test_a_public_point_is_shared_exactly_with_its_accuracy(tmp_path: Path) -> N
     [lead] = client.get("/runs/run/package").json()["leads"]
     assert lead["limits"]["search_area"]["centre"] == [-41.27391, 173.28417]
     assert all(digits in archive_text(client) for digits in DIGITS)
+
+
+def test_public_mode_routes_never_reveal_obscured_points(tmp_path: Path) -> None:
+    reviewed_lead(tmp_path, **OBSCURED)
+    public_app = create_app(tmp_path, access="public")
+    served = {
+        route.path
+        for route in public_app.routes
+        if isinstance(route, Route) and "GET" in (route.methods or ())
+    }
+    expected_public = {
+        "/session",
+        "/public/queue",
+        "/public/stats",
+        "/public/photos/{photo_id}/image",
+        "/public/video",
+        "/runs",
+        "/runs/{rest:path}",
+        "/studies",
+        "/studies/{rest:path}",
+    }
+    assert served == expected_public
+    client = TestClient(public_app)
+    for route in ("/public/queue", "/public/stats"):
+        response = client.get(route)
+        assert response.status_code == 200
+        assert not REVEALS.search(response.text), route

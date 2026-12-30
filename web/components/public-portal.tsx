@@ -19,6 +19,7 @@ export default function PublicPortal() {
   const [progress, setProgress] = useState({ index: 0, done: false, savedCount: 0 });
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [queueStale, setQueueStale] = useState(false);
   const savingRef = useRef(false);
 
   const [reloadTick, setReloadTick] = useState(0);
@@ -26,6 +27,8 @@ export default function PublicPortal() {
   const loadQueue = useCallback(async (signal: AbortSignal, _attempt: number) => {
     const contributorId = getContributorId();
     setError(null);
+    setQueueStale(false);
+    setSaveError(null);
     try {
       const response = await fetch(
         `/api/public/queue?contributor_id=${encodeURIComponent(contributorId)}`,
@@ -40,6 +43,11 @@ export default function PublicPortal() {
       if (signal.aborted) return;
       setQueue(data);
       setStats(data.stats);
+      setProgress((current) => ({
+        index: 0,
+        done: false,
+        savedCount: current.savedCount,
+      }));
     } catch (caught) {
       if (signal.aborted || (caught instanceof DOMException && caught.name === "AbortError")) {
         return;
@@ -74,6 +82,12 @@ export default function PublicPortal() {
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) {
+        if (response.status === 404) {
+          const message = "This photo was retired from the queue. Refresh to load current photos.";
+          setSaveError(message);
+          setQueueStale(true);
+          return { ok: false, error: message, retired: true };
+        }
         const message =
           typeof body?.detail === "string" ? body.detail : "Could not save your label.";
         setSaveError(message);
@@ -156,8 +170,10 @@ export default function PublicPortal() {
       </header>
 
       {error ? (
-        <main className="public-done-box" role="alert">
-          <p className="public-error-note">{error}</p>
+        <main className="public-done-box">
+          <p className="public-error-note" role="alert">
+            {error}
+          </p>
           <button
             type="button"
             className="public-link-btn"
@@ -181,7 +197,9 @@ export default function PublicPortal() {
           savedCount={progress.savedCount}
           saving={saving}
           saveError={saveError}
+          queueStale={queueStale}
           onClearSaveError={() => setSaveError(null)}
+          onRefreshQueue={() => setReloadTick((tick) => tick + 1)}
           onSubmitLabel={handleSubmitLabel}
           onRestart={handleRestart}
           onBackToIntro={() => setView("intro")}

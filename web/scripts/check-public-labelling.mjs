@@ -246,8 +246,14 @@ try {
 
   await page.getByRole("button", { name: "No invasive weed" }).click();
   assert.equal(await page.getByRole("button", { name: "Clear box" }).count(), 0);
-  await page.getByRole("button", { name: "Mark centre box" }).click();
-  await page.getByRole("button", { name: "Clear box" }).waitFor();
+  // Keyboard coordinate inputs allow arbitrary box placement (WCAG 2.1.1)
+  await page.locator(".public-box-coords summary").click();
+  await page.getByLabel("Left").fill("10");
+  await page.getByLabel("Top").fill("12");
+  await page.getByLabel("Right").fill("90");
+  await page.getByLabel("Bottom").fill("82");
+  await page.getByRole("button", { name: "Apply box" }).click();
+  await page.getByText("Marked area: 80 × 70 px").waitFor();
   await page.getByRole("button", { name: "No invasive weed" }).click();
   await page.getByRole("button", { name: "Save & next photo" }).click();
   await page.getByText(/You labelled all 2 photos/i).waitFor();
@@ -256,6 +262,9 @@ try {
   assert.equal(posted[1].verdict, "no_weed");
   assert.equal(posted[1].box, null);
   assert.equal(posted[1].species, null);
+  assert.match(posted[0].client_submission_id ?? "", /^sub-[a-f0-9]+$/);
+  assert.match(posted[1].client_submission_id ?? "", /^sub-[a-f0-9]+$/);
+  assert.notEqual(posted[0].client_submission_id, posted[1].client_submission_id);
   assert.equal(posted[1].contributor_id, posted[0].contributor_id);
 
   // Reviewing from photo 1 reflects updated already_labelled_by_you state

@@ -45,6 +45,7 @@ export interface PublicLabelSubmission {
   other_species: string;
   box: [number, number, number, number] | null;
   note: string;
+  client_submission_id?: string;
 }
 
 const CONTRIB_ID_KEY = "weedz-public-contributor-id";
@@ -52,6 +53,7 @@ const CONTRIB_NAME_KEY = "weedz-public-contributor-name";
 
 let memoryContributorId: string | null = null;
 let memoryNickname = "";
+let memoryNicknameDirty = false;
 
 function randomSuffix(): string {
   const bytes = new Uint8Array(4);
@@ -60,6 +62,11 @@ function randomSuffix(): string {
     return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
   }
   return Math.random().toString(16).slice(2, 10);
+}
+
+/** Generate an opaque idempotency token for one logical volunteer label submission. */
+export function newSubmissionId(): string {
+  return `sub-${randomSuffix()}${randomSuffix()}`;
 }
 
 /** Stable browser-local contributor ID, with in-tab memory fallback if localStorage is blocked. */
@@ -83,6 +90,7 @@ export function getContributorId(): string {
 
 export function getSavedNickname(): string {
   if (typeof window === "undefined") return "";
+  if (memoryNicknameDirty) return memoryNickname;
   try {
     const stored = window.localStorage.getItem(CONTRIB_NAME_KEY);
     if (stored !== null) {
@@ -98,11 +106,13 @@ export function getSavedNickname(): string {
 export function saveNickname(name: string): void {
   const clipped = name.slice(0, 60);
   memoryNickname = clipped;
+  memoryNicknameDirty = true;
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(CONTRIB_NAME_KEY, clipped);
+    memoryNicknameDirty = false;
   } catch {
-    // Keep in-memory fallback for restricted browsing modes.
+    // Keep dirty in-memory fallback when reads succeed but writes fail.
   }
 }
 

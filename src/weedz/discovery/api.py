@@ -459,8 +459,8 @@ def create_app(
         return result
 
     app.get("/session")(current_session)
-    register_public_routes(app, root)
     if public:
+        register_public_routes(app, root)
         block_specialist_routes(app)
         return app
     api = ReviewAPI(root, temporal_address, intake_dir, hosted_workflows)

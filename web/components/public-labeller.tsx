@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   getContributorId,
   getSavedNickname,
+  newSubmissionId,
   type PublicLabelSubmission,
   type PublicPhoto,
   type PublicStats,
@@ -13,7 +14,7 @@ import {
 } from "../lib/public-labelling";
 import PublicPhotoCanvas, { type PixelBox } from "./public-photo-canvas";
 
-export type SubmitLabelResult = { ok: true } | { ok: false; error: string };
+export type SubmitLabelResult = { ok: true } | { ok: false; error: string; retired?: boolean };
 
 interface PublicLabellerProps {
   photos: PublicPhoto[];
@@ -24,7 +25,9 @@ interface PublicLabellerProps {
   savedCount: number;
   saving: boolean;
   saveError: string | null;
+  queueStale: boolean;
   onClearSaveError: () => void;
+  onRefreshQueue: () => void;
   onSubmitLabel: (payload: PublicLabelSubmission) => Promise<SubmitLabelResult>;
   onRestart: () => void;
   onBackToIntro: () => void;
@@ -46,7 +49,9 @@ export default function PublicLabeller({
   savedCount,
   saving,
   saveError,
+  queueStale,
   onClearSaveError,
+  onRefreshQueue,
   onSubmitLabel,
   onRestart,
   onBackToIntro,
@@ -58,6 +63,7 @@ export default function PublicLabeller({
   const [otherSpecies, setOtherSpecies] = useState("");
   const [box, setBox] = useState<PixelBox | null>(null);
   const [note, setNote] = useState("");
+  const [submissionId, setSubmissionId] = useState(() => newSubmissionId());
   const currentPhotoId = !done && index < photos.length ? photos[index].id : null;
   const [draftPhotoId, setDraftPhotoId] = useState<string | null>(currentPhotoId);
 
@@ -68,6 +74,7 @@ export default function PublicLabeller({
     setOtherSpecies("");
     setBox(null);
     setNote("");
+    setSubmissionId(newSubmissionId());
   }
 
   useEffect(() => {
@@ -125,6 +132,7 @@ export default function PublicLabeller({
     setOtherSpecies("");
     setBox(null);
     setNote("");
+    setSubmissionId(newSubmissionId());
     onClearSaveError();
   }
 
@@ -159,6 +167,7 @@ export default function PublicLabeller({
       other_species: verdict === "weed" && species === "other" ? otherSpecies.trim() : "",
       box: verdict === "weed" ? box : null,
       note: note.trim(),
+      client_submission_id: submissionId,
     };
 
     const result = await onSubmitLabel(payload);
@@ -269,9 +278,14 @@ export default function PublicLabeller({
         </div>
 
         {saveError ? (
-          <p className="public-error-note" role="alert">
-            {saveError}
-          </p>
+          <div className="public-inline-actions" role="alert">
+            <p className="public-error-note">{saveError}</p>
+            {queueStale ? (
+              <button type="button" className="public-link-btn" onClick={onRefreshQueue}>
+                Refresh queue
+              </button>
+            ) : null}
+          </div>
         ) : null}
 
         {savedCount > 0 ? (

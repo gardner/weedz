@@ -58,6 +58,12 @@ export default function PublicPhotoCanvas({ photo, box, onBoxChange }: PublicPho
   const [dragStart, setDragStart] = useState<[number, number] | null>(null);
   const [dragCurrent, setDragCurrent] = useState<[number, number] | null>(null);
   const [firstCorner, setFirstCorner] = useState<[number, number] | null>(null);
+  const [imageError, setImageError] = useState(false);
+  const [coordLeft, setCoordLeft] = useState("0");
+  const [coordTop, setCoordTop] = useState("0");
+  const [coordRight, setCoordRight] = useState(String(Math.round(photo.width / 2)));
+  const [coordBottom, setCoordBottom] = useState(String(Math.round(photo.height / 2)));
+  const [coordError, setCoordError] = useState<string | null>(null);
 
   const activeBox =
     dragStart && dragCurrent
@@ -66,6 +72,20 @@ export default function PublicPhotoCanvas({ photo, box, onBoxChange }: PublicPho
   const sourceHref = safeHttpsUrl(photo.source_url);
   const strokeWidth = Math.max(2, Math.round(Math.max(photo.width, photo.height) / 220));
   const markerRadius = Math.max(4, strokeWidth * 2);
+
+  function syncCoordInputs(next: PixelBox | null) {
+    if (!next) return;
+    setCoordLeft(String(next[0]));
+    setCoordTop(String(next[1]));
+    setCoordRight(String(next[2]));
+    setCoordBottom(String(next[3]));
+    setCoordError(null);
+  }
+
+  function applyBox(next: PixelBox | null) {
+    onBoxChange(next);
+    syncCoordInputs(next);
+  }
 
   function handlePointerDown(event: React.PointerEvent<SVGSVGElement>) {
     if (event.button !== 0 && event.pointerType === "mouse") return;
@@ -101,7 +121,7 @@ export default function PublicPhotoCanvas({ photo, box, onBoxChange }: PublicPho
     setDragCurrent(null);
     if (dragged) {
       setFirstCorner(null);
-      onBoxChange(dragged);
+      applyBox(dragged);
       return;
     }
     // Single-pointer two-click alternative to dragging (WCAG 2.2 SC 2.5.7).
@@ -111,67 +131,100 @@ export default function PublicPhotoCanvas({ photo, box, onBoxChange }: PublicPho
     }
     const clickedBox = normalizeBox(firstCorner, end, photo.width, photo.height);
     setFirstCorner(null);
-    if (clickedBox) onBoxChange(clickedBox);
+    if (clickedBox) applyBox(clickedBox);
+  }
+
+  function handleApplyCoords() {
+    const x1 = Number(coordLeft);
+    const y1 = Number(coordTop);
+    const x2 = Number(coordRight);
+    const y2 = Number(coordBottom);
+    if (
+      !Number.isFinite(x1) ||
+      !Number.isFinite(y1) ||
+      !Number.isFinite(x2) ||
+      !Number.isFinite(y2)
+    ) {
+      setCoordError("Enter valid pixel numbers.");
+      return;
+    }
+    const parsed = normalizeBox([x1, y1], [x2, y2], photo.width, photo.height);
+    if (!parsed) {
+      setCoordError("Box must be at least 6 × 6 px inside the photo.");
+      return;
+    }
+    setFirstCorner(null);
+    applyBox(parsed);
   }
 
   return (
     <div className="public-canvas-col">
       <div className="public-canvas">
-        <svg
-          ref={svgRef}
-          viewBox={`0 0 ${photo.width} ${photo.height}`}
-          preserveAspectRatio="xMidYMid meet"
-          role="img"
-          aria-label={`Field photo from ${photo.source_label}. Drag or click two corners to mark an invasive weed, or use the Mark centre box button below.`}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={finishDrag}
-          onPointerCancel={() => {
-            setDragStart(null);
-            setDragCurrent(null);
-          }}
-        >
-          <image
-            href={publicPhotoImageUrl(photo.id)}
-            x="0"
-            y="0"
-            width={photo.width}
-            height={photo.height}
-          />
-          {firstCorner ? (
-            <circle
-              cx={firstCorner[0]}
-              cy={firstCorner[1]}
-              r={markerRadius}
-              fill="#b84a27"
-              stroke="#f4f1ea"
-              strokeWidth={strokeWidth}
-              pointerEvents="none"
+        {imageError ? (
+          <div className="public-done-box" role="alert">
+            <p className="public-error-note">
+              This photo failed to load. You can mark &ldquo;Can&apos;t tell / Skip&rdquo; to move
+              to the next photo.
+            </p>
+          </div>
+        ) : (
+          <svg
+            ref={svgRef}
+            viewBox={`0 0 ${photo.width} ${photo.height}`}
+            preserveAspectRatio="xMidYMid meet"
+            role="img"
+            aria-label={`Field photo from ${photo.source_label}. Drag or click two corners to mark an invasive weed, or use the keyboard box controls below.`}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishDrag}
+            onPointerCancel={() => {
+              setDragStart(null);
+              setDragCurrent(null);
+            }}
+          >
+            <image
+              href={publicPhotoImageUrl(photo.id)}
+              x="0"
+              y="0"
+              width={photo.width}
+              height={photo.height}
+              onError={() => setImageError(true)}
             />
-          ) : null}
-          {activeBox ? (
-            <g pointerEvents="none">
-              <rect
-                x={activeBox[0]}
-                y={activeBox[1]}
-                width={activeBox[2] - activeBox[0]}
-                height={activeBox[3] - activeBox[1]}
-                fill="rgba(33, 77, 56, 0.16)"
+            {firstCorner ? (
+              <circle
+                cx={firstCorner[0]}
+                cy={firstCorner[1]}
+                r={markerRadius}
+                fill="#b84a27"
                 stroke="#f4f1ea"
-                strokeWidth={strokeWidth * 2}
-              />
-              <rect
-                x={activeBox[0]}
-                y={activeBox[1]}
-                width={activeBox[2] - activeBox[0]}
-                height={activeBox[3] - activeBox[1]}
-                fill="none"
-                stroke="#b84a27"
                 strokeWidth={strokeWidth}
+                pointerEvents="none"
               />
-            </g>
-          ) : null}
-        </svg>
+            ) : null}
+            {activeBox ? (
+              <g pointerEvents="none">
+                <rect
+                  x={activeBox[0]}
+                  y={activeBox[1]}
+                  width={activeBox[2] - activeBox[0]}
+                  height={activeBox[3] - activeBox[1]}
+                  fill="rgba(33, 77, 56, 0.16)"
+                  stroke="#f4f1ea"
+                  strokeWidth={strokeWidth * 2}
+                />
+                <rect
+                  x={activeBox[0]}
+                  y={activeBox[1]}
+                  width={activeBox[2] - activeBox[0]}
+                  height={activeBox[3] - activeBox[1]}
+                  fill="none"
+                  stroke="#b84a27"
+                  strokeWidth={strokeWidth}
+                />
+              </g>
+            ) : null}
+          </svg>
+        )}
       </div>
       <div className="public-canvas-bar">
         <div className="public-inline-actions">
@@ -199,7 +252,7 @@ export default function PublicPhotoCanvas({ photo, box, onBoxChange }: PublicPho
               className="public-link-btn"
               onClick={() => {
                 setFirstCorner(null);
-                onBoxChange(defaultCentreBox(photo.width, photo.height));
+                applyBox(defaultCentreBox(photo.width, photo.height));
               }}
             >
               Mark centre box
@@ -223,6 +276,65 @@ export default function PublicPhotoCanvas({ photo, box, onBoxChange }: PublicPho
           ) : null}
         </span>
       </div>
+      <details className="public-box-coords">
+        <summary>
+          Keyboard box coordinates (optional, 0–{photo.width} × 0–{photo.height} px)
+        </summary>
+        <div className="public-coords-grid">
+          <label className="public-field" htmlFor="public-box-left">
+            <span>Left</span>
+            <input
+              id="public-box-left"
+              type="number"
+              min={0}
+              max={photo.width}
+              value={coordLeft}
+              onChange={(event) => setCoordLeft(event.target.value)}
+            />
+          </label>
+          <label className="public-field" htmlFor="public-box-top">
+            <span>Top</span>
+            <input
+              id="public-box-top"
+              type="number"
+              min={0}
+              max={photo.height}
+              value={coordTop}
+              onChange={(event) => setCoordTop(event.target.value)}
+            />
+          </label>
+          <label className="public-field" htmlFor="public-box-right">
+            <span>Right</span>
+            <input
+              id="public-box-right"
+              type="number"
+              min={0}
+              max={photo.width}
+              value={coordRight}
+              onChange={(event) => setCoordRight(event.target.value)}
+            />
+          </label>
+          <label className="public-field" htmlFor="public-box-bottom">
+            <span>Bottom</span>
+            <input
+              id="public-box-bottom"
+              type="number"
+              min={0}
+              max={photo.height}
+              value={coordBottom}
+              onChange={(event) => setCoordBottom(event.target.value)}
+            />
+          </label>
+          <button type="button" className="public-link-btn" onClick={handleApplyCoords}>
+            Apply box
+          </button>
+        </div>
+        {coordError ? (
+          <p className="public-error-note" role="alert">
+            {coordError}
+          </p>
+        ) : null}
+      </details>
     </div>
   );
 }

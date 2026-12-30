@@ -37,10 +37,11 @@ class PublicAPI:
         ),
         limit: int = Query(default=200, ge=1, le=500),
     ) -> dict[str, object]:
+        photos, stats = self.store.queue_snapshot(contributor_id=contributor_id, limit=limit)
         return {
-            "photos": self.store.photos(contributor_id=contributor_id, limit=limit),
+            "photos": photos,
             "watchlist": watchlist_catalog(),
-            "stats": self.store.stats(contributor_id),
+            "stats": stats,
             "has_video": self.store.video_path() is not None,
         }
 

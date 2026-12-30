@@ -486,3 +486,102 @@ def test_seeder_spdx_licences_lila_edge_cases_and_atomic_rollback(tmp_path: Path
     )
     assert cli.returncode != 0
     assert (out / "public-queue" / "manifest.json").read_text(encoding="utf-8") == before_manifest
+
+
+def test_seeder_commits_manifest_before_pruning_and_enforces_lila_rules(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from weedz.discovery import public_queue_seed
+    from weedz.discovery.public_labels import PublicLabelStore
+
+    src = tmp_path / "src"
+    src.mkdir()
+    for idx, name in enumerate(("old.jpg", "new.jpg")):
+        Image.new("RGB", (90, 70), (20 + idx * 80, 90, 40)).save(src / name, format="JPEG")
+
+    out = tmp_path / "site-data"
+    old_item = {
+        "src": src / "old.jpg",
+        "source_label": "NZ Field",
+        "attribution": "Old",
+        "license": "CC BY 4.0",
+        "prefix": "nz-inat",
+    }
+    new_item = {
+        "src": src / "new.jpg",
+        "source_label": "NZ Field",
+        "attribution": "New",
+        "license": "CC BY 4.0",
+        "prefix": "nz-inat",
+    }
+    [old_written] = public_queue_seed.build_public_queue([old_item], out)
+    store = PublicLabelStore(out)
+    assert store.image_path(str(old_written["id"])) is not None
+
+    # Failing manifest write must NOT delete images still referenced by the live manifest.
+    def _boom(_dst: Path, _content: str) -> None:
+        raise OSError("disk full")
+
+    monkeypatch.setattr(public_queue_seed, "_atomic_write_text", _boom)
+    with pytest.raises(OSError, match="disk full"):
+        public_queue_seed.build_public_queue([new_item], out)
+    assert store.image_path(str(old_written["id"])) is not None
+
+    # LILA limit=0 returns empty; conflicting licences rejected; explicit attribution preserved.
+    lila_manifest = src / "lila.json"
+    lila_manifest.write_text(
+        json.dumps(
+            [
+                {"image_path": "old.jpg", "license": "cc0", "photo_license": "cc-by-nc"},
+                {"image_path": "new.jpg", "attribution": "Custom DOC Photographer"},
+            ]
+        ),
+        encoding="utf-8",
+    )
+    assert public_queue_seed.collect_lila_items(lila_manifest, limit=0) == []
+    lila_items = public_queue_seed.collect_lila_items(lila_manifest, limit=5)
+    assert len(lila_items) == 1
+    assert lila_items[0]["attribution"] == "Custom DOC Photographer"
+
+
+def test_idempotent_submission_fail_closed_limiter_and_local_mode_isolation(
+    tmp_path: Path,
+) -> None:
+    from weedz.discovery.public_labels import WriteRateLimiter
+
+    # Limiter fails closed when saturated instead of evicting an active rate-limited IP.
+    limiter = WriteRateLimiter(max_requests=2, window_seconds=60.0, max_keys=2)
+    assert limiter.allow("A", now_ts=10.0) is True
+    assert limiter.allow("A", now_ts=11.0) is True
+    assert limiter.allow("A", now_ts=12.0) is False
+    assert limiter.allow("B", now_ts=12.0) is True
+    assert limiter.allow("C", now_ts=12.0) is False
+    assert limiter.allow("A", now_ts=13.0) is False
+
+    # Local mode does not mount public routes.
+    _seed_queue(tmp_path, count=1)
+    local_client = TestClient(create_app(tmp_path, access="local"))
+    assert local_client.get("/public/queue").status_code == 404
+
+    # Duplicate client_submission_id returns existing record without inserting a second row.
+    pub_client = TestClient(create_app(tmp_path, access="public"))
+    payload = {
+        "photo_id": "nz-photo-1",
+        "contributor_id": "kiwi-7777",
+        "verdict": "no_weed",
+        "client_submission_id": "sub-idempotent-1",
+    }
+    first = pub_client.post("/public/labels", json=payload)
+    second = pub_client.post("/public/labels", json=payload)
+    assert first.status_code == 201 and second.status_code == 201
+    assert first.json()["id"] == second.json()["id"]
+    assert second.json()["stats"]["total_labels"] == 1
+
+    # Missing image file on disk refuses submission with 404.
+    for img_file in (tmp_path / "public-queue" / "images").iterdir():
+        img_file.unlink()
+    missing_img = pub_client.post(
+        "/public/labels",
+        json={"photo_id": "nz-photo-1", "contributor_id": "kiwi-7777", "verdict": "no_weed"},
+    )
+    assert missing_img.status_code == 404

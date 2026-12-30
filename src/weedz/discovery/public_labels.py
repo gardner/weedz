@@ -34,6 +34,7 @@ PUBLIC_LICENCES = frozenset(
 )
 _ID_RE = re.compile(r"^[a-zA-Z0-9_.:-]{1,120}$")
 _CONTRIB_RE = re.compile(r"^[a-zA-Z0-9_-]{3,40}$")
+_SUBMISSION_RE = re.compile(r"^[a-zA-Z0-9_-]{8,64}$")
 _ALLOWED_SPECIES = frozenset((*NZ_15_WATCHLIST, "other"))
 
 SCHEMA = """
@@ -47,10 +48,13 @@ CREATE TABLE IF NOT EXISTS public_labels (
     other_species TEXT NOT NULL DEFAULT '',
     box_json TEXT,
     note TEXT NOT NULL DEFAULT '',
+    client_submission_id TEXT,
     created_at TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_public_labels_photo ON public_labels(photo_id);
 CREATE INDEX IF NOT EXISTS idx_public_labels_contrib ON public_labels(contributor_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_public_labels_submission
+    ON public_labels(client_submission_id) WHERE client_submission_id IS NOT NULL;
 """
 
 
@@ -77,6 +81,7 @@ class PublicLabelIn(BaseModel):
     other_species: str = Field(default="", max_length=80)
     box: tuple[int, int, int, int] | None = None
     note: str = Field(default="", max_length=240)
+    client_submission_id: str | None = Field(default=None, min_length=8, max_length=64)
 
     @field_validator("photo_id")
     @classmethod
@@ -90,6 +95,13 @@ class PublicLabelIn(BaseModel):
     def _valid_contributor_id(cls, value: str) -> str:
         if not _CONTRIB_RE.match(value):
             raise ValueError("Contributor ID must use 3-40 letters, digits, underscores, or dashes")
+        return value
+
+    @field_validator("client_submission_id")
+    @classmethod
+    def _valid_submission_id(cls, value: str | None) -> str | None:
+        if value is not None and not _SUBMISSION_RE.match(value):
+            raise ValueError("Invalid client submission identifier")
         return value
 
     def _validate_box(self) -> None:
@@ -115,7 +127,7 @@ class PublicLabelIn(BaseModel):
 
 
 class WriteRateLimiter:
-    """Thread-safe bounded in-memory sliding-window rate limiter for public label writes."""
+    """Thread-safe bounded sliding-window rate limiter; fails closed when saturated."""
 
     def __init__(
         self,
@@ -130,21 +142,19 @@ class WriteRateLimiter:
         self._hits: dict[str, deque[float]] = {}
         self._lock = threading.Lock()
 
-    def _evict_if_full(self, key: str, cutoff: float) -> None:
-        if key in self._hits or len(self._hits) < self.max_keys:
-            return
+    def _prune_stale(self, cutoff: float) -> None:
         stale = [k for k, q in self._hits.items() if not q or q[-1] <= cutoff]
         for k in stale:
             del self._hits[k]
-        while len(self._hits) >= self.max_keys:
-            oldest_key = next(iter(self._hits))
-            del self._hits[oldest_key]
 
     def allow(self, key: str, *, now_ts: float | None = None) -> bool:
         ts = time.monotonic() if now_ts is None else now_ts
         cutoff = ts - self.window_seconds
         with self._lock:
-            self._evict_if_full(key, cutoff)
+            if key not in self._hits and len(self._hits) >= self.max_keys:
+                self._prune_stale(cutoff)
+                if len(self._hits) >= self.max_keys:
+                    return False
             bucket = self._hits.setdefault(key, deque())
             while bucket and bucket[0] <= cutoff:
                 bucket.popleft()
@@ -154,6 +164,16 @@ class WriteRateLimiter:
             return True
 
 
+def _ensure_submission_column(conn: sqlite3.Connection) -> None:
+    cols = {str(r[1]) for r in conn.execute("PRAGMA table_info(public_labels)").fetchall()}
+    if "client_submission_id" not in cols:
+        conn.execute("ALTER TABLE public_labels ADD COLUMN client_submission_id TEXT")
+    conn.execute(
+        "CREATE UNIQUE INDEX IF NOT EXISTS idx_public_labels_submission "
+        "ON public_labels(client_submission_id) WHERE client_submission_id IS NOT NULL"
+    )
+
+
 class PublicLabelStore:
     """Reads open-licensed public photos and persists volunteer labels in SQLite."""
 
@@ -161,27 +181,37 @@ class PublicLabelStore:
         self.root = root.resolve()
         self.queue_dir = self.root / "public-queue"
         self.db_path = self.root / "public_labels.sqlite3"
-        self._schema_ready = False
+        self._schema_inode: tuple[int, int] | None = None
         self._init_lock = threading.Lock()
 
-    def _ensure_initialized(self) -> None:
-        if self._schema_ready and self.db_path.exists():
-            return
-        with self._init_lock:
-            if self._schema_ready and self.db_path.exists():
-                return
-            self.root.mkdir(parents=True, exist_ok=True)
-            conn = sqlite3.connect(self.db_path, timeout=30)
-            try:
-                conn.execute("PRAGMA busy_timeout=5000")
-                conn.execute("PRAGMA journal_mode=WAL")
-                conn.executescript(SCHEMA)
-                self._schema_ready = True
-            finally:
-                conn.close()
+    def _current_inode(self) -> tuple[int, int] | None:
+        try:
+            st = self.db_path.stat()
+            return (st.st_dev, st.st_ino)
+        except FileNotFoundError:
+            return None
+
+    def _initialize_db(self) -> None:
+        self._schema_inode = None
+        self.root.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(self.db_path, timeout=30)
+        try:
+            conn.execute("PRAGMA busy_timeout=5000")
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.executescript(SCHEMA)
+            _ensure_submission_column(conn)
+            conn.commit()
+            self._schema_inode = self._current_inode()
+        finally:
+            conn.close()
 
     def _connect(self) -> sqlite3.Connection:
-        self._ensure_initialized()
+        inode = self._current_inode()
+        if inode is None or inode != self._schema_inode:
+            with self._init_lock:
+                inode = self._current_inode()
+                if inode is None or inode != self._schema_inode:
+                    self._initialize_db()
         conn = sqlite3.connect(self.db_path, timeout=30)
         try:
             conn.row_factory = sqlite3.Row
@@ -218,41 +248,63 @@ class PublicLabelStore:
             )
         return out
 
-    def _counts(self, contributor_id: str | None) -> tuple[dict[str, int], set[str], int, int, int]:
-        with closing(self._connect()) as db:
-            per_photo = {
-                str(r["photo_id"]): int(r["c"])
+    def _counts_on(
+        self, db: sqlite3.Connection, contributor_id: str | None
+    ) -> tuple[dict[str, int], set[str], int, int, int]:
+        per_photo = {
+            str(r["photo_id"]): int(r["c"])
+            for r in db.execute(
+                "SELECT photo_id, COUNT(*) AS c FROM public_labels GROUP BY photo_id"
+            ).fetchall()
+        }
+        seen: set[str] = set()
+        your_labels = 0
+        if contributor_id:
+            seen = {
+                str(r["photo_id"])
                 for r in db.execute(
-                    "SELECT photo_id, COUNT(*) AS c FROM public_labels GROUP BY photo_id"
+                    "SELECT DISTINCT photo_id FROM public_labels WHERE contributor_id = ?",
+                    (contributor_id,),
                 ).fetchall()
             }
-            seen: set[str] = set()
-            your_labels = 0
-            if contributor_id:
-                seen = {
-                    str(r["photo_id"])
-                    for r in db.execute(
-                        "SELECT DISTINCT photo_id FROM public_labels WHERE contributor_id = ?",
-                        (contributor_id,),
-                    ).fetchall()
-                }
-                row = db.execute(
-                    "SELECT COUNT(*) AS c FROM public_labels WHERE contributor_id = ?",
-                    (contributor_id,),
-                ).fetchone()
-                your_labels = int(row["c"]) if row else 0
-            totals = db.execute(
-                "SELECT COUNT(*) AS n, COUNT(DISTINCT contributor_id) AS u FROM public_labels"
+            row = db.execute(
+                "SELECT COUNT(*) AS c FROM public_labels WHERE contributor_id = ?",
+                (contributor_id,),
             ).fetchone()
-            total_labels = int(totals["n"]) if totals else 0
-            contributors = int(totals["u"]) if totals else 0
+            your_labels = int(row["c"]) if row else 0
+        totals = db.execute(
+            "SELECT COUNT(*) AS n, COUNT(DISTINCT contributor_id) AS u FROM public_labels"
+        ).fetchone()
+        total_labels = int(totals["n"]) if totals else 0
+        contributors = int(totals["u"]) if totals else 0
         return per_photo, seen, total_labels, contributors, your_labels
 
-    def photos(
+    def _build_stats(
+        self,
+        items: list[dict[str, object]],
+        per_photo: dict[str, int],
+        total_labels: int,
+        contributors: int,
+        your_labels: int,
+    ) -> dict[str, int]:
+        valid_ids = {str(item["id"]) for item in items}
+        return {
+            "total_photos": len(items),
+            "labelled_photos": sum(1 for pid in per_photo if pid in valid_ids),
+            "total_labels": total_labels,
+            "contributors": contributors,
+            "your_labels": your_labels,
+        }
+
+    def queue_snapshot(
         self, *, contributor_id: str | None = None, limit: int = 200
-    ) -> list[dict[str, object]]:
+    ) -> tuple[list[dict[str, object]], dict[str, int]]:
+        """Read photos and community stats from a single consistent SQLite snapshot."""
         items = self._load_manifest_photos()
-        per_photo, seen, _, _, _ = self._counts(contributor_id)
+        with closing(self._connect()) as db:
+            per_photo, seen, total_labels, contributors, your_labels = self._counts_on(
+                db, contributor_id
+            )
         enriched: list[tuple[int, dict[str, object]]] = []
         for order_idx, item in enumerate(items):
             pid = str(item["id"])
@@ -267,7 +319,15 @@ class PublicLabelStore:
                 pair[0],
             )
         )
-        return [pair[1] for pair in enriched[: max(1, min(limit, 500))]]
+        photos_out = [pair[1] for pair in enriched[: max(1, min(limit, 500))]]
+        stats_out = self._build_stats(items, per_photo, total_labels, contributors, your_labels)
+        return photos_out, stats_out
+
+    def photos(
+        self, *, contributor_id: str | None = None, limit: int = 200
+    ) -> list[dict[str, object]]:
+        photos_out, _ = self.queue_snapshot(contributor_id=contributor_id, limit=limit)
+        return photos_out
 
     def photo_record(self, photo_id: str) -> dict[str, object] | None:
         for item in self._load_manifest_photos():
@@ -294,20 +354,16 @@ class PublicLabelStore:
 
     def stats(self, contributor_id: str | None = None) -> dict[str, int]:
         items = self._load_manifest_photos()
-        per_photo, _, total_labels, contributors, your_labels = self._counts(contributor_id)
-        valid_ids = {str(item["id"]) for item in items}
-        labelled_photos = sum(1 for pid in per_photo if pid in valid_ids)
-        return {
-            "total_photos": len(items),
-            "labelled_photos": labelled_photos,
-            "total_labels": total_labels,
-            "contributors": contributors,
-            "your_labels": your_labels,
-        }
+        with closing(self._connect()) as db:
+            per_photo, _, total_labels, contributors, your_labels = self._counts_on(
+                db, contributor_id
+            )
+        return self._build_stats(items, per_photo, total_labels, contributors, your_labels)
 
     def record(self, label: PublicLabelIn) -> dict[str, object]:
-        rec = self.photo_record(label.photo_id)
-        if rec is None:
+        items = self._load_manifest_photos()
+        rec = next((item for item in items if item["id"] == label.photo_id), None)
+        if rec is None or self.image_path(label.photo_id) is None:
             raise KeyError("Photo not found")
         if label.box is not None:
             width = int(rec["width"])  # type: ignore[arg-type]
@@ -316,26 +372,48 @@ class PublicLabelStore:
                 raise ValueError("Box extends beyond photo boundaries")
         created = datetime.now(UTC).isoformat()
         box_json = json.dumps(list(label.box)) if label.box is not None else None
-        with closing(self._connect()) as db, db:
-            cur = db.execute(
-                "INSERT INTO public_labels("
-                "photo_id, contributor_id, contributor_name, verdict, species, "
-                "other_species, box_json, note, created_at"
-                ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (
-                    label.photo_id,
-                    label.contributor_id,
-                    label.contributor_name,
-                    label.verdict,
-                    label.species,
-                    label.other_species,
-                    box_json,
-                    label.note,
-                    created,
-                ),
+        with closing(self._connect()) as db:
+            with db:
+                row_id = self._insert_or_existing_id(db, label, box_json, created)
+            per_photo, _, total_labels, contributors, your_labels = self._counts_on(
+                db, label.contributor_id
             )
-            row_id = int(cur.lastrowid or 0)
-        return {"saved": True, "id": row_id, "stats": self.stats(label.contributor_id)}
+        stats_out = self._build_stats(items, per_photo, total_labels, contributors, your_labels)
+        return {"saved": True, "id": row_id, "stats": stats_out}
+
+    def _insert_or_existing_id(
+        self,
+        db: sqlite3.Connection,
+        label: PublicLabelIn,
+        box_json: str | None,
+        created: str,
+    ) -> int:
+        if label.client_submission_id is not None:
+            existing = db.execute(
+                "SELECT id FROM public_labels WHERE client_submission_id = ?",
+                (label.client_submission_id,),
+            ).fetchone()
+            if existing is not None:
+                return int(existing["id"])
+        cur = db.execute(
+            "INSERT INTO public_labels("
+            "photo_id, contributor_id, contributor_name, verdict, species, "
+            "other_species, box_json, note, client_submission_id, created_at"
+            ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                label.photo_id,
+                label.contributor_id,
+                label.contributor_name,
+                label.verdict,
+                label.species,
+                label.other_species,
+                box_json,
+                label.note,
+                label.client_submission_id,
+                created,
+            ),
+        )
+        return int(cur.lastrowid or 0)
 
     def export_labels(self) -> list[dict[str, object]]:
         """Export all community labels for downstream dataset curation and CVAT import."""

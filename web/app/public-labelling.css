@@ -92,6 +92,27 @@ a.public-primary-btn {
   border: 0;
 }
 
+.public-box-coords {
+  border-top: 1px solid #ccc8bc;
+  padding-top: 8px;
+  font-size: 13px;
+  color: #575b55;
+}
+
+.public-box-coords summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #181a18;
+}
+
+.public-coords-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(60px, 1fr)) auto;
+  gap: 8px;
+  align-items: end;
+  margin-top: 10px;
+}
+
 .public-topbar {
   max-width: 1480px;
   margin: 0 auto;
